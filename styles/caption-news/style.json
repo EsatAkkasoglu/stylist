@@ -18,7 +18,7 @@
  "dur": 59.5,
  "source": "lemo-opuscar",
  "lemo_slug": "caption-news",
- "license": "MIT (lemo-opuscar docs), Stylist layer ours",
+ "license": "CC BY-NC 4.0 (lemo-opuscar docs), Stylist layer ours",
  "name_tr": "Altyazılı Haber",
  "category_tr": "Kurgu & Belgesel",
  "stylist": {
@@ -34,10 +34,6 @@
    {
     "role": "UI/CLICK",
     "query": "click"
-   },
-   {
-    "role": "WHOOSH/SWISH",
-    "query": "whoosh"
    }
   ],
   "motion": {

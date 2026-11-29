@@ -18,7 +18,7 @@
  "dur": 52.0,
  "source": "lemo-opuscar",
  "lemo_slug": "bauhaus-shapes",
- "license": "MIT (lemo-opuscar docs), Stylist layer ours",
+ "license": "CC BY-NC 4.0 (lemo-opuscar docs), Stylist layer ours",
  "name_tr": "Bauhaus Formlar",
  "category_tr": "Grafik & Tipografi",
  "stylist": {
@@ -26,10 +26,6 @@
    {
     "role": "IMPACT/HIT",
     "query": "thuds"
-   },
-   {
-    "role": "WHOOSH/SWISH",
-    "query": "whoosh"
    }
   ],
   "motion": {

@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `pictogram-motion` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `pictogram-motion` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Pictogram Motion — Style Prompt
 
 > A beat-locked film built from three things only: a **square-grid "core graphic"** of circles, half-discs and tiny patterned cells whose rows slide past each other; **geometric pictograms** (objects, vehicles, weather, signs, and a disc-headed figure when one is needed) made of round-capped bars, discs and capsules; and **bold bilingual type** that slides up out of masks. Every cut lands on a drum hit.
@@ -77,7 +77,7 @@ Framing: text and figure never overlap (one text column, one stage); horizontal 
 - **Type and music can carry the film alone**; a voice is optional, calm, one or two lines per chapter.
 - **Percussion is the spine**: choose a drum family that suits the topic (frame drums, taiko, marching snares, steel pans, body percussion, an electronic kit) plus rim clicks, claps, shakers and crashes.
 - Colour instruments on top: Karplus-Strong plucks (any lute, koto or harp-like voice, with pitch bends), mallets (marimba, glockenspiel), detuned-saw chord stabs, a synth bass, pads, risers and a drone.
-- **Per-family accents**: every shot onset gets a hit chosen by chapter (a splash, a pok, a clank, a crack, a whoosh, a sizzle): foley reads the chapter's matter.
+- **Per-family accents**: every shot onset gets a hit chosen by chapter (a splash, a pok, a clank, a crack, a sizzle): foley reads the chapter's matter.
 - **Picture-locked by data**: the score reads the edit list's shot times and places accents there; check every onset to ±15 ms.
 - **Silence as a tool**: half a beat of drums-and-bass-muted before a big hit, or one whole bar stripped to a single ticking sound under a count.
 - Mix: glue compressor and limiter, −14 LUFS, ≤ −1 dBTP.

@@ -18,7 +18,7 @@
  "dur": 42.0,
  "source": "lemo-opuscar",
  "lemo_slug": "dark-keynote",
- "license": "MIT (lemo-opuscar docs), Stylist layer ours",
+ "license": "CC BY-NC 4.0 (lemo-opuscar docs), Stylist layer ours",
  "name_tr": "Karanlık Teknoloji Lansmanı",
  "category_tr": "Ekran & Arayüz",
  "stylist": {
@@ -30,10 +30,6 @@
    {
     "role": "UI/CLICK",
     "query": "ticks"
-   },
-   {
-    "role": "WHOOSH/SWISH",
-    "query": "whoosh"
    },
    {
     "role": "IMPACT/HIT",

@@ -18,7 +18,7 @@
  "dur": 53.5,
  "source": "lemo-opuscar",
  "lemo_slug": "news-package",
- "license": "MIT (lemo-opuscar docs), Stylist layer ours",
+ "license": "CC BY-NC 4.0 (lemo-opuscar docs), Stylist layer ours",
  "name_tr": "TV Haber Paketi",
  "category_tr": "Kurgu & Belgesel",
  "stylist": {
@@ -30,10 +30,6 @@
    {
     "role": "DESIGNED/RISER",
     "query": "drone"
-   },
-   {
-    "role": "WHOOSH/SWISH",
-    "query": "whoosh"
    },
    {
     "role": "UI/CLICK",

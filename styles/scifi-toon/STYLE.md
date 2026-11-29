@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `scifi-toon` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `scifi-toon` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Sci-Fi Sitcom Toon — Style Prompt
 
 > Adult-animation sci-fi sitcom: thick boiling outlines, flat colour, a duo whose reactions don't match, a glowing portal, and one palette per world.
@@ -76,7 +76,7 @@ Rule: every absurd image is followed by a **reaction close-up**. Transitions go 
 - **Genre cues per world** (options): surf guitar; polka accordion; toy-piano lullaby; elevator bossa (Karplus–Strong nylon guitar); brushed swing with vibes; tuba + slide whistle; warm Rhodes + a vocal "aah"; tremolo strings for panic.
 - **Techniques (options)**: a cue's first beat is the cut; a tempo that snaps cuts to a grid; rule of three becoming machine-gun (same stinger, shorter each time).
 - **Silence is the punchline**: hard-cut the music, reverb tails included, on a reveal and for a cold pause. Leave only room tone (fluorescent hum, a clock tick, a fridge).
-- **Foley (synthesized)**: portal open (sub boom + down-swept noise + rising swirl), hum, close "fwump", swirl whoosh per wipe, pop/boing, wet glorp/squish, slurp, chomp, blink "blip", click-beep, kazoo sting, squeaky toy.
+- **Foley (synthesized)**: portal open (sub boom + down-swept noise + rising swirl), hum, close "fwump", pop/boing, wet glorp/squish, slurp, chomp, blink "blip", click-beep, kazoo sting, squeaky toy.
 - **Voices**: a two-hander with contrasting voices: low, flat and slow for the deadpan lead (light saturation + a ~180 Hz bump for gravel); higher and faster for the nervous one (presence boost). A tiny creature may say one or two words, pitched up. Compress, RMS-match, add short early reflections so voices sit in the room. Duck music ~−7 dB under dialogue. Master −14 LUFS.
 
 ## 8. Native moves

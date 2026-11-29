@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `silent-film` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `silent-film` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # 1920s Silent Film — Style Prompt
 
 > An engraved-illustration silent film projected in a picture house: ink line and silver wash, a 4:3 print that flickers and weaves between velvet curtains, intertitles instead of voices, and a cinema pianist who plays every beat.

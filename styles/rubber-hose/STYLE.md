@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `rubber-hose` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `rubber-hose` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # 1930s Rubber Hose Cartoon — Style Prompt
 
 > Black-and-white hand-inked cartoons where every object is alive and swings to a hot jazz band.

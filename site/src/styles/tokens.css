@@ -1,0 +1,165 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource-variable/geist-mono";
+
+/* Design tokens (DESIGN.md). Tailwind utilities read them through @theme: bg-ink-1, text-bone-2, border-line ...
+ * Names are roles, kept from the dark edition: ink-* = surfaces (page → raised), bone-* = text (strong → quiet).
+ * Every text colour is AA (4.5:1) on ink-0, ink-1 and ink-2. */
+@theme static {   /* static: the per-view hues are read through var() in style props, which Tailwind cannot see */
+  --color-ink-0: #f4f1ea;    /* page: warm paper */
+  --color-ink-1: #fffdf8;    /* cards */
+  --color-ink-2: #efeae0;    /* inputs, chips, hover */
+  --color-ink-3: #e3dccf;    /* pressed, selected pill */
+  --color-line: rgb(56 42 28 / 0.11);
+  --color-line-strong: rgb(56 42 28 / 0.2);
+  --color-spec: rgb(255 255 255 / 0.9);
+  --color-bone: #1a1714;
+  --color-bone-2: #4f4841;
+  --color-bone-3: #645c53;
+  --color-signal: #ff5a1f;            /* fills, icons, focus ring; dark text on it (5.8:1) */
+  --color-signal-ink: #a83509;        /* signal as text */
+  --color-signal-soft: rgb(255 90 31 / 0.12);
+  /* status text: AA as plain text on ink-0/1/2 and as Badge text on its 10% tint (alarm also on 15%); not on ink-3 */
+  --color-live: #0f6e33;
+  --color-think: #924a05;
+  --color-alarm: #ad1a1a;
+
+  /* one hue per workspace view: rail, tool cards, palette. Icon colours, 3:1+ on their 12% tint */
+  --color-hue-overview: #c9440a;
+  --color-hue-styles: #d6246e;
+  --color-hue-plan: #6d3df5;
+  --color-hue-sound: #1f5eff;
+  --color-hue-guides: #0b8475;
+  --color-hue-kit: #3b8a0c;
+  --color-hue-connect: #a86a00;
+
+  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --text-2xs: 0.6875rem;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-panel: 16px;
+  --shadow-lift: 0 1px 2px 0 rgb(56 42 28 / 0.05), 0 8px 24px -12px rgb(56 42 28 / 0.14);
+}
+
+/* the 3D stage stays a dark room inside the light page (the scene is additive light); same token names, dark values */
+.stage {
+  --color-ink-0: #0f0d0b;
+  --color-ink-1: #16130f;
+  --color-ink-2: #1f1b16;
+  --color-line: rgb(255 240 220 / 0.1);
+  --color-line-strong: rgb(255 240 220 / 0.16);
+  --color-bone: #efe8dc;
+  --color-bone-2: #b3aa9c;
+  --color-bone-3: #9a9184;
+  --color-think: #ffb547;
+  --color-alarm: #ff6b5f;
+  --color-signal-ink: #ff7a45;
+  color-scheme: dark;
+}
+
+@layer base {
+:root {
+  color-scheme: light;
+  --gutter: clamp(16px, 3vw, 32px);
+  --statusbar-h: 48px;
+}
+
+html {
+  background: var(--color-ink-0);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--statusbar-h) + 64px);   /* status bar + sticky tab/filter bar: focus never lands under them (WCAG 2.4.11) */
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--color-ink-0);
+  overflow-x: hidden;
+}
+
+::selection { background: rgb(255 90 31 / 0.22); color: var(--color-bone); }
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+code, pre, kbd, samp, .font-mono { font-variant-ligatures: none; }
+}
+
+/* component classes live in the components layer so Tailwind utilities (sticky, border-*, hover:*) still win */
+@layer components {
+/* layered surface with a 1px specular top edge */
+.surface {
+  background: var(--color-ink-1);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-lift);
+  position: relative;
+}
+.surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, var(--color-spec), transparent 35%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* controlled glass: only for floating layers (status bar, palette, inspector sheet) */
+.glass {
+  background: rgb(255 253 248 / 0.78);
+  backdrop-filter: blur(18px) saturate(140%);   /* Lightning CSS adds -webkit-; writing both made it drop this one */
+  border: 1px solid var(--color-line-strong);
+}
+
+.label {
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-bone-3);
+}
+
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--color-ink-3) transparent; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* markdown reader */
+.prose-stylist { color: var(--color-bone-2); font-size: 1rem; line-height: 1.7; max-width: 72ch; }
+.prose-stylist h1, .prose-stylist h2, .prose-stylist h3, .prose-stylist .md-h1, .prose-stylist .md-h2, .prose-stylist .md-h3 { color: var(--color-bone); line-height: 1.25; font-weight: 600; }
+.prose-stylist h1, .prose-stylist .md-h1 { font-weight: 700; letter-spacing: -0.02em; font-size: 2rem; line-height: 1.1; margin: 0 0 1rem; }
+.prose-stylist h2, .prose-stylist .md-h2 { font-size: 1.125rem; margin: 2.5rem 0 0.75rem; }
+.prose-stylist h3, .prose-stylist .md-h3 { font-size: 1rem; margin: 1.5rem 0 0.5rem; }
+.prose-stylist p, .prose-stylist ul, .prose-stylist ol { margin: 0 0 0.9rem; }
+.prose-stylist ul, .prose-stylist ol { padding-left: 1.25rem; }
+.prose-stylist li { margin: 0.25rem 0; }
+.prose-stylist li::marker { color: var(--color-bone-3); }
+.prose-stylist strong { color: var(--color-bone); font-weight: 600; }
+.prose-stylist a { color: var(--color-signal-ink); text-decoration: underline; text-underline-offset: 3px; }
+.prose-stylist code { font-family: var(--font-mono); font-size: 0.85em; background: var(--color-ink-2); border: 1px solid var(--color-line); padding: 0.1em 0.35em; border-radius: 5px; color: var(--color-bone); }
+.prose-stylist pre { background: var(--color-ink-2); border: 1px solid var(--color-line); border-radius: 10px; padding: 0.9rem 1rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.6; }
+.prose-stylist pre code { background: none; border: 0; padding: 0; }
+.prose-stylist table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.8125rem; margin: 0 0 1rem; max-width: 100%; }
+.prose-stylist th, .prose-stylist td { border: 1px solid var(--color-line); padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
+.prose-stylist th { color: var(--color-bone); background: var(--color-ink-2); font-weight: 600; white-space: nowrap; }
+.prose-stylist blockquote { border-left: 2px solid var(--color-signal); margin: 0 0 1rem; padding: 0.1rem 0 0.1rem 1rem; color: var(--color-bone-2); }
+.prose-stylist hr { border: 0; border-top: 1px solid var(--color-line); margin: 2rem 0; }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

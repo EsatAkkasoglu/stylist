@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `hologram-hud` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `hologram-hud` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Sci-fi Hologram HUD — Style Prompt
 
 > An object is scanned into a glowing wireframe. Target boxes lock onto its parts; each opens in a local exploded view, a leader pulls out, and its number rolls from garbage glyphs into the real value. It may light up, once, into a solid hologram.

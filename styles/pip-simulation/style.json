@@ -18,17 +18,13 @@
  "dur": 52.0,
  "source": "lemo-opuscar",
  "lemo_slug": "pip-simulation",
- "license": "MIT (lemo-opuscar docs), Stylist layer ours",
+ "license": "CC BY-NC 4.0 (lemo-opuscar docs), Stylist layer ours",
  "name_tr": "Figür Simülasyonu",
  "category_tr": "Veri & Harita",
  "stylist": {
   "sfx_families": [
    {
     "role": "UI/CLICK",
-    "query": ""
-   },
-   {
-    "role": "WHOOSH/SWISH",
     "query": ""
    },
    {

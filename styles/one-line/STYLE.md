@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `one-line` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `one-line` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # One-line Drawing — Style Prompt
 
 > A single ink line that never leaves the paper. Everything on screen is that one line being drawn; scenes don't cut, they morph.

@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `teardown` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `teardown` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Exploded Teardown — Style Prompt
 
 > A real product, built from its own engineering files (CAD, PCB layout, bill of materials), lit like a studio packshot and taken apart in front of the camera: the layers lift on one axis, the camera travels between them, every part is named with the numbers its files contain, and it closes again into one object.
@@ -71,7 +71,7 @@ Keep a FACTS.md in the project folder (claim, source URL, quoted wording, or the
 ## 7. Sound palette
 
 - Instruments: tuned mallets (marimba, vibraphone, glockenspiel, glass), a round bass, a short synthetic kick and small dry percussion. Precise and dry outside the object; sustained and airy inside it.
-- Foley is the material: hollow plastic clacks for keycaps or housings, a switch click with a low thock, dry taps for boards, inharmonic rings for small machined metal, a soft thud for the enclosure, airy swooshes for layers lifting and for camera dives, a fine pen hiss when a dimension line draws, a tiny tick per label.
+- Foley is the material: hollow plastic clacks for keycaps or housings, a switch click with a low thock, dry taps for boards, inharmonic rings for small machined metal, a soft thud for the enclosure, a fine pen hiss when a dimension line draws, a tiny tick per label.
 - Every separation and every landing has its sound, panned to where the part is.
 - Silence: at least two near-silences (room tone only) before the big separations or the turn back; the first sound after each is the most important hit around it.
 - Mix: voice clearly on top (music about 10 dB under it while it speaks), music bus ducked, sub-bass kept lean (20–60 Hz well under the full band), loudness −14 LUFS.
@@ -139,7 +139,6 @@ above name a camera move or transition, keep it and run it on that rig. Music ge
 - `UI/CLICK` — search word "click"
 - `FOLEY/MECHANICAL` — search word "metal"
 - `IMPACT/HIT` — search word "thud"
-- `WHOOSH/SWISH` — search word "swooshes"
 
 **Motion profile**: camera rig `calm` (kit `motion/motion_pro.js` `RIGS`); continuous camera over one sheet; typical move 10–14 frames; default curve `softLand`, never linear; text reveal `draw` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
 

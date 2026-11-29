@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `kino-montage` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `kino-montage` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Constructivist Montage — Style Prompt
 
 > Real archive footage, photographs and documents, printed as one ink-and-paper poster with a single red, and cut on a machine beat. Diagonal bands carry the type; windows cut along the axis hold the film; people are scissored out of photographs and stacked into structures; numbers count, documents are marked in red, and two images collide to make a third idea.
@@ -89,7 +89,7 @@ Not **Data Storytelling** or a keynote: no centred headline with bullets, no sli
 
 - **Score**: an original machine ostinato (eighths, minor, e.g. D–D–F–D–A–D–E–F) in spiccato cellos + staccato bassoon, staccato tuba / trombone on the beat, snare sixteenth taps, xylophone for counts (one rising note per lit cell or built floor), horn / trumpet stabs and a short brass motif, timpani rolls into section changes, gran cassa + gong on the heaviest hit. Sampled CC0 libraries (VSCO 2 CE, VCSL). No piano-and-strings bed.
 - **Original sound alternates with music**: in one section the orchestra stops and a real recording (a rivet gun, a machine, a crowd) carries the cut alone, each burst trimmed to its shot. Bring it in a beat early (J-cut).
-- **Foley for every printed action**: slam = low thump + steel clank; stamp = thump + clack; wipe and iris = whoosh; marker = filtered noise scrub; paper = band-passed rustle; floors and cells = pitched clanks.
+- **Foley for every printed action**: slam = low thump + steel clank; stamp = thump + clack; marker = filtered noise scrub; paper = band-passed rustle; floors and cells = pitched clanks.
 - **Layers**: ambience (a real site / street recording, about 20 dB under the voice, out for the silence), foley ducked 35 % under speech, music ducked 70 % under speech (≈ 10 dB under the voice), narration compressed and levelled by RMS. Master to −14 LUFS with the peaks limited to −1.8 dBFS before `mux.sh`, and a 25 ms fade at sample 0 (an AAC encode overshoots on a hit at the first sample).
 - **Narration** (when the film has one): short declarative lines, newsreel cadence, never more than one sentence over a format; numbers spelled out for TTS, digits in subtitles.
 
@@ -162,7 +162,6 @@ above name a camera move or transition, keep it and run it on that rig. Music ge
 **SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
 - `IMPACT/HIT` — search word "hit"
 - `FOLEY/MECHANICAL` — search word "clank"
-- `WHOOSH/SWISH` — search word "whoosh"
 - `FOLEY/PAPER` — search word "marker"
 
 **Motion profile**: camera rig `editorial` (kit `motion/motion_pro.js` `RIGS`); camera-led cuts: slide or push-through on motion; typical move 6–10 frames; default curve `accelExit`, never linear; text reveal `wipe` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.

@@ -18,7 +18,7 @@
  "dur": 52.0,
  "source": "lemo-opuscar",
  "lemo_slug": "crayon-book",
- "license": "MIT (lemo-opuscar docs), Stylist layer ours",
+ "license": "CC BY-NC 4.0 (lemo-opuscar docs), Stylist layer ours",
  "name_tr": "Pastel Boya Resimli Kitap",
  "category_tr": "Resim & İllüstrasyon",
  "stylist": {
@@ -34,10 +34,6 @@
    {
     "role": "FOLEY/PAPER",
     "query": "crayon"
-   },
-   {
-    "role": "WHOOSH/SWISH",
-    "query": "swishes"
    }
   ],
   "motion": {

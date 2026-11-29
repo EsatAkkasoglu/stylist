@@ -1,5 +1,10 @@
-demo
-.venv
-test
-tools
-.claude
+/demo
+/.venv
+/test
+/tools
+/.claude
+/site/node_modules
+/site/dist
+/site/test-results
+/.previews-work
+/site/public/previews

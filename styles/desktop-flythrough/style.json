@@ -22,7 +22,7 @@
  "dur": 60.0,
  "source": "lemo-opuscar",
  "lemo_slug": "desktop-flythrough",
- "license": "MIT (lemo-opuscar docs), Stylist layer ours",
+ "license": "CC BY-NC 4.0 (lemo-opuscar docs), Stylist layer ours",
  "name_tr": "Masaüstü Uygulama Turu",
  "category_tr": "Ekran & Arayüz",
  "stylist": {
@@ -38,10 +38,6 @@
    {
     "role": "DESIGNED/CHIME",
     "query": "ding"
-   },
-   {
-    "role": "WHOOSH/SWISH",
-    "query": "whip"
    }
   ],
   "motion": {

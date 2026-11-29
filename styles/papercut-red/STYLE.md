@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `papercut-red` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `papercut-red` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Red Paper-cut — Style Prompt
 
 > Chinese window-flower paper-cuts brought to life: jointed red cut-outs on paper grounds, where the cut *is* the drawing and the holes are where the light gets in.
@@ -120,7 +120,6 @@ above name a camera move or transition, keep it and run it on that rig. Music ge
 
 **SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
 - `FOLEY/MECHANICAL` — search word "metallic"
-- `WHOOSH/SWISH` — search word "swish"
 - `IMPACT/HIT` — search word "thud"
 - `FOLEY/PAPER` — search word "paper"
 

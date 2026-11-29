@@ -4,7 +4,7 @@
   python tools/import_styles.py --relayer  # no library needed: re-apply profiles + Stylist layer to styles/
 
 For every lemo style it writes styles/<slug>/:
-  STYLE.md     the original rules (MIT, credited) + a "Stylist layer": our SFX families, motion profile, 3D mode
+  STYLE.md     the original rules (CC BY-NC 4.0, credited) + a "Stylist layer": our SFX families, motion profile, 3D mode
   style.json   lemo metadata + Turkish names + the "stylist" profile, with overrides.json merged on top
 Safe to re-run: overrides.json is never touched, and a folder whose style.json says "source": "stylist"
 (a style we made ourselves) is never overwritten. styles/catalog.json lists everything, ours included.
@@ -170,7 +170,6 @@ CATEGORY_PROFILE = {
 # Words in a style's own Sound palette → which of our library roles to search, and with what word.
 SOUND_WORDS = [
     (r"\bclick|\btick|\bpen cap|\bkey(?:board|stroke)|\btyp", "UI/CLICK"),
-    (r"\bwhoosh|\bswish|\bswoosh|\bswipe|\bwhip", "WHOOSH/SWISH"),
     (r"\briser|\bswell|\bbuild-?up|\bdrone", "DESIGNED/RISER"),
     (r"\bthump|\bthud|\bimpact|\bhit\b|\bslam|\bstamp|\bboom|\bknock", "IMPACT/HIT"),
     (r"\bchime|\bbell|\bding", "DESIGNED/CHIME"),   # not celesta / music box: those are the score, not SFX
@@ -195,7 +194,7 @@ def sfx_families(palette):
             word = re.match(r"[\w-]+", palette[m.start():]).group(0).lower()   # the whole word: "mechanical", not "mechan"
             hits.append((m.start(), role, word))
     fams = [{"role": r, "query": w} for _, r, w in sorted(hits)]
-    return fams[:4] or [{"role": "UI/CLICK", "query": ""}, {"role": "WHOOSH/SWISH", "query": ""}, {"role": "IMPACT/HIT", "query": ""}]
+    return fams[:4] or [{"role": "UI/CLICK", "query": ""}, {"role": "FOLEY/PAPER", "query": ""}, {"role": "IMPACT/HIT", "query": ""}]
 
 
 def _clean(s):
@@ -326,7 +325,7 @@ def main():
         md = re.sub(r"\]\((?!https?:|#|mailto:)([^)\s]+)\)", lambda m: f"]({base}{m.group(1)})", md)
         prof = CATEGORY_PROFILE[c["cat_en"]]
         meta = merge(json.loads((src / "style.json").read_text("utf8")), {
-            "source": "lemo-opuscar", "lemo_slug": c["slug"], "license": "MIT (lemo-opuscar docs), Stylist layer ours",
+            "source": "lemo-opuscar", "lemo_slug": c["slug"], "license": "CC BY-NC 4.0 (lemo-opuscar docs), Stylist layer ours",
             "name_tr": NAME_TR.get(c["en"], c["en"]), "category_tr": CATEGORY_TR[c["cat_en"]], "category_en": c["cat_en"],
             "stylist": {"sfx_families": sfx_families(section(md, "Sound")),
                         "motion": {k: prof[k] for k in ("cuts", "rig", "move_frames", "ease", "reveal", "mblur")},
@@ -337,7 +336,7 @@ def main():
         if ov.exists():
             meta = merge(meta, json.loads(ov.read_text("utf8")))
         (dst / "style.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), "utf8")
-        head = f"<!-- Stylist edition of lemo-opuscar `{c['slug']}` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->\n"
+        head = f"<!-- Stylist edition of lemo-opuscar `{c['slug']}` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->\n"
         (dst / "STYLE.md").write_text(head + md + layer_md(meta), "utf8")
         made += 1
     write_catalog()

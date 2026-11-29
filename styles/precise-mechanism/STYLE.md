@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `precise-mechanism` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `precise-mechanism` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Color-Coded Mechanism — Style Prompt
 
 > A real mechanism built in 3D and coloured like an anatomy plate: a pale ground, one flat colour per subsystem, the part being explained in a single accent. The machine runs truthfully (true ratios, true rates, true physics), and the camera cuts it open, explodes it by system and follows the force through it.
@@ -135,7 +135,6 @@ above name a camera move or transition, keep it and run it on that rig. Music ge
 **SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
 - `FOLEY/MECHANICAL` — search word "mechanism"
 - `UI/CLICK` — search word "ticks"
-- `WHOOSH/SWISH` — search word "swish"
 
 **Motion profile**: camera rig `calm` (kit `motion/motion_pro.js` `RIGS`); continuous camera over one sheet; typical move 10–14 frames; default curve `softLand`, never linear; text reveal `draw` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
 

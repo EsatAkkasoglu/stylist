@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `pop-art` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `pop-art` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Pop Art — Style Prompt
 
 > Sixties screen-print and pop-art poster language used to tell something: Ben-Day dots fixed to the paper, heavy black key lines, flat red, yellow and blue, plates that never quite register. Every frame is one whole printed poster; the camera pushes into the dots, pulls back to the wall of prints, and moves through the shapes of the print itself.
@@ -68,7 +68,7 @@ Framing: the subject is a whole print or a whole wall; at key moments one print 
 
 ## 7. Sound palette
 
-- The print shop is the foley: squeegee drags (band-passed noise), stamps (low thump plus a paper slap), paper whooshes for camera moves, a card flick for every flip, a single thunk per plate, a low granular crackle under anything that spreads.
+- The print shop is the foley: squeegee drags (band-passed noise), stamps (low thump plus a paper slap), a card flick for every flip, a single thunk per plate, a low granular crackle under anything that spreads.
 - Music in a sixties register: vibraphone, marimba, upright or jazz bass, conga, shaker, hand claps, muted and staccato trumpet; exotica, lounge or surf colours rather than orchestral pads. Darker passages strip the groove to a bass pedal and bowed vibraphone.
 - One-note-per-copy: a repeated visual event (each flip, each stamp) can carry a pitched note that climbs a scale.
 - Silence: before a turn, drop to a held low note for under a second; the first sound after it is a flip or a stamp.
@@ -141,7 +141,6 @@ above name a camera move or transition, keep it and run it on that rig. Music ge
 **SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
 - `IMPACT/HIT` — search word "stamps"
 - `FOLEY/PAPER` — search word "paper"
-- `WHOOSH/SWISH` — search word "whooshes"
 
 **Motion profile**: camera rig `editorial` (kit `motion/motion_pro.js` `RIGS`); print-registration jumps with a slide; typical move 10–14 frames; default curve `snapSettle`, never linear; text reveal `rise` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
 

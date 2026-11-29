@@ -1,0 +1,848 @@
+{
+ "archive-lighttable": {
+  "colors": [
+   "#F7F9FB",
+   "#15171A",
+   "#FF5A1F"
+  ],
+  "accent": "#FF5A1F"
+ },
+ "art-deco": {
+  "colors": [],
+  "accent": null
+ },
+ "ascii-crt": {
+  "colors": [],
+  "accent": null
+ },
+ "assembly-line-diagram": {
+  "colors": [
+   "#F2ECE0",
+   "#1D2030",
+   "#24345A",
+   "#FBF7EE",
+   "#EE9F87",
+   "#E04A2F"
+  ],
+  "accent": "#E04A2F"
+ },
+ "backrooms": {
+  "colors": [
+   "#D5BD66",
+   "#4D3D26",
+   "#8C763C",
+   "#9FC7C0",
+   "#E6ECE6",
+   "#5E8F96"
+  ],
+  "accent": "#8C763C"
+ },
+ "bauhaus-shapes": {
+  "colors": [
+   "#F8F7F3",
+   "#0E9F7A",
+   "#2138C8",
+   "#F4E04D",
+   "#D5DCEE",
+   "#161C3A"
+  ],
+  "accent": "#0E9F7A"
+ },
+ "blueprint": {
+  "colors": [
+   "#18336B",
+   "#2A58A6",
+   "#E7F0F9",
+   "#0D1116",
+   "#3A6DA8",
+   "#5B8CC4"
+  ],
+  "accent": "#18336B"
+ },
+ "brick-toy": {
+  "colors": [
+   "#C91A09",
+   "#0055BF",
+   "#F2CD37",
+   "#237841",
+   "#F2F2EE",
+   "#1B2A34"
+  ],
+  "accent": "#0055BF"
+ },
+ "briefing-board": {
+  "colors": [],
+  "accent": null
+ },
+ "caption-news": {
+  "colors": [
+   "#F7F5EF",
+   "#FFC21A",
+   "#0E0E0C",
+   "#151512",
+   "#FF4A3D",
+   "#8D8B83"
+  ],
+  "accent": "#FFC21A"
+ },
+ "cel-anime-80s": {
+  "colors": [],
+  "accent": null
+ },
+ "chalkboard": {
+  "colors": [],
+  "accent": null
+ },
+ "circuit-board": {
+  "colors": [
+   "#05190F",
+   "#1C6A44",
+   "#4AA977",
+   "#D9B25B",
+   "#F2EEE1"
+  ],
+  "accent": "#1C6A44"
+ },
+ "city-symphony": {
+  "colors": [
+   "#EDE8DF",
+   "#B0AAA0",
+   "#D9772F",
+   "#000000"
+  ],
+  "accent": "#D9772F"
+ },
+ "colored-pencil": {
+  "colors": [
+   "#F8F4EA",
+   "#8DAA45",
+   "#5E8A3A",
+   "#B3D4E6",
+   "#4D3018",
+   "#66402A"
+  ],
+  "accent": "#4D3018"
+ },
+ "comic-history": {
+  "colors": [
+   "#F1E8D2",
+   "#2B2219",
+   "#6E93D6",
+   "#5D6672",
+   "#A6CCD3",
+   "#C8463A"
+  ],
+  "accent": "#C8463A"
+ },
+ "comic-teardown": {
+  "colors": [
+   "#1E2126",
+   "#CFE3D6",
+   "#EAD6AE",
+   "#7A6A55",
+   "#8CB2D3",
+   "#5E86AC"
+  ],
+  "accent": "#5E86AC"
+ },
+ "countdown": {
+  "colors": [
+   "#06080A",
+   "#0B0E11",
+   "#F2F5F7",
+   "#7C878D",
+   "#FF5B1F",
+   "#FF3B30"
+  ],
+  "accent": "#FF5B1F"
+ },
+ "crayon-book": {
+  "colors": [
+   "#F4EFE3"
+  ],
+  "accent": null
+ },
+ "crayon-world": {
+  "colors": [
+   "#6CB24A",
+   "#C8452F"
+  ],
+  "accent": "#C8452F"
+ },
+ "dark-documentary": {
+  "colors": [
+   "#B3DBFF",
+   "#F2C48D",
+   "#FF8C78",
+   "#EEF2F6",
+   "#C4CED8",
+   "#96A2B0"
+  ],
+  "accent": "#FF8C78"
+ },
+ "dark-keynote": {
+  "colors": [
+   "#B7F34A",
+   "#8B7CFF",
+   "#FF7A1A"
+  ],
+  "accent": "#FF7A1A"
+ },
+ "data-physical": {
+  "colors": [
+   "#C4BEB4",
+   "#C8CCD1",
+   "#9FD3D6",
+   "#D2B07A",
+   "#1C1D20",
+   "#D4521C"
+  ],
+  "accent": "#D4521C"
+ },
+ "dataviz": {
+  "colors": [],
+  "accent": null
+ },
+ "desktop-flythrough": {
+  "colors": [
+   "#E7E4F3",
+   "#CBC5E2",
+   "#FCFBFF",
+   "#1D1A2E",
+   "#807A96",
+   "#E2DFEE"
+  ],
+  "accent": "#807A96"
+ },
+ "double-exposure": {
+  "colors": [],
+  "accent": null
+ },
+ "engraving": {
+  "colors": [
+   "#F1E8D2",
+   "#1C1510"
+  ],
+  "accent": "#F1E8D2"
+ },
+ "firefly-pointillism": {
+  "colors": [
+   "#050708",
+   "#060907",
+   "#B2A076",
+   "#F5ECC6",
+   "#A3B286",
+   "#EEF5D6"
+  ],
+  "accent": "#B2A076"
+ },
+ "flat-space-explainer": {
+  "colors": [
+   "#1D2052",
+   "#252A63",
+   "#30367C",
+   "#4D7CFE",
+   "#3A5FD9",
+   "#3FD8AE"
+  ],
+  "accent": "#3A5FD9"
+ },
+ "flow-field": {
+  "colors": [
+   "#ECE0C4",
+   "#E9D3A6",
+   "#262C38",
+   "#2C3A4A",
+   "#3E525C",
+   "#705C3A"
+  ],
+  "accent": "#705C3A"
+ },
+ "game-show": {
+  "colors": [
+   "#FFB870",
+   "#FFA85A"
+  ],
+  "accent": "#FFA85A"
+ },
+ "gilded-illumination": {
+  "colors": [
+   "#22379A",
+   "#C8321F",
+   "#3F8F7A",
+   "#D97A8A",
+   "#2A1A10",
+   "#C99A3E"
+  ],
+  "accent": "#C8321F"
+ },
+ "glass-product": {
+  "colors": [],
+  "accent": null
+ },
+ "halftone-dossier": {
+  "colors": [],
+  "accent": null
+ },
+ "hardcore-info": {
+  "colors": [
+   "#141414",
+   "#FBFBF9",
+   "#DCDCD8",
+   "#F6F5F0",
+   "#5A5955",
+   "#EDEDEA"
+  ],
+  "accent": "#5A5955"
+ },
+ "hd-2d": {
+  "colors": [],
+  "accent": null
+ },
+ "hologram-hud": {
+  "colors": [],
+  "accent": null
+ },
+ "impasto": {
+  "colors": [
+   "#D97757",
+   "#F0A07A",
+   "#F6C0A0"
+  ],
+  "accent": "#D97757"
+ },
+ "ink-wash": {
+  "colors": [
+   "#F2ECDE",
+   "#B02E22"
+  ],
+  "accent": "#B02E22"
+ },
+ "instruction-manual": {
+  "colors": [
+   "#CFCBC2",
+   "#F4F1EA",
+   "#1E1D1B",
+   "#FFFFFF",
+   "#ECE8DF",
+   "#DCD7CC"
+  ],
+  "accent": "#DCD7CC"
+ },
+ "ipad-sketch": {
+  "colors": [
+   "#F3EADB",
+   "#43362E",
+   "#A8998A",
+   "#DC6A4C",
+   "#F1C04F"
+  ],
+  "accent": "#F1C04F"
+ },
+ "iso-infographic": {
+  "colors": [
+   "#231A2C"
+  ],
+  "accent": null
+ },
+ "isometric-picture-book": {
+  "colors": [
+   "#F1E8D8",
+   "#EAE2D3",
+   "#F2E5CE",
+   "#2A2E29",
+   "#D0573A",
+   "#3D6B59"
+  ],
+  "accent": "#D0573A"
+ },
+ "kino-montage": {
+  "colors": [
+   "#D52B1E",
+   "#141210",
+   "#EDE4D0"
+  ],
+  "accent": "#D52B1E"
+ },
+ "lidar-survey": {
+  "colors": [
+   "#05080A",
+   "#1F3F35",
+   "#5C9A7A",
+   "#E2F3DC",
+   "#C8B38C",
+   "#BDB5A6"
+  ],
+  "accent": "#1F3F35"
+ },
+ "living-screencast": {
+  "colors": [],
+  "accent": null
+ },
+ "lowpoly-island": {
+  "colors": [],
+  "accent": null
+ },
+ "manga-panels": {
+  "colors": [
+   "#F3F0E8",
+   "#121212",
+   "#F03C1E",
+   "#00FF00",
+   "#FF0000"
+  ],
+  "accent": "#00FF00"
+ },
+ "map-explainer": {
+  "colors": [
+   "#0E2230",
+   "#1F5A5C",
+   "#E8D2A6",
+   "#FFA63D",
+   "#FFC36B",
+   "#D9E6EE"
+  ],
+  "accent": "#FFA63D"
+ },
+ "marker-paper": {
+  "colors": [
+   "#FAF9F5",
+   "#1B1C20",
+   "#E23B2E",
+   "#2456D6",
+   "#463F33"
+  ],
+  "accent": "#2456D6"
+ },
+ "memphis-diorama": {
+  "colors": [
+   "#25214A",
+   "#FFFCF6",
+   "#FFD36E",
+   "#FF9E7A",
+   "#FFD234",
+   "#FF7EB3"
+  ],
+  "accent": "#FFD234"
+ },
+ "microgame": {
+  "colors": [
+   "#2A0F5C",
+   "#FF2E88",
+   "#FFC928",
+   "#1FD1D1"
+  ],
+  "accent": "#1FD1D1"
+ },
+ "microscope": {
+  "colors": [
+   "#F4F1EC",
+   "#0B0D0F",
+   "#2A3036",
+   "#181B1F"
+  ],
+  "accent": "#2A3036"
+ },
+ "midcentury-toon": {
+  "colors": [],
+  "accent": null
+ },
+ "neon-tubes": {
+  "colors": [
+   "#1FF2D9",
+   "#FF3D9E",
+   "#FF2A08",
+   "#3D75FF",
+   "#0A1626",
+   "#2A0B0D"
+  ],
+  "accent": "#FF2A08"
+ },
+ "news-package": {
+  "colors": [
+   "#121417",
+   "#1B1E23",
+   "#22262C",
+   "#F2CF1D",
+   "#F8DE4A",
+   "#D8B30C"
+  ],
+  "accent": "#D8B30C"
+ },
+ "newsreel": {
+  "colors": [
+   "#EFE7D6",
+   "#17140F",
+   "#F3EEE4",
+   "#D6CFC0",
+   "#D9D4CA",
+   "#9E978A"
+  ],
+  "accent": "#9E978A"
+ },
+ "one-bit-dither": {
+  "colors": [
+   "#16161A",
+   "#E9E6D6"
+  ],
+  "accent": "#E9E6D6"
+ },
+ "one-line": {
+  "colors": [
+   "#F4EFE4",
+   "#1D1A17"
+  ],
+  "accent": null
+ },
+ "oscilloscope-math": {
+  "colors": [
+   "#010402",
+   "#0B2412",
+   "#4DFF88",
+   "#8DFFB0",
+   "#E6FFEC",
+   "#FFB547"
+  ],
+  "accent": "#FFB547"
+ },
+ "paper-lantern": {
+  "colors": [
+   "#0A1330",
+   "#6A86C2",
+   "#3F5A92",
+   "#0E1532",
+   "#FFB862",
+   "#F0C890"
+  ],
+  "accent": "#FFB862"
+ },
+ "paper-popup": {
+  "colors": [],
+  "accent": null
+ },
+ "papercut-red": {
+  "colors": [
+   "#D2201F",
+   "#C8102E",
+   "#D7261E"
+  ],
+  "accent": "#C8102E"
+ },
+ "pen-plotter": {
+  "colors": [
+   "#F1ECDF",
+   "#16161C",
+   "#763C1A",
+   "#686662",
+   "#CC221A"
+  ],
+  "accent": "#CC221A"
+ },
+ "pictogram-motion": {
+  "colors": [],
+  "accent": null
+ },
+ "pip-simulation": {
+  "colors": [
+   "#FF9A8F",
+   "#FFF4E6",
+   "#F3F6FF",
+   "#4A6FE3",
+   "#8B67D6",
+   "#E0607E"
+  ],
+  "accent": "#4A6FE3"
+ },
+ "pixel-rpg": {
+  "colors": [],
+  "accent": null
+ },
+ "pop-art": {
+  "colors": [
+   "#E4232B",
+   "#FFD21F",
+   "#1E62B0",
+   "#141414",
+   "#F8F2E2"
+  ],
+  "accent": "#FFD21F"
+ },
+ "precise-mechanism": {
+  "colors": [
+   "#F3F0EA",
+   "#DDD8CF",
+   "#25282D",
+   "#E6B94F",
+   "#79B09F",
+   "#8A97D4"
+  ],
+  "accent": "#E6B94F"
+ },
+ "printed-long-take": {
+  "colors": [
+   "#16171B",
+   "#EDE5CD",
+   "#C4332B",
+   "#DFA443"
+  ],
+  "accent": "#C4332B"
+ },
+ "risograph": {
+  "colors": [
+   "#F4EEE2",
+   "#0078BF",
+   "#FFE800",
+   "#FF48B0",
+   "#00838A",
+   "#FF7477"
+  ],
+  "accent": "#0078BF"
+ },
+ "rubber-hose": {
+  "colors": [],
+  "accent": null
+ },
+ "satellite-briefing": {
+  "colors": [
+   "#070B0E",
+   "#A1A7A9",
+   "#F2F5F6",
+   "#FFBE55"
+  ],
+  "accent": "#FFBE55"
+ },
+ "scifi-toon": {
+  "colors": [],
+  "accent": null
+ },
+ "scratch-film": {
+  "colors": [
+   "#050403",
+   "#FFF4DC",
+   "#1FB39A",
+   "#2F86FF",
+   "#FF3220",
+   "#FFC81C"
+  ],
+  "accent": "#FFC81C"
+ },
+ "security-xray": {
+  "colors": [
+   "#080F1A"
+  ],
+  "accent": null
+ },
+ "shadow-puppet": {
+  "colors": [],
+  "accent": null
+ },
+ "silent-film": {
+  "colors": [],
+  "accent": null
+ },
+ "silhouette-rhythm": {
+  "colors": [
+   "#090307",
+   "#FFF6DC",
+   "#FFB347",
+   "#FC4D2B",
+   "#E0245C",
+   "#380A52"
+  ],
+  "accent": "#E0245C"
+ },
+ "silkscreen-poster": {
+  "colors": [
+   "#F6CD98",
+   "#EE9A73",
+   "#9A7FA8",
+   "#3E7079",
+   "#1E3B3F",
+   "#FBE6B4"
+  ],
+  "accent": "#1E3B3F"
+ },
+ "sketchnote": {
+  "colors": [
+   "#FBFAF6",
+   "#1E1E22",
+   "#5B5852",
+   "#F5AA00"
+  ],
+  "accent": "#F5AA00"
+ },
+ "spreadsheet": {
+  "colors": [
+   "#DAD9D3",
+   "#B8F25A",
+   "#E8382D",
+   "#2A2F6C",
+   "#FFB21F",
+   "#17120A"
+  ],
+  "accent": "#FFB21F"
+ },
+ "spy-titles": {
+  "colors": [
+   "#1B1714",
+   "#EFE4C9",
+   "#D23A22",
+   "#E2A52A",
+   "#161A22",
+   "#ECE6D6"
+  ],
+  "accent": "#D23A22"
+ },
+ "stained-glass": {
+  "colors": [],
+  "accent": null
+ },
+ "stick-explainer": {
+  "colors": [
+   "#F3F0EA",
+   "#24242C",
+   "#9C978C",
+   "#E2DDD2",
+   "#EB4A2A",
+   "#E9E4DA"
+  ],
+  "accent": "#EB4A2A"
+ },
+ "swiss-motion": {
+  "colors": [
+   "#EAE9E5",
+   "#FFFFFF",
+   "#111111",
+   "#E30613",
+   "#F2F0EA",
+   "#141414"
+  ],
+  "accent": "#E30613"
+ },
+ "teardown": {
+  "colors": [
+   "#34363A",
+   "#0D0E10",
+   "#F1EFE9",
+   "#FF6B3D"
+  ],
+  "accent": "#FF6B3D"
+ },
+ "telestrator": {
+  "colors": [
+   "#0C1411",
+   "#FFD400",
+   "#3FD8FF",
+   "#FF3B30",
+   "#F4F1E8",
+   "#080C0E"
+  ],
+  "accent": "#FFD400"
+ },
+ "text-flash-cuts": {
+  "colors": [
+   "#D4162B",
+   "#0A0A0C",
+   "#F2EFE8",
+   "#8D8A84",
+   "#D8D4CC",
+   "#26262A"
+  ],
+  "accent": "#D4162B"
+ },
+ "thermal-camera": {
+  "colors": [
+   "#000008",
+   "#120554",
+   "#4D0894",
+   "#991294",
+   "#DB3352",
+   "#FA7812"
+  ],
+  "accent": "#4D0894"
+ },
+ "tilt-shift": {
+  "colors": [],
+  "accent": null
+ },
+ "transit-map": {
+  "colors": [
+   "#1B1918",
+   "#F2EEE5",
+   "#1B1C1E",
+   "#4A4740",
+   "#BCD6EA",
+   "#8FB5D6"
+  ],
+  "accent": "#8FB5D6"
+ },
+ "ukiyoe": {
+  "colors": [],
+  "accent": null
+ },
+ "urban-sketch": {
+  "colors": [
+   "#C3C96F",
+   "#7FA04A",
+   "#9FBCD6",
+   "#D8C6A0",
+   "#7FA6B8",
+   "#C9573F"
+  ],
+  "accent": "#C9573F"
+ },
+ "vintage-collage": {
+  "colors": [
+   "#ECDFC2",
+   "#F6EEDB",
+   "#221C17",
+   "#C65F3A",
+   "#2F7F7A",
+   "#E1AB3B"
+  ],
+  "accent": "#E1AB3B"
+ },
+ "visual-investigation": {
+  "colors": [
+   "#0B0C0E",
+   "#141619",
+   "#2E3238",
+   "#ECEAE4",
+   "#8B9097",
+   "#4A4F57"
+  ],
+  "accent": "#2E3238"
+ },
+ "watercolor": {
+  "colors": [
+   "#F3E2C8",
+   "#9FB4C4",
+   "#5F7486",
+   "#C8442A",
+   "#E8E0C0",
+   "#8EA860"
+  ],
+  "accent": "#C8442A"
+ },
+ "white-model": {
+  "colors": [
+   "#F3F3F1"
+  ],
+  "accent": null
+ },
+ "whiteboard": {
+  "colors": [
+   "#23262C",
+   "#2A5CB3",
+   "#D97757",
+   "#2E8B57",
+   "#C8363A",
+   "#1F2A44"
+  ],
+  "accent": "#2A5CB3"
+ },
+ "woodcut": {
+  "colors": [],
+  "accent": null
+ }
+}

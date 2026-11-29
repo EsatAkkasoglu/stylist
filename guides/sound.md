@@ -19,7 +19,6 @@ The kit does steps 2, 6 and the checks for you (`get_kit`, save into the project
 |---|---|---|---|---|
 | soft UI tap, card select | UI/CLICK | warm | sharp | < 150 ms |
 | hard, metallic, mechanical | UI/CLICK or FOLEY/MECHANICAL | bright | sharp | short |
-| camera move, card fly-in | WHOOSH/SWISH | warm or bright | soft or swell | ≈ the move's length |
 | build-up before a reveal | DESIGNED/RISER | any | swell | ends on the reveal frame |
 | big reveal, logo slam | IMPACT/HIT | dark/sub | sharp | 300–1500 ms |
 | success, reward, CTA | DESIGNED/CHIME | bright | sharp | < 1 s |
@@ -31,14 +30,17 @@ The kit does steps 2, 6 and the checks for you (`get_kit`, save into the project
 
 - `delay_ms = frame / fps * 1000` → `adelay=delay_ms|delay_ms`.
 - UI clicks: on the press frame, or **1 frame early**.
-- Whoosh: its loudest point on the camera's **fastest** frame (not its start).
+- **No whooshes, ever.** No whoosh, swoosh, swish, air dive ("thin air thickening as the camera comes down") or tape/ribbon pull, for camera moves, cards, wipes or anything else. They mask the narrator and read as cheap. A camera move with no physical event is silent. The library has no WHOOSH/SWISH role any more, and `mix_pro.py` skips such cues.
+- **Few sounds.** At most 2 one-shots in any 10 s (mix_pro enforces it, loudest role kept). One sound per visual event that matters, not per animation.
 - Big reveal: leave **3–8 frames of silence** right before the impact.
-- 3–4 sound families per film (clicks, whooshes, one chime, one main impact). Never the same file twice in a row. Each trigger: rate ×0.96–1.04 and gain ±2 dB: `aresample=48000,asetrate=48000*1.03,aresample=48000,volume=1.5dB`. The first `aresample` matters: most library files are 44.1 kHz, and `asetrate=48000*…` on them shifts pitch ~12 %, not 3 %.
+- 3–4 sound families per film (clicks, paper, one chime, one main impact). Never the same file twice in a row. Each trigger: rate ×0.96–1.04 and gain ±2 dB: `aresample=48000,asetrate=48000*1.03,aresample=48000,volume=1.5dB`. The first `aresample` matters: most library files are 44.1 kHz, and `asetrate=48000*…` on them shifts pitch ~12 %, not 3 %.
 - Two ways to lay the cues: the library's own numpy buffer (`core/audio/sfx.py` → `add(buf, x, at_seconds, gain, pan)`; decode a library file to 48 kHz mono float first), or one ffmpeg `adelay` per cue summed with `amix=normalize=0` into `sfx_bus.wav`. Either way, ducking below runs on the stems.
 
 ## Levels, relative to the music bed
 
-small click **+3 dB** · whoosh / card move **+4 dB** · main action / chime **+6 dB** · big opening hit **+8 dB** (the loudest moment of the film).
+small click / riser **−2 dB** · chime **0 dB** · main action, big hit **+2 dB** (the loudest moment of the film). Effects sit at or under the music bed, never over the voice: the old +3…+8 dB was too loud and covered words.
+
+**The SFX duck under the voice too** (milder than the music, about 6 dB): mix_pro sidechains the SFX bus from the voice (`ratio 2.5`, attack 10 ms, release 300 ms). A sound that lands on a word must not cover it.
 
 ## Ducking (music under voice) — measured, not guessed
 

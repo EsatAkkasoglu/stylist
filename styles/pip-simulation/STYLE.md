@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `pip-simulation` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `pip-simulation` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Blob Simulation — Style Prompt
 
 > A crowd of small flocked characters, the Pips, runs a real simulation on a warm paper lab board: evolution, games, epidemics, queues, markets. The rules are written in code, the outcome is computed, and the result is shown with the Pips themselves: they are the data points, and at the end they line up into the chart.
@@ -137,7 +137,6 @@ above name a camera move or transition, keep it and run it on that rig. Music ge
 
 **SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
 - `UI/CLICK`
-- `WHOOSH/SWISH`
 - `IMPACT/HIT`
 
 **Motion profile**: camera rig `editorial` (kit `motion/motion_pro.js` `RIGS`); continuous camera, chart builds; typical move 10–14 frames; default curve `softLand`, never linear; text reveal `wipe` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.

@@ -13,16 +13,24 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const STYLES = join(ROOT, "styles");            // our catalog, built by tools/import_styles.py
 const KIT = join(ROOT, "kit");
 const CATALOG = join(ROOT, "sfx_library", "sfx_catalog.json");
-const GUIDES = ["creative", "music", "sound", "motion", "3d", "blender", "operator"];
+const GUIDES = ["creative", "music", "sound", "motion", "3d", "blender", "operator", "cartoon-short", "longform-2d"];
 const GENRES = ["auto", "none", "cinematic-pulse", "future-pop", "lofi-chill", "synthwave", "ambient-wonder", "chiptune", "jazz-combo", "hot-jazz",
   "minimal-pulse", "folk-acoustic", "chamber-march", "baroque-motor", "east-asian", "drone-sparse", "city-pop", "rock-opening"];   // kit/audio/score.py GENRES
 const MOODS = ["auto", "bright", "playful", "warm", "calm", "wonder", "tense", "dark", "epic"];                                   // kit/audio/score.py MOODS
-const ROLES = ["UI/CLICK", "WHOOSH/SWISH", "IMPACT/HIT", "DESIGNED/RISER", "DESIGNED/CHIME", "DESIGNED/ALERT",
+const ROLES = ["UI/CLICK", "IMPACT/HIT", "DESIGNED/RISER", "DESIGNED/CHIME", "DESIGNED/ALERT",
   "FOLEY/PAPER", "FOLEY/DOOR", "FOLEY/MECHANICAL", "AMBIENCE", "MISC"];
-const LEVEL_DB = { "UI/CLICK": 3, "WHOOSH/SWISH": 4, "DESIGNED/RISER": 4, "DESIGNED/CHIME": 6, "IMPACT/HIT": 8 };
+const LEVEL_DB = { "UI/CLICK": -2, "DESIGNED/RISER": -2, "DESIGNED/CHIME": 0, "IMPACT/HIT": 2 };   // over the music bed; was +3..+8: too loud, masked the voice (2026-11-25)
 // The skills this router can hand a request to. The user names one; the site passes it through.
+// Each takes a catalogue style; the cartoon short has its own fixed look, so it is reached through get_guide instead.
 const SKILLS = {
-  "lemo-opuscar": "Use the `lemo-opuscar` skill (plugin lemolab/lemo-opuscar). If it isn't installed, clone https://github.com/lemomo-ai/lemo-opuscar and follow its AGENTS.md.",
+  "lemo-opuscar": {
+    use: "Use the `lemo-opuscar` skill (plugin lemolab/lemo-opuscar). If it isn't installed, clone https://github.com/lemomo-ai/lemo-opuscar and follow its AGENTS.md.",
+    flow: "brief → one round of questions → TREATMENT.md → style frames → produce → self-check → deliver.",
+  },
+  "stylist-operator": {
+    use: "Use the `stylist-operator` skill (skills/stylist-operator in the Stylist repo). If it isn't installed, call `get_guide` {\"topic\": \"operator\"} and follow it step by step. Free tools only: no paid generators, stock sites or rented GPUs.",
+    flow: "brief with fixed rules → music written and measured first → preview gates reviewed from frames → notes turned into versioned tasks → final render once → deliver.",
+  },
 };
 
 const readJson = p => JSON.parse(readFileSync(p, "utf8"));
@@ -45,7 +53,7 @@ const styleSpec = slug => ({ meta: readJson(join(STYLES, slug, "style.json")), s
 const noStyle = (style, near) => fail(`No style "${style}". Closest: ${near.join(", ") || "none, call list_styles"}`);
 
 function kitFiles(dir = KIT) {
-  return readdirSync(dir).flatMap(f => {
+  return readdirSync(dir).filter(f => !f.startsWith("__") && !f.startsWith(".") && !f.endsWith(".pyc")).flatMap(f => {   // no __pycache__ bytecode
     const p = join(dir, f);
     return statSync(p).isDirectory() ? kitFiles(p) : [relative(KIT, p).split(sep).join("/")];
   });
@@ -92,7 +100,7 @@ server.registerTool("build_brief", {
   inputSchema: {
     request: z.string().min(3).describe("what the user wants the film to be about, in their words"),
     style: z.string().describe("slug, Turkish, English or Chinese name"),
-    skill: z.enum(Object.keys(SKILLS)).default("lemo-opuscar"),
+    skill: z.enum(Object.keys(SKILLS)).default("lemo-opuscar").describe("which skill runs the brief on the user's machine: lemo-opuscar (its renderers) or stylist-operator (the free-tools operator routine with preview gates)"),
     duration_s: z.number().positive().max(600).optional(),
     aspect: z.enum(["16:9", "9:16", "1:1"]).optional(),
     language: z.string().optional().describe("film language; default: the language the request is written in"),
@@ -111,16 +119,18 @@ server.registerTool("build_brief", {
     : `\`${music}\` groove (customer's choice) played by the style's band: \`${JSON.stringify({ ...(band.render ?? band), groove: music })}\``;
   const engine = band.render?.engine === "synth" ? "`audio/synth.py` (Surge XT)" : "`audio/notes.py` (MusicXML + General MIDI)";
   const feel = mood === "auto" ? "read the topic's feeling from the request (bright, playful, warm, calm, wonder, tense, dark, epic)" : `\`${mood}\``;
-  const demo = meta.lemo_slug
-    ? `\nTechniques from the library's demo: \`sh "<skill dir>/scripts/setup.sh" demo ${meta.lemo_slug}\`, only after TREATMENT.md is written.` : "";
+  const lemo = skill === "lemo-opuscar";   // TREATMENT.md, setup.sh and DEMO.md are lemo-opuscar's workflow
+  const demo = !meta.lemo_slug ? ""
+    : lemo ? `\nTechniques from the library's demo: \`sh "<skill dir>/scripts/setup.sh" demo ${meta.lemo_slug}\`, only after TREATMENT.md is written.`
+    : `\nOptional: if the lemo-opuscar library is on the machine, its \`${meta.lemo_slug}\` demo shows working techniques for this look; otherwise build the engine from STYLE.md.`;
   return text(`# Production brief
 
 ## The user's request (topic and story are theirs; never bend it toward the style's demo)
 ${request}
 
 ## Skill
-${SKILLS[skill]}
-Follow its workflow: brief → one round of questions → TREATMENT.md → style frames → produce → self-check → deliver.
+${SKILLS[skill].use}
+Follow its workflow: ${SKILLS[skill].flow}
 
 ## Style: ${hit.name_tr} / ${hit.name_en} (${hit.slug}) — ${hit.category_tr}
 ${hit.needs_images ? "**Needs an image generator** on the user's machine. Check it before anything else; without one, offer other styles.\n" : ""}STYLE.md is fixed for the look: keep every rule on palette, type, drawing and materials. Camera, motion and pacing follow the Stylist cinematic standard (its "Stylist layer" at the end, guide "motion"), which also gives the SFX families to search.${demo}
@@ -137,7 +147,7 @@ ${styleMd}
 STYLE.md wins on the look and the foley materials; its camera grammar runs on the Stylist camera rig (guide "motion": never-resting camera, camera-based transitions, idle life, three depth layers, staggered spring entrances). The music genre comes from the customer or the Stylist layer, the music level from guide "music".
 0. **Clear the creative bar** (guide "creative"): three concepts, pick the most surprising; hook in frame 1; checks C1–C11 on the contact sheet. A plain literal walkthrough is not acceptable.
 0. **Content first, then the cut**: write the film as numbered beats (one plain voice line + what must be seen + a label each), call \`plan_edit\` with them to get the shot-by-shot edit in this style's own language, and show that table to the user for approval before recording voice or animating.
-0. **Build on the style's own engine**: after TREATMENT.md, \`setup.sh demo <slug>\`, read DEMO.md, copy its engine into the project.
+${lemo ? "0. **Build on the style's own engine**: after TREATMENT.md, \`setup.sh demo <slug>\`, read DEMO.md, copy its engine into the project." : "0. **Build the style's engine in code** from STYLE.md (and the lemo-opuscar demo if it is installed), checked at the operator's first preview gate."}
 1. In the one round of questions, if the film needs 3D objects or characters, ask the 3D question from guide "3d" (this style's default: ${meta.stylist?.three_d ?? "none"}).${/karakter|character|figür|figure|person|kişi|robot|hayvan|animal|maskot|mascot|blender/i.test(request) || (meta.stylist?.three_d && meta.stylist.three_d !== "none")
   ? `
    **3D in Blender** (characters or complex props): follow guide "blender": a spec in head heights, a rig-ready proxy from kit \`blender/character_blockout.py\` so animation starts at once, the real model on top (half + Mirror, quads, joint loops, .L/.R rig, IK with poles, Preserve Volume), and kit \`blender/character_check.py\` must PASS and its sheet must be looked at before animating. Measure, never assume.` : ""}
@@ -272,14 +282,14 @@ ${JSON.stringify(p.shots, null, 1)}
 
 server.registerTool("get_guide", {
   title: "Production guide",
-  description: "Router rules Claude follows while producing: 'creative' (concepts, hook, checks C1–C11 against simple films), 'music' (genres, energy arc, level against the voice), 'sound' (SFX choice, frame placement, ducking, loudness, checks), 'motion' (cinematic standard: camera rig, motion blur, idle life, depth layers, stagger, kinetic type; easing; gates G0–G6), '3d' (code-only 3D, skeletonless rigs, optional Blender), 'blender' (Blender characters and props: spec, proxy, quads, mirror, .L/.R rig with IK, weights, measured checks; previews, render once, versions), 'operator' (run a film from brief to final with free tools: brief rules, music measured first, review gates, notes as tasks, making-of cut).",
+  description: "Router rules Claude follows while producing: 'creative' (concepts, hook, checks C1–C11 against simple films), 'music' (genres, energy arc, level against the voice), 'sound' (SFX choice, frame placement, ducking, loudness, checks), 'motion' (cinematic standard: camera rig, motion blur, idle life, depth layers, stagger, kinetic type; easing; gates G0–G6), '3d' (code-only 3D, skeletonless rigs, optional Blender), 'blender' (Blender characters and props: spec, proxy, quads, mirror, .L/.R rig with IK, weights, measured checks; previews, render once, versions), 'operator' (run a film from brief to final with free tools: brief rules, music measured first, review gates, notes as tasks, making-of cut), 'cartoon-short' (vertical 20-60 s cartoon short: 10 ideas, script, voiceover-timed bean-head cards in an inked three.js world; kit cartoon-short/), 'longform-2d' (3-15 min 2D explainers with the third-party reachmora-2d-longform skill, if installed, under Stylist rules).",
   inputSchema: { topic: z.enum(GUIDES) },
   annotations: RO,
 }, async ({ topic }) => text(readFileSync(join(ROOT, "guides", `${topic}.md`), "utf8")));
 
 server.registerTool("get_kit", {
   title: "Production kit code",
-  description: "Ready, tested helper code Claude saves into the user's project and runs there: frame-locked SFX mix with ducking, word beats, mix verification, quality gates G0–G6, camera rig + motion blur + idle + stagger + kinetic type reveals + deterministic easing, skeletonless 3D rigs, optional Blender: prop export, rig-ready character proxy (character_blockout.py) and the character checker with a rest/posed sheet (character_check.py). No file: lists them.",
+  description: "Ready, tested helper code Claude saves into the user's project and runs there: frame-locked SFX mix with ducking, word beats, mix verification, quality gates G0–G6, camera rig + motion blur + idle + stagger + kinetic type reveals + deterministic easing, skeletonless 3D rigs, optional Blender: prop export, rig-ready character proxy (character_blockout.py) and the character checker with a rest/posed sheet (character_check.py), and the cartoon-short engine (cartoon-short/: save every file at the same relative path, then run its tools/setup.sh). No file: lists them.",
   inputSchema: { file: z.string().optional().describe("path from the list, e.g. 'audio/mix_pro.py'") },
   annotations: RO,
 }, async ({ file }) => {
@@ -308,14 +318,14 @@ server.registerTool("search_sfx", {
   const words = query?.toLowerCase().split(/\s+/).filter(Boolean) || [];
   const onsetOf = a => (a < 20 ? "sharp" : a < 150 ? "soft" : "swell");
   const rows = readJson(CATALOG)
-    .filter(s => (!role || s.role === role) && (!brightness || s.brightness === brightness)
+    .filter(s => s.role !== "WHOOSH/SWISH" && (!role || s.role === role) && (!brightness || s.brightness === brightness)
       && (!onset || onsetOf(s.attack_ms) === onset) && (!max_ms || s.duration_ms <= max_ms)
       && (!min_ms || s.duration_ms >= min_ms) && !exclude_ids.includes(s.id))
     .map(s => ({ s, score: words.filter(w => `${s.title} ${s.description} ${s.tags.join(" ")}`.toLowerCase().includes(w)).length }))
     .filter(r => !words.length || r.score > 0)
     .sort((a, b) => b.score - a.score || (a.s.clipped ?? false) - (b.s.clipped ?? false) || (a.s.license === "cc0" ? -1 : 1))   // clipped last, then prefer CC0: no credit needed
     .slice(0, limit)
-    .map(({ s: { path, ...s } }) => ({ ...s, ...(opts.sfxBase ? { url: `${opts.sfxBase}/sfx_library/${path}` } : { path: join(ROOT, "sfx_library", path) }), level_db_over_music: LEVEL_DB[s.role] ?? 3 }));
+    .map(({ s: { path, ...s } }) => ({ ...s, ...(opts.sfxBase ? { url: `${opts.sfxBase}/sfx_library/${path}` } : { path: join(ROOT, "sfx_library", path) }), level_db_over_music: LEVEL_DB[s.role] ?? -3 }));
   return rows.length ? text(rows) : fail("No match. Loosen a filter, or use a \"synth\" cue in mix_pro.py (lemo core/audio/sfx.py; guide 'sound').");
 });
 

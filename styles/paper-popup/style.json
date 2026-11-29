@@ -18,7 +18,7 @@
  "dur": 133.0,
  "source": "lemo-opuscar",
  "lemo_slug": "paper-popup",
- "license": "MIT (lemo-opuscar docs), Stylist layer ours",
+ "license": "CC BY-NC 4.0 (lemo-opuscar docs), Stylist layer ours",
  "name_tr": "Kâğıt Pop-up Kitap",
  "category_tr": "3D & Minyatür",
  "stylist": {
@@ -26,10 +26,6 @@
    {
     "role": "FOLEY/PAPER",
     "query": "paper"
-   },
-   {
-    "role": "WHOOSH/SWISH",
-    "query": "swish"
    },
    {
     "role": "IMPACT/HIT",

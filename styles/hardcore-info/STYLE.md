@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `hardcore-info` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `hardcore-info` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Line-Art Cutaway — Style Prompt
 
 > A real-sized object, modelled in 3D and traced live into a black-line technical drawing on warm white paper: it turns, comes apart, is cut open and is flown into, while numbered leaders, dimension lines and section hatching stay attached to its parts. One single accent colour belongs to the one path the film explains (a signal, a current, an airflow).
@@ -76,7 +76,7 @@ It is not an exploded teardown (dark studio, physically based light, a photograp
 ## 7. Sound palette
 
 - Score: tuned mallets and plucks — vibraphone (hard mallets for pulses, bowed for pads), glockenspiel, harp sweeps, pizzicato or jazz bass — plus a very quiet sixteenth-note "plotter tick". Clean, precise, never orchestral swells or drums.
-- Foley is generated from picture events and sounds like drafting and small mechanics: a narrow noise band sweeping with the section plane, light ticks when text writes, a ratchet when a ruler extends, soft whooshes when layers lift, a metallic click plus a low knock when they seat, a rising thin tone following the accent, a short swell when it floods, a falling tone when it drains.
+- Foley is generated from picture events and sounds like drafting and small mechanics: a narrow noise band sweeping with the section plane, light ticks when text writes, a ratchet when a ruler extends, a metallic click plus a low knock when they seat, a rising thin tone following the accent, a short swell when it floods, a falling tone when it drains.
 - Two near-silences per film (only a bowed pad or room tone) before the turn and before the solution; the first sound after each is one of the most important in the film.
 - Mix: narration compressed, then about 10 dB above music + foley by RMS; music yields 300 Hz–4 kHz; foley that would sit in the speech band (high hiss, sweeps) stays under the voice and swells only between sentences. Master at −14 LUFS, true peak ≤ −1 dB.
 - Voice: a calm, low documentary narrator, about 2.5 words per second, at least 0.6 s between sentences.
@@ -137,7 +137,6 @@ above name a camera move or transition, keep it and run it on that rig. Music ge
 - `UI/CLICK` — search word "tick"
 - `DESIGNED/RISER` — search word "swells"
 - `FOLEY/MECHANICAL` — search word "mechanics"
-- `WHOOSH/SWISH` — search word "whooshes"
 
 **Motion profile**: camera rig `calm` (kit `motion/motion_pro.js` `RIGS`); continuous camera over one sheet; typical move 10–14 frames; default curve `softLand`, never linear; text reveal `draw` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
 

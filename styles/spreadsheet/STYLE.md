@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `spreadsheet` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `spreadsheet` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Spreadsheet Film — Style Prompt
 
 > A whole film inside one spreadsheet window. Cells are the pixels, conditional formatting paints the pictures, the formula bar speaks the lines, and the camera is the sheet's own zoom and scroll. Every picture is made of numbers, and the picture turns out to be the answer.
@@ -70,7 +70,7 @@ Framing: a judged comparison is wholly in frame and held ≥ 2.5 s; at key momen
 
 ## 7. Sound palette
 
-- **The sheet's foley**: key clicks for every typed character, a clack + low thump on Enter, a short tick per hop of the selected cell, one tiny sine blip per painted cell (pitch rising with progress), a ratchet click per opened column, a soft blip per landing cell (pitch by height), mouse clicks, a small pop for menus and results, a ding for a winning value, air whooshes on big zooms. Drive all of it from the page's event list so each sound sits on its frame.
+- **The sheet's foley**: key clicks for every typed character, a clack + low thump on Enter, a short tick per hop of the selected cell, one tiny sine blip per painted cell (pitch rising with progress), a ratchet click per opened column, a soft blip per landing cell (pitch by height), mouse clicks, a small pop for menus and results, a ding for a winning value. Drive all of it from the page's event list so each sound sits on its frame.
 - **Music**: office-pop instruments (kit, electric bass, piano stabs, marimba, xylophone, glockenspiel). Accelerate by thickening the pattern (half-time → four on the floor, sixteenth mallets), not by changing tempo.
 - **Silence** is a real cut of the music (foley may stay) right before a clue or a turn; the first sound after it should be a key moment.
 - Mix: voice compressed and about 10 dB over the music by RMS, music carved 300 Hz–4 kHz under speech, −14 LUFS, true peak ≤ −1 dB. Voice: a calm explainer.

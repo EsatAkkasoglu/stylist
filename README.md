@@ -20,11 +20,12 @@ Kullanıcı isteği + stil ──► build_brief ──► kullanıcının Claud
 |---|---|
 | `server/index.mjs` | MCP sunucusu (stdio). 7 araç: `build_brief`, `list_styles`, `get_style`, `plan_edit` (adımları stilin kurgu diline çevirir), `get_guide`, `search_sfx`, `get_kit` |
 | `styles/` | **Bizim stil kataloğumuz.** 99 stil, her biri `<slug>/STYLE.md` + `style.json` + (isteğe bağlı) `overrides.json`; `catalog.json` hepsinin listesi |
-| `guides/` | Claude'a verilen üretim kuralları: `sound.md`, `motion.md`, `3d.md` |
-| `kit/` | Kullanıcının projesinde çalışan kod: `audio/` (mix_pro, beats, verify_mix), `gates/` (G0–G6), `motion/` (kamera rig, idle, stagger, easing), `three/` (iskeletsiz 3D), `blender/` (isteğe bağlı) |
+| `guides/` | Claude'a verilen üretim kuralları: `sound.md`, `motion.md`, `3d.md`, `cartoon-short.md` (dikey çizgi film kısası), `longform-2d.md` (3–15 dk 2D anlatım, ReachMora skill'i kuruluysa) |
+| `kit/` | Kullanıcının projesinde çalışan kod: `audio/` (mix_pro, beats, verify_mix), `gates/` (G0–G6), `motion/` (kamera rig, idle, stagger, easing), `three/` (iskeletsiz 3D), `blender/` (isteğe bağlı), `cartoon-short/` (çizgi film kısası motoru: three.js + Playwright) |
 | `sfx_library/` | Yerel CC0 ses kütüphanesi: `files/`, `sfx_catalog.json` (akustik indeks), `credits.txt` |
 | `tools/` | Bizim bakım araçlarımız: `import_styles.py` (lemo → bizim stiller), `sfx_library.py` (ses indir + indeksle) |
 | `test/` | Uçtan uca testler |
+| `site/` | **Stylist Studio**: MCP'nin web arayüzü (React + Three.js). 7 aracı canlı çalıştırır, stilleri, sesleri, rehberleri ve kiti gösterir. Tasarım sistemi: `site/DESIGN.md` |
 
 ## Stiller nasıl özelleştiriliyor
 
@@ -47,11 +48,33 @@ Gizlemek için `{"stylist": {"hidden": true}}`. **Tamamen kendi stilimiz:** `sty
 
 ## Skill'ler
 
-`skills/` altında iki Claude skill'i var; ikisi de rehberi MCP'den (`get_guide`) yükler:
+`skills/` altında üç Claude skill'i var; hepsi rehberi MCP'den (`get_guide`) yükler:
 - `stylist-operator`: kısa bir filmi baştan sona yönetir. Brief, önce müzik, ön izleme kapıları ve sürümlü düzeltmeler (yalnızca ücretsiz araçlar).
 - `stylist-character`: yerel Blender'da animasyona hazır karakter: taslak gövde, rig, ölçülü kontrol ve poz sayfası.
+- `stylist-cartoon-short`: 20–60 sn dikey çizgi film kısası: 10 fikir, senaryo, seslendirmeye zamanlanmış film (kit `cartoon-short/`).
 
 Kurmak için klasörü `~/.claude/skills/` altına kopyala.
+
+## Web arayüzü: Stylist Studio (`site/`)
+
+Aynı Vercel projesinde `/` adresinde yayınlanır, `/mcp` uç noktasıyla konuşur (aynı köken, JSON-RPC). Ne gösterir:
+3D yönlendirici sahnesi (sunucu durumuna tepki verir), canlı MCP durum çubuğu (bağlantı, gecikme, kip),
+`Ctrl/⌘+K` komut paleti, her araç çağrısının parametre, süre, ham JSON-RPC ve sonucunu gösteren araç çağrıları
+çekmecesi, 100 stilin kataloğu (71'i STYLE.md'deki gerçek paletiyle, 29'u kategori tonuyla), skill seçimli (lemo-opuscar
+veya stylist-operator) brif ve kurgu planı formları, dalga formlu ses arama, rehber okuyucu, kit kod
+görüntüleyici ve Claude'a bağlanma adımları. Sunucuya ulaşılamazsa gerçek sunucudan kaydedilmiş yanıtlarla
+(`site/src/mcp/fixtures.json`) çalışmaya devam eder; `?mock=1` bunu zorlar, `?endpoint=<url>` başka bir sunucuya bağlar.
+Tasarım sistemi (açık "stüdyo" teması, Bricolage Grotesque, görünüm başına tek birincil eylem): `site/DESIGN.md`.
+
+```bash
+npm run site                         # geliştirme: http://localhost:5173 (gerçek router /mcp'de, Vite eklentisiyle)
+cd site && npm test                  # birim testleri (vitest)
+cd site && npm run build && npm run e2e   # üretim derlemesi + uçtan uca testler (Playwright, masaüstü + mobil, axe)
+node site/scripts/snapshot.mjs       # sunucu değişince kayıtlı yanıtları (mock) yenile
+```
+
+Vercel: `vercel.json` önce kök ve `site/` bağımlılıklarını kurar, `site/dist`'i yayınlar (ses dosyaları
+`sfx_library/files` derlemeye kopyalanır), `/mcp` yine `api/mcp.mjs` fonksiyonuna gider.
 
 ## Kurulum ve komutlar
 
@@ -78,5 +101,5 @@ eğitim amaçlı istediğin gibi kullan; gelir getiren YouTube/Instagram/TikTok 
 satışı lisans dışıdır. Yapay zekâ ajanları için not: `AGENTS.md`. Ticari lisans ve ücretli ortaklık:
 esat.akkasoglu@astrocom.space
 
-Stil metinleri lemo-opuscar'dan (MIT, github.com/lemomo-ai/lemo-opuscar) alınır, her STYLE.md başında belirtilir.
+Stil metinleri lemo-opuscar'dan (CC BY-NC 4.0, © Lemomo (LemoLab), github.com/lemomo-ai/lemo-opuscar) alınır, her STYLE.md başında belirtilir. Web arayüzündeki örnek filmler lemo-opuscar demo filmleridir (CC BY 4.0), Türkçe seslendirme Stylist'indir (`tools/previews/`).
 Sesler: Openverse/Freesound CC0 ve PD; Lots of Sounds örnekleri atıf ister (`credits.txt`).

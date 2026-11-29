@@ -4,7 +4,8 @@
 
 cue_sheet.json: a list of cues, one per visual event (from window.EV or your own timeline):
   {"t": 3.25 | "frame": 78, "role": "UI/CLICK", "file": "<path from search_sfx>"}           real sound
-  {"t": 5.0, "role": "WHOOSH/SWISH", "synth": "whoosh", "args": {"d": 0.5}}                  fallback: lemo core/audio/sfx.py
+  {"t": 5.0, "role": "IMPACT/HIT", "synth": "thump", "args": {}}                             fallback: lemo core/audio/sfx.py
+  Never: whooshes / swooshes / air or tape sweeps (role WHOOSH/SWISH, synth "whoosh"): skipped with a warning.
   optional per cue: "level_db" (over the music bed; default by role), "align": "start"|"peak", "pan" (-1..1)
 
 Writes out_dir/sfx_bus.wav, music_ducked.wav (if music), mix.wav, mix_report.json.
@@ -16,9 +17,13 @@ from pathlib import Path
 import numpy as np
 
 SR = 48000
-LEVEL_DB = {"UI/CLICK": 3, "WHOOSH/SWISH": 4, "DESIGNED/RISER": 4, "DESIGNED/CHIME": 6, "IMPACT/HIT": 8}
+LEVEL_DB = {"UI/CLICK": -2, "DESIGNED/RISER": -2, "DESIGNED/CHIME": 0, "IMPACT/HIT": 2}   # over the music bed; was +3..+8: too loud
+DEFAULT_DB = -3
+BANNED = re.compile(r"whoosh|swoosh|swish|woosh|high_air|tape_pull", re.I)   # role or synth name: never placed (user, 2026-11-25)
+CAP, CAP_WIN = 2, 10.0                    # at most CAP sounds in any CAP_WIN seconds; the loudest roles win, the rest are dropped
+SFX_DUCK_RATIO = 2.5                      # the SFX bus also dips (~6 dB) while the voice speaks: no effect masks a word
 EARLY_FRAMES = {"UI/CLICK": 1}            # clicks land one frame before the press reads as "late"
-PEAK_ROLES = {"WHOOSH/SWISH"}             # whoosh: loudest point on the event frame, not its start
+PEAK_ROLES = set()                        # roles aligned on their loudest point (a cue can ask with "align": "peak")
 FMT = "aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo"
 
 
@@ -98,7 +103,19 @@ def place(cues, fps, dur, bed_db, seed=7, bed_at=None):
     rng = np.random.default_rng(seed)    # deterministic: the same cue sheet always gives the same mix
     bus = np.zeros((int(dur * SR) + SR, 2), np.float32)
     report, last_by_role = [], {}
-    for i, c in enumerate(sorted(cues, key=lambda c: c.get("t", c.get("frame", 0) / fps))):
+    tof = lambda c: c["t"] if "t" in c else c["frame"] / fps
+    ok = []
+    for c in cues:
+        if BANNED.search(f'{c.get("role", "")} {c.get("synth") or ""}'):
+            print(f"skipped: {c.get('role')} {c.get('synth') or ''} at {tof(c):.2f}s: whooshes are never used", file=sys.stderr); continue
+        ok.append(c)
+    keep = []                                                                  # density cap: loudest role first, then earliest
+    for c in sorted(ok, key=lambda c: (-c.get("level_db", LEVEL_DB.get(c.get("role", "MISC"), DEFAULT_DB)), tof(c))):
+        ts = sorted([tof(k) for k in keep] + [tof(c)])
+        if any(sum(s0 <= x < s0 + CAP_WIN for x in ts) > CAP for s0 in ts if tof(c) - CAP_WIN < s0 <= tof(c)):
+            print(f"dropped (density): {c.get('role')} at {tof(c):.2f}s", file=sys.stderr); continue
+        keep.append(c)
+    for i, c in enumerate(sorted(keep, key=tof)):
         role = c.get("role", "MISC")
         t = c["t"] if "t" in c else c["frame"] / fps
         t -= EARLY_FRAMES.get(role, 0) / fps
@@ -114,7 +131,7 @@ def place(cues, fps, dur, bed_db, seed=7, bed_at=None):
                 rate = 2 ** ((round(target) - pk) / 12)
         rate = c.get("rate", rate)
         x = decode(c["file"], rate) if c.get("file") else synth(c["synth"], c.get("args"))
-        level = c.get("level_db", LEVEL_DB.get(role, 3))
+        level = c.get("level_db", LEVEL_DB.get(role, DEFAULT_DB))
         here = bed_db if bed_at is None else max(bed_at(t), bed_db - 8)
         x *= 10 ** ((here + level + jitter - hit_db(x)) / 20)                 # loudness relative to the music bed at that moment
         pk = np.abs(x).max()
@@ -167,15 +184,19 @@ def mix(cue_sheet, out, music=None, vo=None, fps=24, dur=None, music_vs_vo=None)
     if music:
         ins += ["-i", str(music)]; graph.append(f"[{len(ins)//2-1}:a]{FMT},volume={music_gain:.2f}dB[mus]")
     if vo:
-        ins += ["-i", str(vo)]; graph.append(f"[{len(ins)//2-1}:a]{FMT},asplit=2[sc][vox]")
-    ins += ["-i", str(out / "sfx_bus.wav")]; graph.append(f"[{len(ins)//2-1}:a]{FMT}[fx]")
+        split = "asplit=3[sc][vox][scfx]" if music else "asplit=2[vox][scfx]"
+        ins += ["-i", str(vo)]; graph.append(f"[{len(ins)//2-1}:a]{FMT},{split}")
+    ins += ["-i", str(out / "sfx_bus.wav")]; graph.append(f"[{len(ins)//2-1}:a]{FMT}[fx0]")
+    if vo:   # the voice ducks the SFX too (milder than the music): an effect never sits on top of a word
+        graph.append(f"[fx0][scfx]sidechaincompress=threshold={10 ** ((vo_db - 15) / 20):.5f}:ratio={SFX_DUCK_RATIO}:attack=10:release=300[fx]")
+    else:
+        graph[-1] = graph[-1].replace("[fx0]", "[fx]")
     if music and vo:
         th = 10 ** ((vo_db - 15) / 20)   # measured, not guessed: a fixed 0.08 doesn't duck a -26 dB voice at all
         graph.append(f"[mus][sc]sidechaincompress=threshold={th:.5f}:ratio=6:attack=15:release=350,asplit=2[duck][duckout]")
         outs, parts = ["-map", "[duckout]", "-c:a", "pcm_s24le", str(out / "music_ducked.wav")], ["[duck]", "[vox]", "[fx]"]
     else:
         parts = (["[mus]"] if music else []) + (["[vox]"] if vo else []) + ["[fx]"]
-        if vo: graph[-2] = graph[-2].replace(",asplit=2[sc][vox]", "[vox]")
     graph.append(f"{''.join(parts)}amix=inputs={len(parts)}:duration=longest:normalize=0,atrim=0:{dur:.3f}[out]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(graph),
                     "-map", "[out]", "-c:a", "pcm_s24le", str(out / "mix.wav"), *outs], check=True)

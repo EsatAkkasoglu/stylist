@@ -18,7 +18,7 @@
  "dur": 49.0,
  "source": "lemo-opuscar",
  "lemo_slug": "papercut-red",
- "license": "MIT (lemo-opuscar docs), Stylist layer ours",
+ "license": "CC BY-NC 4.0 (lemo-opuscar docs), Stylist layer ours",
  "name_tr": "Kırmızı Kâğıt Kesme",
  "category_tr": "Geleneksel Sanatlar",
  "stylist": {
@@ -26,10 +26,6 @@
    {
     "role": "FOLEY/MECHANICAL",
     "query": "metallic"
-   },
-   {
-    "role": "WHOOSH/SWISH",
-    "query": "swish"
    },
    {
     "role": "IMPACT/HIT",

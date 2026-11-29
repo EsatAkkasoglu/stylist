@@ -18,7 +18,7 @@
  "dur": 52.0,
  "source": "lemo-opuscar",
  "lemo_slug": "map-explainer",
- "license": "MIT (lemo-opuscar docs), Stylist layer ours",
+ "license": "CC BY-NC 4.0 (lemo-opuscar docs), Stylist layer ours",
  "name_tr": "3D Harita Anlatım",
  "category_tr": "Veri & Harita",
  "stylist": {
@@ -30,10 +30,6 @@
    {
     "role": "DESIGNED/RISER",
     "query": "swell"
-   },
-   {
-    "role": "WHOOSH/SWISH",
-    "query": "whoosh"
    },
    {
     "role": "UI/CLICK",

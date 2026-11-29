@@ -34,6 +34,7 @@ const brief = await call("build_brief", { request: "Güneş panelinin nasıl ça
 assert.ok(!brief.err);
 for (const s of ["Güneş panelinin", "baroque-motor", "harpsichord", "audio/notes.py", "topic mood", "creative", "lemo-opuscar", "# Blueprint", "Mühendislik Planı", "Stylist layer", "setup.sh\" demo blueprint", "--size 1080x1920", "search_sfx", "G0–G6", "audio/mix_pro.py"]) assert.ok(brief.t.includes(s), `brief lacks ${s}`);
 assert.ok((await call("build_brief", { request: "test film", style: "blueprint", skill: "nope" })).err, "unknown skill rejected");
+{ const r = await call("build_brief", { request: "test film", style: "blueprint", skill: "stylist-operator" }); assert.ok(!r.err && r.t.includes("stylist-operator") && r.t.includes("preview gates") && !r.t.includes("TREATMENT.md"), "operator skill routed, without lemo-only steps"); }
 const quiet = await call("build_brief", { request: "sessiz bir film", style: "ukiyoe", music: "none", mood: "calm" });
 assert.ok(quiet.t.includes("no music") && !quiet.t.includes("shamisen\"") , "customer can turn music off");
 assert.ok((await call("build_brief", { request: "neşeli bir film", style: "ukiyoe", mood: "playful" })).t.includes("pluck:shamisen"), "style band in the brief");
@@ -41,11 +42,14 @@ assert.ok((await call("build_brief", { request: "neşeli bir film", style: "ukiy
 assert.ok((await call("get_guide", { topic: "sound" })).t.includes("mean_volume − 15"));
 assert.ok((await call("get_guide", { topic: "blender" })).t.includes("character_check.py") && (await call("get_guide", { topic: "operator" })).t.includes("Gates"));
 assert.ok((await call("get_kit", { file: "blender/character_blockout.py" })).t.includes("def build("), "character proxy in the kit");
+assert.ok((await call("get_guide", { topic: "cartoon-short" })).t.includes("setup.sh") && (await call("get_guide", { topic: "longform-2d" })).t.includes("not part of Stylist"));
+assert.ok((await call("get_kit", { file: "cartoon-short/engine/main.js" })).t.includes("renderFrame") && (await call("get_kit", { file: "cartoon-short/engine/index.html" })).t.includes("main.js"), "cartoon engine in the kit");
 assert.ok((await call("build_brief", { request: "bir robot karakterin hikayesi", style: "comic-teardown" })).t.includes("character_check.py"), "brief routes characters to the Blender guide");
 
-const w = JSON.parse((await call("search_sfx", { role: "WHOOSH/SWISH", limit: 3 })).t);
-assert.ok(w.length >= 1 && w.every(s => s.role === "WHOOSH/SWISH" && existsSync(s.path) && s.level_db_over_music === 4));
-const again = JSON.parse((await call("search_sfx", { role: "WHOOSH/SWISH", limit: 3, exclude_ids: [w[0].id] })).t);
+const w = JSON.parse((await call("search_sfx", { role: "IMPACT/HIT", limit: 3 })).t);
+assert.ok(w.length >= 1 && w.every(s => s.role === "IMPACT/HIT" && existsSync(s.path) && s.level_db_over_music === 2));
+assert.ok(!(await call("search_sfx", { query: "whoosh", limit: 30 })).t.includes("WHOOSH"), "no whooshes served");
+const again = JSON.parse((await call("search_sfx", { role: "IMPACT/HIT", limit: 3, exclude_ids: [w[0].id] })).t);
 assert.ok(!again.some(s => s.id === w[0].id), "exclude_ids respected");
 const sharp = JSON.parse((await call("search_sfx", { onset: "sharp", max_ms: 400 })).t);
 assert.ok(sharp.every(s => s.attack_ms < 20 && s.duration_ms <= 400));
@@ -91,4 +95,4 @@ for (const s of all) {
 }
 
 await client.close();
-console.log(`ok: ${tools.length} tools, ${all.length} styles, brief ${brief.t.length} chars, ${w.length} whooshes`);
+console.log(`ok: ${tools.length} tools, ${all.length} styles, brief ${brief.t.length} chars, ${w.length} impacts`);

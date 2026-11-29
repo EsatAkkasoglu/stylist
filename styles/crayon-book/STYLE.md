@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `crayon-book` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `crayon-book` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Crayon Picture Book — Style Prompt
 
 > A picture-book page drawn live in wax crayon on toothy paper, with a watercolour wash that reveals what the crayon was hiding.
@@ -62,7 +62,7 @@ Key figures ≥ 1/4 of frame height in close shots; keep bare paper at the botto
 
 - **Small wooden and metal-toothed instruments, no strings or grand piano**: ukulele or nylon guitar, clarinet or bassoon (bass, humour), music box (can wind down with a pitch droop), glockenspiel or celesta (a note per uncovered sparkle), toy piano (one note per counted thing), flute or recorder as the singing voice, shaker and woodblock. A simple lilt; one theme can be held back and heard in full once.
 - **Silence is a beat**: a full beat of nothing after a failure; a short breath before a wordless passage.
-- **Foley follows the material**: crayon = stick-slip band-passed noise whose grain follows stroke speed (colouring = rhythmic swishes); wet brush = soft low-passed noise with bristle grain, panned with the stroke; felt puffs, fabric swishes, a sharpener, a crayon set down, a page turn (lift / whoosh / flap). Ambience: faint crickets or birds, room tone, a distant clock.
+- **Foley follows the material**: crayon = stick-slip band-passed noise whose grain follows stroke speed (colouring = rhythmic swishes); wet brush = soft low-passed noise with bristle grain, panned with the stroke; felt puffs, fabric swishes, a sharpener, a crayon set down). Ambience: faint crickets or birds, room tone, a distant clock.
 - **Mix**: music under narration, rising for wordless passages; metal voices get a gentle high lift. −14 LUFS.
 - **Voice**: a soft, warm storyteller, short lines with breaths. Compress before EQ, cut the highs, de-ess, a warm near-field reverb far under the dry voice; a few dB over the bed, never louder. Whisper-check every line, dry and on the final mix. Avoid famous-book phrases.
 
@@ -121,7 +121,6 @@ above name a camera move or transition, keep it and run it on that rig. Music ge
 - `FOLEY/MECHANICAL` — search word "metal-toothed"
 - `AMBIENCE` — search word "wind"
 - `FOLEY/PAPER` — search word "crayon"
-- `WHOOSH/SWISH` — search word "swishes"
 
 **Motion profile**: camera rig `calm` (kit `motion/motion_pro.js` `RIGS`); slow drift, push-through with a focus pull; typical move 14–24 frames; default curve `softLand`, never linear; text reveal `focus` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
 

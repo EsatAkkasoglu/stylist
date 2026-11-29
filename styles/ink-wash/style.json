@@ -18,7 +18,7 @@
  "dur": 48.0,
  "source": "lemo-opuscar",
  "lemo_slug": "ink-wash",
- "license": "MIT (lemo-opuscar docs), Stylist layer ours",
+ "license": "CC BY-NC 4.0 (lemo-opuscar docs), Stylist layer ours",
  "name_tr": "Çin Mürekkep Resmi",
  "category_tr": "Geleneksel Sanatlar",
  "stylist": {
@@ -34,10 +34,6 @@
    {
     "role": "FOLEY/MECHANICAL",
     "query": "metal"
-   },
-   {
-    "role": "WHOOSH/SWISH",
-    "query": "whoosh"
    }
   ],
   "motion": {

@@ -18,7 +18,7 @@
  "dur": 38.8,
  "source": "lemo-opuscar",
  "lemo_slug": "teardown",
- "license": "MIT (lemo-opuscar docs), Stylist layer ours",
+ "license": "CC BY-NC 4.0 (lemo-opuscar docs), Stylist layer ours",
  "name_tr": "Patlatılmış Parça Görünüşü",
  "category_tr": "Çizgi Diyagramlar",
  "stylist": {
@@ -34,10 +34,6 @@
    {
     "role": "IMPACT/HIT",
     "query": "thud"
-   },
-   {
-    "role": "WHOOSH/SWISH",
-    "query": "swooshes"
    }
   ],
   "motion": {

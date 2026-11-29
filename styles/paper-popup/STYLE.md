@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `paper-popup` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `paper-popup` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Paper Pop-up Book — Style Prompt
 
 > A pop-up book on a real desk becomes a stage: flat cut-paper actors with white borders perform in front of paper sets that spring up from the page, under real lamp light and a real macro lens.
@@ -129,7 +129,6 @@ above name a camera move or transition, keep it and run it on that rig. Music ge
 
 **SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
 - `FOLEY/PAPER` — search word "paper"
-- `WHOOSH/SWISH` — search word "swish"
 - `IMPACT/HIT` — search word "thump"
 - `UI/CLICK` — search word "typing"
 

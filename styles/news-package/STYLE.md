@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `news-package` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `news-package` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Broadcast News Package — Style Prompt
 
 > A television newsroom's on-air package, built entirely in code: a sting that becomes the channel bug, a rundown of today's stories that opens and closes the bulletin, a lower-third strap that never leaves the bottom of the frame, and full-frame graphics (split-flap price boards, a line breaking a threshold, explainer maps, documents flying out of a city, quote cards, spec cards with proportion bars, stamps) that carry the facts. The style is the **package system plus its cutting rules**, not a drawing style. 16:9, a clean frame: no burned-in subtitles, no news crawl.
@@ -87,7 +87,7 @@ Structure to keep when you change the brand: one accent + one gold-like secondar
 | News theme | 120 BPM, minor key: spiccato violins in root–fifth–octave eighths, pizzicato bass on the beat, horn pads, a low-passed 16th-note saw pulse, kick on 1 and 3, snare on 2 and 4 | full under the rundown and the first story |
 | Section moods | markets: violins down an octave, tremolo, four-on-the-floor kick (heartbeat); policy: pizzicato and horns only | |
 | Signature hits | sting tutti; glockenspiel notes as the rundown rows land; timpani on hard cuts and story changes; one beat of silence before the biggest break, then the heaviest hit of the film; a held drone after the verdict stamp; a major-key lift for the last story; tutti on the end card | |
-| Foley | whoosh on wipes, flap clicks on split-flaps, stamp thump + clack, trading-room ticks under market charts, map clicks per lit country, a sonar ping on a city, paper and typewriter ticks on documents, click + glockenspiel on ticks | |
+| Foley | flap clicks on split-flaps, stamp thump + clack, trading-room ticks under market charts, map clicks per lit country, a sonar ping on a city, paper and typewriter ticks on documents, click + glockenspiel on ticks | |
 | Room | server-room hum under a tech plate, soft air under maps | very low |
 
 Master −14 LUFS, true peak ≤ −1 dBTP (`core/render/mux.sh`). Samples: VSCO 2 CE and VCSL (CC0); foley synthesised (`core/audio/sfx.py`).
@@ -169,7 +169,6 @@ above name a camera move or transition, keep it and run it on that rig. Music ge
 **SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
 - `IMPACT/HIT` — search word "hit"
 - `DESIGNED/RISER` — search word "drone"
-- `WHOOSH/SWISH` — search word "whoosh"
 - `UI/CLICK` — search word "clicks"
 
 **Motion profile**: camera rig `editorial` (kit `motion/motion_pro.js` `RIGS`); camera-led cuts: slide or push-through on motion; typical move 6–10 frames; default curve `accelExit`, never linear; text reveal `wipe` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.

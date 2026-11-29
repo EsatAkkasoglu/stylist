@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `ink-wash` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `ink-wash` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Chinese Ink Wash — Style Prompt
 
 > Xieyi ink painting on rice paper, animated: blank paper is space, one brushstroke is a mountain, a wave, a gesture or a cut.
@@ -132,7 +132,6 @@ above name a camera move or transition, keep it and run it on that rig. Music ge
 - `AMBIENCE` — search word "ambience"
 - `IMPACT/HIT` — search word "thud"
 - `FOLEY/MECHANICAL` — search word "metal"
-- `WHOOSH/SWISH` — search word "whoosh"
 
 **Motion profile**: camera rig `calm` (kit `motion/motion_pro.js` `RIGS`); slow, staged, push-through; typical move 16–24 frames; default curve `softLand`, never linear; text reveal `focus` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
 

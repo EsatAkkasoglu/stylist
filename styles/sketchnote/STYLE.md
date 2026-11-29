@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `sketchnote` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `sketchnote` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Sketchnote — Style Prompt
 
 > One page of visual notes on dot-grid paper, drawn while you watch: a black fineliner writes and draws, a grey marker gives volume and shadow, one yellow marker carries the single thing that matters. Banners, rounded boxes, fat arrows, icons and hand lettering grow stroke by stroke; the camera rides the pen across the page and ends by pulling back until the whole page reads as a poster.
@@ -72,7 +72,7 @@ A camera over a flat page: one world → screen function, zoom in log space, cen
 
 ## 7. Sound palette
 
-- **Foley from the strokes**: fineliner scratch (band-passed noise 2.4–6.5 kHz with paper-tooth grain), lettering (same pen, choppier), marker (softer, 0.7–3.2 kHz, a "fsh" per streak); level follows how many strokes are active on screen, with a soft ceiling; pan follows where the stroke is on screen; a faint nib tick on longer strokes. Paper-and-air whooshes for whips, dives, match cuts and the pull-back.
+- **Foley from the strokes**: fineliner scratch (band-passed noise 2.4–6.5 kHz with paper-tooth grain), lettering (same pen, choppier), marker (softer, 0.7–3.2 kHz, a "fsh" per streak); level follows how many strokes are active on screen, with a soft ceiling; pan follows where the stroke is on screen; a faint nib tick on longer strokes. dives, match cuts and the pull-back.
 - **Music**: small, wooden and plucked: marimba, pizzicato strings, kalimba accents, glockenspiel for sparkle, harp and vibraphone for a closing chord; bowed vibraphone for held, airy moments. No pads that fill the page's silence, no drums.
 - **Silence is pen-only**: the first seconds can be just the pen.
 - **Voice**: warm and clear, a teacher talking, slow (≈ 2–2.6 words/s), phrases split at commas with short breaths. Compress the voice, keep it ≈ 10 dB over the music by RMS; the music gives way in 300 Hz–4 kHz and ducks while she speaks; pens step back under the voice. Master −14 LUFS.
@@ -137,7 +137,6 @@ above name a camera move or transition, keep it and run it on that rig. Music ge
 **SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
 - `FOLEY/PAPER` — search word "scratch"
 - `UI/CLICK` — search word "tick"
-- `WHOOSH/SWISH` — search word "whooshes"
 
 **Motion profile**: camera rig `editorial` (kit `motion/motion_pro.js` `RIGS`); draw-on, camera reframes; typical move 8–12 frames; default curve `softLand`, never linear; text reveal `draw` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
 

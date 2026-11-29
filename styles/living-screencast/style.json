@@ -22,7 +22,7 @@
  "dur": 59.4,
  "source": "lemo-opuscar",
  "lemo_slug": "living-screencast",
- "license": "MIT (lemo-opuscar docs), Stylist layer ours",
+ "license": "CC BY-NC 4.0 (lemo-opuscar docs), Stylist layer ours",
  "name_tr": "Maskotlu Ekran Kaydı",
  "category_tr": "Ekran & Arayüz",
  "stylist": {
@@ -30,10 +30,6 @@
    {
     "role": "UI/CLICK",
     "query": "keyboard"
-   },
-   {
-    "role": "WHOOSH/SWISH",
-    "query": "swishes"
    },
    {
     "role": "DESIGNED/CHIME",

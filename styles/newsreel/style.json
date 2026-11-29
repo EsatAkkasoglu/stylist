@@ -18,7 +18,7 @@
  "dur": 54.6,
  "source": "lemo-opuscar",
  "lemo_slug": "newsreel",
- "license": "MIT (lemo-opuscar docs), Stylist layer ours",
+ "license": "CC BY-NC 4.0 (lemo-opuscar docs), Stylist layer ours",
  "name_tr": "1920'ler Haber Filmi",
  "category_tr": "Kurgu & Belgesel",
  "stylist": {
@@ -26,10 +26,6 @@
    {
     "role": "UI/CLICK",
     "query": "click"
-   },
-   {
-    "role": "WHOOSH/SWISH",
-    "query": "whoosh"
    },
    {
     "role": "FOLEY/PAPER",

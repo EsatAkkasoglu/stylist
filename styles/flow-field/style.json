@@ -18,7 +18,7 @@
  "dur": 52.0,
  "source": "lemo-opuscar",
  "lemo_slug": "flow-field",
- "license": "MIT (lemo-opuscar docs), Stylist layer ours",
+ "license": "CC BY-NC 4.0 (lemo-opuscar docs), Stylist layer ours",
  "name_tr": "Akış Alanı Rüzgâr Çizgileri",
  "category_tr": "Işık & Çizgi",
  "stylist": {
@@ -26,10 +26,6 @@
    {
     "role": "IMPACT/HIT",
     "query": "boom"
-   },
-   {
-    "role": "WHOOSH/SWISH",
-    "query": "whooshes"
    },
    {
     "role": "AMBIENCE",

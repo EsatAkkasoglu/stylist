@@ -18,7 +18,7 @@
  "dur": 52.0,
  "source": "lemo-opuscar",
  "lemo_slug": "precise-mechanism",
- "license": "MIT (lemo-opuscar docs), Stylist layer ours",
+ "license": "CC BY-NC 4.0 (lemo-opuscar docs), Stylist layer ours",
  "name_tr": "Renk Kodlu Mekanizma",
  "category_tr": "Çizgi Diyagramlar",
  "stylist": {
@@ -30,10 +30,6 @@
    {
     "role": "UI/CLICK",
     "query": "ticks"
-   },
-   {
-    "role": "WHOOSH/SWISH",
-    "query": "swish"
    }
   ],
   "motion": {

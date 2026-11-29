@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `double-exposure` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `double-exposure` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Double Exposure — Style Prompt
 
 > A silhouette is a window. A dark animal shape from the first exposure holds a second photograph, the place that animal carries with it, while the world outside the shape is where it is now. Monochrome photographs, warm lamps as the only colour, and a camera that moves the outline and the world inside it at different speeds, so the window and the place slide past each other.
@@ -131,7 +131,6 @@ above name a camera move or transition, keep it and run it on that rig. Music ge
 **SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
 - `FOLEY/MECHANICAL` — search word "shutter"
 - `UI/CLICK` — search word "click"
-- `WHOOSH/SWISH` — search word "whip"
 - `AMBIENCE` — search word "wind"
 
 **Motion profile**: camera rig `editorial` (kit `motion/motion_pro.js` `RIGS`); slide / whip pan, period grammar; typical move 8–12 frames; default curve `accelExit`, never linear; text reveal `focus` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.

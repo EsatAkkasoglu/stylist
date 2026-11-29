@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `map-explainer` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `map-explainer` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # 3D Map Explainer — Style Prompt
 
 > Real elevation and real imagery built into a three-dimensional map with the vertical exaggerated, lit by one warm, low sun; a sea coloured by its real depth; and over it a layer of data that glows, flows and lights up along true geography: routes, lanes, measurements, pillars. One camera falls from space into the place, flies over it, cuts it open, and climbs back out.
@@ -74,7 +74,7 @@ Transitions: dissolves through the atmosphere (globe ↔ map, with the cameras m
 ## 7. Sound palette
 
 - **Score**: low plucked strings for a pulse, cello spiccato when things move, bowed vibraphone and harp for light and air, hand chimes or glockenspiel for each thing that lights up, frame drum on downbeats, a horn swell under a quantity; a low sine pedal with 2nd and 3rd harmonics. Avoid the generic piano-and-strings bed.
-- **Foley**: thin high-altitude air that thickens as the camera comes down, a whoosh for each dive, small data ticks for terminals and rulers, a sub thump and an electric shimmer when a lane ignites, a low tearing sweep for the cut, a muffled undersea hush inside a cross-section, the sea under low shots, one pizzicato per pillar slab.
+- **Foley**: small data ticks for terminals and rulers, a sub thump and an electric shimmer when a lane ignites, a low tearing sweep for the cut, a muffled undersea hush inside a cross-section, the sea under low shots, one pizzicato per pillar slab.
 - **Silence**: under the cross-section the music thins to a pedal; before a verdict, half a bar of nothing.
 - **Mix**: narration compressed and ~10 dB (RMS) over the music; the music bus dips 300 Hz–4 kHz and ducks under each line; −14 LUFS, true peak ≤ −1 dB.
 
@@ -135,7 +135,6 @@ above name a camera move or transition, keep it and run it on that rig. Music ge
 **SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
 - `DESIGNED/CHIME` — search word "chimes"
 - `DESIGNED/RISER` — search word "swell"
-- `WHOOSH/SWISH` — search word "whoosh"
 - `UI/CLICK` — search word "ticks"
 
 **Motion profile**: camera rig `editorial` (kit `motion/motion_pro.js` `RIGS`); continuous camera, chart builds; typical move 10–14 frames; default curve `softLand`, never linear; text reveal `wipe` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.

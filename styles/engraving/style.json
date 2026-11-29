@@ -18,7 +18,7 @@
  "dur": 40.0,
  "source": "lemo-opuscar",
  "lemo_slug": "engraving",
- "license": "MIT (lemo-opuscar docs), Stylist layer ours",
+ "license": "CC BY-NC 4.0 (lemo-opuscar docs), Stylist layer ours",
  "name_tr": "Bakır Gravür",
  "category_tr": "Baskı & Gravür",
  "stylist": {
@@ -26,10 +26,6 @@
    {
     "role": "FOLEY/PAPER",
     "query": "paper"
-   },
-   {
-    "role": "WHOOSH/SWISH",
-    "query": "whoosh"
    },
    {
     "role": "IMPACT/HIT",

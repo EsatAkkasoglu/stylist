@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `backrooms` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `backrooms` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Liminal Found Footage — Style Prompt
 
 > Camcorder tapes recovered from empty, endless, fluorescent-lit spaces. Rules instead of monsters.

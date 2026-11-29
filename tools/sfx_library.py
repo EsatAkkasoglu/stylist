@@ -1,6 +1,6 @@
 """Local SFX library: download CC0 sounds, then index them by acoustic character.
 
-  uv run --no-project python tools/sfx_library.py fetch whoosh click impact riser   # Openverse (cc0/pdm, Freesound) + Lots of Sounds samples, then index
+  uv run --no-project python tools/sfx_library.py fetch click impact riser paper   # Openverse (cc0/pdm, Freesound) + Lots of Sounds samples, then index
   uv run --no-project python tools/sfx_library.py index                              # re-index what is already in sfx_library/
 (needs numpy in the project's .venv and ffmpeg on PATH)
 
@@ -16,6 +16,7 @@ FILES, SOURCES, CATALOG, CREDITS = LIB / "files", LIB / "sources.json", LIB / "s
 UA = {"User-Agent": "sfx-router/0.1"}
 SR = 22050
 
+BANNED_ROLES = {"WHOOSH/SWISH"}   # recognised so they can be dropped; not indexed, not fetched (they mask the voice)
 # UCS-style role from words in title/tags/query. First match wins, so specific roles come first.
 ROLES = [
     ("UI/CLICK", ["click", "tick", "tap", "button", "ui", "beep", "blip", "select"]),
@@ -159,9 +160,12 @@ def index():
             print(f"cannot index {p.name}: {e}", file=sys.stderr)
             continue
         tone, desc = character(ft)
+        role = role_of([m["title"], m["query"], " ".join(m["tags"])], ft)
+        if role in BANNED_ROLES:   # air whooshes / swooshes: never used in a film (user, 2026-11-25)
+            continue
         cat.append({"id": fid, "path": f"files/{p.name}",   # relative to sfx_library/; the router resolves it
                     "title": m["title"], "description": m.get("description", ""), "tags": m["tags"],
-                    "role": role_of([m["title"], m["query"], " ".join(m["tags"])], ft), "brightness": tone,
+                    "role": role, "brightness": tone,
                     "character": desc, **ft, "license": m["license"], "source": m["source"], "attribution": m["attribution"]})
     CATALOG.write_text(json.dumps(cat, indent=1, ensure_ascii=False), "utf8")
     print(f"{len(cat)} sounds indexed -> {CATALOG}")
@@ -169,4 +173,4 @@ def index():
 
 if __name__ == "__main__":
     cmd, *args = sys.argv[1:] or ["index"]
-    fetch(args or ["whoosh", "click", "impact", "riser", "chime", "paper", "swipe"]) if cmd == "fetch" else index()
+    fetch(args or ["click", "impact", "riser", "chime", "paper"]) if cmd == "fetch" else index()

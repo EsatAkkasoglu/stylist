@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `ascii-crt` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `ascii-crt` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # CRT ASCII Terminal: Style Prompt
 
 > Everything on screen is a real character on a monospace grid, lit by the phosphor of an old monochrome CRT.

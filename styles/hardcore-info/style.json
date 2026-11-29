@@ -18,7 +18,7 @@
  "dur": 52.0,
  "source": "lemo-opuscar",
  "lemo_slug": "hardcore-info",
- "license": "MIT (lemo-opuscar docs), Stylist layer ours",
+ "license": "CC BY-NC 4.0 (lemo-opuscar docs), Stylist layer ours",
  "name_tr": "Çizgi Kesit Görünüş",
  "category_tr": "Çizgi Diyagramlar",
  "stylist": {
@@ -34,10 +34,6 @@
    {
     "role": "FOLEY/MECHANICAL",
     "query": "mechanics"
-   },
-   {
-    "role": "WHOOSH/SWISH",
-    "query": "whooshes"
    }
   ],
   "motion": {

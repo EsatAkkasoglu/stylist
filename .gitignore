@@ -29,3 +29,14 @@ Thumbs.db
 
 .vercel
 .env*
+
+# site build and test output
+site/dist/
+site/test-results/
+site/playwright-report/
+site/*.tsbuildinfo
+
+# preview films: downloads and intermediate audio (large, regenerable)
+/.previews-work/
+# preview films: hosted outside git (see tools/previews/README.md)
+/site/public/previews/

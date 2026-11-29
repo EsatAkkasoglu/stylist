@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `vintage-collage` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `vintage-collage` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Vintage Engraving Collage — Style Prompt
 
 > A magazine collage made on a paper table: public-domain engravings, stamps, old photographs and printed ephemera are cut out with a white paper margin and laid over torn sheets of flat colour, and the pieces move like cut-out animation, on twos, with paper thickness and real shadows. Numbers are drawn as our own "data engravings": engraved lines that swell with the value.
@@ -66,7 +66,7 @@ A rostrum camera over a paper table: 2D only, but it can push, pull, pan, rise a
 
 - Paper foley for every piece: slides (band-passed noise with fibre grain), pats when a piece lands, slaps for type, flutter for flips and wings, scissors snips, typewriter keys and the carriage bell, a rubbing roller, the scrape of a growing chart.
 - Score from small-ensemble period instruments: tuba and bassoon staccato, pizzicato strings, clarinet, xylophone, glockenspiel, harp, woodblock, timpani; a march or music-hall oom-pah, with a minor turn where the story turns. No generic piano and strings.
-- One near-silence before the turn, and transitions carried by sound (a whoosh through a shape, a whip).
+- One near-silence before the turn, and transitions carried by sound (a whip).
 - With a voice: compress it and set it about 10 dB over the music; duck the music's 300 Hz–4 kHz band while it speaks.
 
 ## 8. Native moves
@@ -122,7 +122,6 @@ above name a camera move or transition, keep it and run it on that rig. Music ge
 - `FOLEY/PAPER` — search word "paper"
 - `UI/CLICK` — search word "type"
 - `DESIGNED/CHIME` — search word "bell"
-- `WHOOSH/SWISH` — search word "whoosh"
 
 **Motion profile**: camera rig `editorial` (kit `motion/motion_pro.js` `RIGS`); print-registration jumps with a slide; typical move 10–14 frames; default curve `snapSettle`, never linear; text reveal `rise` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
 

@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `blueprint` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `blueprint` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Blueprint — Style Prompt
 
 > Engineering drawings that come alive on a sheet of cyanotype paper: white technical line work on Prussian blue, drawn in drafting order, with annotations that move.
@@ -76,7 +76,7 @@ Keep storytelling shots close; full-sheet wides are rare. Keep the main figure a
 - **Options for the arc** (in any order, use what the story needs): instruments dropping out with a written-out ritardando into true silence; a single questioning figure alone; a suspended chord held without resolution under the magic; a full cadence on the stamp; the theme in augmentation for a close; adding a section per mechanism that joins.
 - **Silence** may contain paper sounds only.
 - **Voice**: dry, understated, reading design notes, a few short lines. Leave the most emotional moment voiceless.
-- **Mix**: music ducks well under voice (~0.36 ×), foley by half; whooshes low-passed so they don't mask consonants. −14 LUFS. Little added grain (the paper already has it).
+- **Mix**: music ducks well under voice (~0.36 ×), foley by half. −14 LUFS. Little added grain (the paper already has it).
 
 ## 8. Native moves
 

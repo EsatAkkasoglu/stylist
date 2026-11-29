@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `bauhaus-shapes` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `bauhaus-shapes` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Bauhaus Shapes — Style Prompt
 
 > An explainer told only with circles, squares, triangles, arcs and straight lines, set in opaque colour on a light, matte paper. Every shape is a quantity drawn to scale (area is the amount), the shapes are the characters, and type only names them. A thin construction grid lays out each scene before anything lands, and folds away when it is done.
@@ -73,7 +73,7 @@ Six colours per palette, assigned by role, never by hue:
 ## 7. Sound palette
 
 - Score: light tuned percussion and plucked strings (marimba, vibraphone, kalimba, harp, pizzicato) on a steady grid; chords land with each completed shape.
-- Effects follow the geometry: a ruling-pen hiss for each grid line, wooden clacks for squares locking, low thuds for slopes and drops (lower as a ball gets bigger), a kalimba note per ring climbing the scale, a whoosh for whips and swings.
+- Effects follow the geometry: a ruling-pen hiss for each grid line, wooden clacks for squares locking, low thuds for slopes and drops (lower as a ball gets bigger), a kalimba note per ring climbing the scale.
 - With a voice: compress it, sit the bed about 10 dB under it by RMS, dip the music in 300 Hz–4 kHz while a line plays.
 
 ## 8. Pitfalls
@@ -118,7 +118,6 @@ above name a camera move or transition, keep it and run it on that rig. Music ge
 
 **SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
 - `IMPACT/HIT` — search word "thuds"
-- `WHOOSH/SWISH` — search word "whoosh"
 
 **Motion profile**: camera rig `punchy` (kit `motion/motion_pro.js` `RIGS`); snap zoom on the beat; typical move 4–8 frames; default curve `snapSettle`, never linear; text reveal `track` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
 

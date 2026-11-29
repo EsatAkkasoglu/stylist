@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `caption-news` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `caption-news` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Caption News — Style Prompt
 
 > Social-video news that reads with the sound off. Real footage, photos and the source document are the ground; huge captions are the lead actor, slammed in a chunk at a time with one keyword on a yellow block. Hard cuts on a music grid, numbers that roll, a source tag that slides in whenever a figure appears, and the original document highlighted on screen before its number is believed. 16:9, built for a feed.
@@ -73,7 +73,7 @@ Vertical 9:16 is a different layout, not a crop: put the caption under a 1080×1
 | Voice | one brisk narrator (Kokoro, speed 1.1–1.17), numbers spelled out in the TTS text | compressed, ≈ 8 dB over the music |
 | Music | 120 BPM pulse in sampled instruments: kit (kick on the beat, hats on off-beats), eighth-note electric bass, a sixteenth-note marimba ostinato, vibraphone off-beat chords, glockenspiel accents, staccato brass stabs on the big numbers, timpani and suspended cymbal for turns | ducked ~45 % under the voice |
 | Structure | the hook hit on frame 4; a hard stop into silence before the turn (only natural sound and the question); the turn lands on a major-key brass hit; half-time and low strings for the threat; a snare build into the spike; a second short silence before the verdict; a major chord with bells on the verdict | |
-| Foley | every graphic action has a sound: chunk slam (click + thump), counter rattle (a tick every 45 ms), whoosh into each card, highlighter squeak, camera shutter on the freeze, stamp thump on a big number, pops for labels, ticks as map states fill, a riser into the map push | |
+| Foley | every graphic action has a sound: chunk slam (click + thump), counter rattle (a tick every 45 ms), highlighter squeak, camera shutter on the freeze, stamp thump on a big number, pops for labels, ticks as map states fill, a riser into the map push | |
 | Natural sound | the subject's own location sound (here a swarm), J-cut 0.3 s before the freeze, bed under the ending | not ducked below audibility |
 
 Master −14 LUFS, true peak ≤ −1 dBTP (`core/render/mux.sh`).
@@ -149,7 +149,6 @@ above name a camera move or transition, keep it and run it on that rig. Music ge
 - `IMPACT/HIT` — search word "hit"
 - `DESIGNED/CHIME` — search word "bells"
 - `UI/CLICK` — search word "click"
-- `WHOOSH/SWISH` — search word "whoosh"
 
 **Motion profile**: camera rig `editorial` (kit `motion/motion_pro.js` `RIGS`); camera-led cuts: slide or push-through on motion; typical move 6–10 frames; default curve `accelExit`, never linear; text reveal `wipe` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
 

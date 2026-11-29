@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `flow-field` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `flow-field` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Flow-field Wind Lines 流场风线 — Style Prompt
 
 > An invisible field — wind, current, traffic, any flow — made visible as thousands of thin ink streamlines engraved on warm paper, with darker strokes running along them at the local speed. The lines are computed from data or a physical model, never drawn by hand; they bend round coasts, mountains and objects, change colour as the magnitude crosses meaningful thresholds, and the camera travels over the printed world beneath them.
@@ -73,7 +73,7 @@ Tilt up to ~66° with haze; at low angles lines may lift off the ground slightly
 - **The field is the lead instrument:** filtered noise in three bands (body 90–420 Hz, mid 0.4–1.6 kHz, air 1.8–6.5 kHz) whose levels follow the mean magnitude on screen, and a narrow-band whistle whose pitch follows the strongest value (≈ 400 Hz + 24 Hz per m/s); slow deterministic gusting; pan toward the strongest part of the screen.
 - **Score underneath:** low sustained strings, a single long harmonic, sparse plucks or mallets. One soft pitched tone per data record (pitch rising with the category); a harp or pizzicato for each printed row.
 - **Silence:** music cut for a beat before a verdict; the field keeps blowing; the verdict lands on a low piano and timpani.
-- **Events:** contact with land is a low, muffled boom, never a crash; camera moves get soft whooshes.
+- **Events:** contact with land is a low, muffled boom, never a crash.
 - **Voice:** when the film narrates, a calm, factual voice that teaches the viewer to read the lines; compress it, keep it about 10 dB over the music and 8 dB over the wind, and let the wind and the music give way in 300 Hz–4 kHz under every line. Leave the loudest field moment and the beat before a verdict without words.
 - **Mix:** music never covers the field; about −16 LUFS before mastering, sample peak ≤ −5 dBFS so the master keeps its true peak under −1 dB, energy below 60 Hz under ~10 %.
 
@@ -139,7 +139,6 @@ above name a camera move or transition, keep it and run it on that rig. Music ge
 
 **SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
 - `IMPACT/HIT` — search word "boom"
-- `WHOOSH/SWISH` — search word "whooshes"
 - `AMBIENCE` — search word "wind"
 
 **Motion profile**: camera rig `calm` (kit `motion/motion_pro.js` `RIGS`); continuous, slow builds; typical move 12–20 frames; default curve `softLand`, never linear; text reveal `draw` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.

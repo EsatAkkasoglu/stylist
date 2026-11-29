@@ -18,7 +18,7 @@
  "dur": 60.0,
  "source": "lemo-opuscar",
  "lemo_slug": "kino-montage",
- "license": "MIT (lemo-opuscar docs), Stylist layer ours",
+ "license": "CC BY-NC 4.0 (lemo-opuscar docs), Stylist layer ours",
  "name_tr": "Konstrüktivist Montaj",
  "category_tr": "Kurgu & Belgesel",
  "stylist": {
@@ -30,10 +30,6 @@
    {
     "role": "FOLEY/MECHANICAL",
     "query": "clank"
-   },
-   {
-    "role": "WHOOSH/SWISH",
-    "query": "whoosh"
    },
    {
     "role": "FOLEY/PAPER",

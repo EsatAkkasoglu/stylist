@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `living-screencast` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `living-screencast` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Mascot Screencast — Style Prompt
 
 > A product walkthrough that looks like a real screen recording, where a low-resolution mascot lives inside a high-resolution interface and acts out what the software is doing.
@@ -134,7 +134,6 @@ above name a camera move or transition, keep it and run it on that rig. Music ge
 
 **SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
 - `UI/CLICK` — search word "keyboard"
-- `WHOOSH/SWISH` — search word "swishes"
 - `DESIGNED/CHIME` — search word "chimes"
 - `FOLEY/MECHANICAL` — search word "shutter"
 

@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `desktop-flythrough` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `desktop-flythrough` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Tabletop App Flythrough 桌面卡片穿梭 — Style Prompt
 
 > App screens and tools lie on a sunlit desk as printed paper cards; small pixel characters, popped up into voxel toys, carry the work from card to card, while one unbroken camera flies after them, whips between stops and finally pulls back over the whole desk.
@@ -78,7 +78,7 @@ Not a screen recording (no cursor, no glowing monitor, no real app chrome or log
 ## 7. Sound palette
 
 - **Score**: bright and warm, acoustic in feel: marimba (with vibraphone under long notes), plucked bass, a soft synthetic kick (a short sine sweep), claps, shaker, a quiet string pad. One key, diatonic chords, about one chord per bar. Under a voice the score is a light bed ducked about 16 dB while someone speaks; the full mallet theme plays where nobody speaks.
-- **Foley**: every action has a sound. Pop: a marimba note from the current chord plus an upward sweep. Hop: a soft tick. Landing: a felt thump. Press or stamp: a low thump with a crumble. Typing: dry key clicks. Ding: two bell notes from the chord. Camera whip: a whoosh sized by the measured camera speed. Pitched foley takes its notes from the score's chord table and sits on the 16th grid.
+- **Foley**: every action has a sound. Pop: a marimba note from the current chord plus an upward sweep. Hop: a soft tick. Landing: a felt thump. Press or stamp: a low thump with a crumble. Typing: dry key clicks. Ding: two bell notes from the chord. Pitched foley takes its notes from the score's chord table and sits on the 16th grid.
 - **Mix**: the voice leads (about −16 LUFS before delivery, −14 after); music 15–18 dB under the voice and lifted in the gaps; foley under the voice; the mix peaks under −1.5 dBFS and `mux.sh` masters it to −14 LUFS, true peak ≤ −1 dBTP. The final chord holds to the last half-second.
 
 ## 8. Native moves
@@ -159,7 +159,6 @@ above name a camera move or transition, keep it and run it on that rig. Music ge
 - `UI/CLICK` — search word "tick"
 - `IMPACT/HIT` — search word "thump"
 - `DESIGNED/CHIME` — search word "ding"
-- `WHOOSH/SWISH` — search word "whip"
 
 **Motion profile**: camera rig `punchy` (kit `motion/motion_pro.js` `RIGS`); one-take UI flythrough or snap zoom; typical move 8–12 frames; default curve `snapSettle`, never linear; text reveal `rise` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
 

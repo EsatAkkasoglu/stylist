@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `engraving` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `engraving` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Copperplate Engraving — Style Prompt
 
 > An intaglio plate that engraves itself: a burin cuts swelling lines into copper, a proof is pulled, and the figure builds up — outline, hatching, cross-hatching — until engraved lettering, magnified details and a hand-laid wash make a finished plate.
@@ -63,7 +63,7 @@ Framing: subject inside the plate mark, labels and roundels in the margins; orde
 
 ## 7. Sound palette
 
-- **Foley by material**: paper (peel crackle, slip tapped down, tissue rustle, sheet whoosh); press (roller rumble, thump); copper and steel (high band-passed burin hiss with chatter and faint plate ring, swarf pings, a tick on lift, circular scribe, burnishing rub); ink and water (pen scratch, ticks for cut letters, a water plip and wet brush swish). Hatching = micro-scratches denser each pass.
+- **Foley by material**: paper (peel crackle, slip tapped down, tissue rustle); press (roller rumble, thump); copper and steel (high band-passed burin hiss with chatter and faint plate ring, swarf pings, a tick on lift, circular scribe, burnishing rub); ink and water (pen scratch, ticks for cut letters, a water plip and wet brush swish). Hatching = micro-scratches denser each pass.
 - **Room**: a quiet workroom (faint clock), paper room once the print exists.
 - **Instruments** (choose): harpsichord, string quartet, solo cello or viola da gamba, lute, chamber organ, glass harmonica for a cold subject. Plucked and dry while lines are cut; bowed or sustained only when something soft arrives; tiny tings for a scribed ring, a low pluck on landing.
 - **Silence** is real: cut room tone too, keep at most one small sound.
@@ -133,7 +133,6 @@ above name a camera move or transition, keep it and run it on that rig. Music ge
 
 **SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
 - `FOLEY/PAPER` — search word "paper"
-- `WHOOSH/SWISH` — search word "whoosh"
 - `IMPACT/HIT` — search word "thump"
 - `UI/CLICK` — search word "tick"
 

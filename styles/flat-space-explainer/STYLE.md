@@ -1,4 +1,4 @@
-<!-- Stylist edition of lemo-opuscar `flat-space-explainer` (github.com/lemomo-ai/lemo-opuscar, MIT). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
+<!-- Stylist edition of lemo-opuscar `flat-space-explainer` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
 # Scale Zoom Explainer — Style Prompt
 
 > Solid flat shapes on a deep night-blue ground, each with one shade step and hard-edged ring "glows", drawn to true scale inside each frame, guided by a small character who is the camera's own lens. A continuous change of scale carries the viewer through orders of magnitude while a scale ribbon in the corner reads the field of view.
@@ -67,7 +67,7 @@ Subject at least a third of the frame height at key moments; titles and labels i
 ## 7. Sound palette
 
 - **Tuned percussion and plucks**: vibraphone (soft and bowed), glockenspiel, marimba, xylophone, harp, hand chimes; pizzicato strings and double bass; nylon guitar for warm human-scale moments; timpani and triangle for locks.
-- **Foley of a small machine**: servo whirrs for the lens, a shutter click for blinks, soft puffs and a low thruster bed, rising blips for each dot of a sight line, a click and a short bell when a ring locks, whooshes for dives.
+- **Foley of a small machine**: servo whirrs for the lens, a shutter click for blinks, soft puffs and a low thruster bed, rising blips for each dot of a sight line, a click and a short bell when a ring locks.
 - **Option for colour per level**: the same key and tempo throughout, a different lead instrument for each scale (bowed pad in space, marimba on Earth, guitar on a hand, pizzicato in minor inside a body, bells for the very small).
 - **Silence**: a held half-beat before a release, and one near-silence before the smallest reveal.
 - **Mix**: narration ~10 dB over music, music ducked and dipped 300 Hz–4 kHz under it; −14 LUFS, true peak ≤ −1 dB. Voice: a warm, unhurried teacher.
@@ -126,7 +126,6 @@ above name a camera move or transition, keep it and run it on that rig. Music ge
 - `DESIGNED/CHIME` — search word "chimes"
 - `FOLEY/MECHANICAL` — search word "shutter"
 - `UI/CLICK` — search word "click"
-- `WHOOSH/SWISH` — search word "whooshes"
 
 **Motion profile**: camera rig `punchy` (kit `motion/motion_pro.js` `RIGS`); snap zoom on the beat; typical move 4–8 frames; default curve `snapSettle`, never linear; text reveal `track` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
 

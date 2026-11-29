@@ -18,7 +18,7 @@
  "dur": 52.0,
  "source": "lemo-opuscar",
  "lemo_slug": "vintage-collage",
- "license": "MIT (lemo-opuscar docs), Stylist layer ours",
+ "license": "CC BY-NC 4.0 (lemo-opuscar docs), Stylist layer ours",
  "name_tr": "Eski Gravür Kolaj",
  "category_tr": "Baskı & Gravür",
  "stylist": {
@@ -34,10 +34,6 @@
    {
     "role": "DESIGNED/CHIME",
     "query": "bell"
-   },
-   {
-    "role": "WHOOSH/SWISH",
-    "query": "whoosh"
    }
   ],
   "motion": {
