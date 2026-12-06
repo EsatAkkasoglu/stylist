@@ -1,0 +1,68 @@
+{
+  "slug": "clay-stop-motion",
+  "name": "Clay Stop-Motion",
+  "category": "3D & Miniature",
+  "pitch": "A clay snail runs a corner bakery: every thumbprint shows, and every move is shot on twos.",
+  "uses": [
+    "Kids' lessons",
+    "Mascots",
+    "Holiday greetings",
+    "Warm explainers"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "film": {
+    "title": "Sol Opens at Six",
+    "logline": "A clay snail baker pinches a slumped loaf back into shape, turns her shell into a delivery cart for the morning rush, and the camera reveals the miniature set on a worktable."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "FOLEY/MECHANICAL",
+        "query": "squelch"
+      },
+      {
+        "role": "FOLEY/DOOR",
+        "query": "shop bell"
+      },
+      {
+        "role": "FOLEY/PAPER",
+        "query": "paper bag"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "room tone"
+      }
+    ],
+    "motion": {
+      "cuts": "locked performance shots, stepped dolly, pull-back reveal",
+      "rig": "calm",
+      "move_frames": [
+        8,
+        12
+      ],
+      "ease": "stepped on twos",
+      "reveal": "rise",
+      "mblur": false
+    },
+    "three_d": "B",
+    "score": {
+      "genre": "chamber-march",
+      "band": {
+        "lead": "clarinet",
+        "counter": "oboe_stac",
+        "pad": "accordion",
+        "bass": "contrabass_pizz",
+        "sparkle": "xylophone"
+      },
+      "space": "small-room",
+      "drums": "wood"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": ""
+  }
+}

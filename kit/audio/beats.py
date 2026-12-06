@@ -3,7 +3,7 @@
   python beats.py voices/words.json line_starts.json beats.json [--fps 24] [--lead 1]
                   [--lines voices/lines.json --chunks subs.json]
 
-words.json: what lemo's core/tts/asr_check.py writes: {line_id: [[word, start_s, end_s], …]}, times within the line.
+words.json: {line_id: [[word, start_s, end_s], …]}, times within the line (from your word-timing step, e.g. whisper word timestamps).
 line_starts.json: {line_id: seconds where that line starts in the film} (your timeline).
 beats.json: [{"line", "word", "t", "frame", "end_frame"}], sorted; "frame" already includes the lead.
 subs.json (--chunks): [{"line", "t0", "t1", "text"}]: 2–4 words at a time, timed to the voice, spelt as in the SCRIPT

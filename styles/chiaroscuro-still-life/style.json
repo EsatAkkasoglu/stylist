@@ -1,0 +1,68 @@
+{
+  "slug": "chiaroscuro-still-life",
+  "name": "Chiaroscuro Still Life",
+  "category": "Painting & Illustration",
+  "pitch": "Bread, a lemon, oysters and wine gather on a dark table, and one window of light turns the meal into a painting.",
+  "uses": [
+    "Restaurant and wine promos",
+    "Bakery launches",
+    "Menu reveals",
+    "Luxury goods"
+  ],
+  "format": "promo",
+  "needs_images": false,
+  "film": {
+    "title": "Table 17",
+    "logline": "In one window of light a loaf is cut, a lemon peels into a spiral, oysters open and wine is poured, a fly lands, and the push-in finds the invented restaurant's name painted on the table edge."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "FOLEY/MECHANICAL",
+        "query": "knife crust"
+      },
+      {
+        "role": "MISC",
+        "query": "wine pour"
+      },
+      {
+        "role": "DESIGNED/CHIME",
+        "query": "glass ring"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "room tone"
+      }
+    ],
+    "motion": {
+      "cuts": "one slow push-in, one detail cut",
+      "rig": "calm",
+      "move_frames": [
+        24,
+        48
+      ],
+      "ease": "softLand",
+      "reveal": "focus",
+      "mblur": true
+    },
+    "three_d": "B",
+    "score": {
+      "genre": "baroque-motor",
+      "band": {
+        "lead": "cellos",
+        "counter": "harpsichord",
+        "pad": "organ_soft",
+        "pulse": "harpsichord",
+        "bass": "contrabass",
+        "sparkle": "glass"
+      },
+      "space": "vintage-hall"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": ""
+  }
+}

@@ -1,0 +1,204 @@
+{
+ "slug": "mythic-saga",
+ "name": "Mythic Quest Saga",
+ "category": "Painting & Illustration",
+ "pitch": "A lone traveller crosses fog-drowned mountain ranges, from an ink map lit by one candle to a golden-hour summit, and the land is so large she is a speck in it.",
+ "uses": [
+  "Fantasy book and game trailers",
+  "Tabletop campaign intros",
+  "Epic event openers",
+  "Origin stories"
+ ],
+ "format": "music-led",
+ "needs_images": false,
+ "film": {
+  "title": "Past the Map's Edge",
+  "logline": "A young mapmaker whose map ends at the mountains follows carved stones through the fog to a hidden valley, then inks it onto the blank edge of her map."
+ },
+ "stylist": {
+  "sfx_families": [
+   {
+    "role": "FOLEY/PAPER",
+    "query": "quill pen scratch parchment"
+   },
+   {
+    "role": "AMBIENCE",
+    "query": "mountain wind high altitude"
+   },
+   {
+    "role": "MISC",
+    "query": "candle flame crackle"
+   },
+   {
+    "role": "DESIGNED/CHIME",
+    "query": "low stone resonance bell"
+   },
+   {
+    "role": "IMPACT/HIT",
+    "query": "deep orchestral impact boom"
+   }
+  ],
+  "motion": {
+   "cuts": "dives, cloud wipes and match cuts",
+   "rig": "calm",
+   "move_frames": [
+    90,
+    210
+   ],
+   "ease": "cosine in-out",
+   "reveal": "draw",
+   "mblur": false
+  },
+  "three_d": "none",
+  "score": {
+   "genre": "ambient-wonder",
+   "band": {
+    "lead": "horn",
+    "counter": "flute",
+    "pad": "strings",
+    "pulse": "harp",
+    "bass": "contrabass",
+    "sparkle": "glockenspiel"
+   },
+   "space": "cathedral"
+  },
+  "aspects": [
+   "16:9",
+   "9:16",
+   "1:1"
+  ],
+  "glyphs": {
+   "system": "Open-diamond script: a diamond (square turned 45 degrees) left open at the vertex that faces N/E/S/W, a small terminal dot just past each open end, and one inner mark. Constant-width chisel stroke, round joins.",
+   "marks": {
+    "dot": "one dot just off centre, away from the gap",
+    "twin_dots": "two dots side by side across the gap axis",
+    "spoke": "a short stroke from the centre toward the gap",
+    "halo": "a small ring outside the vertex opposite the gap",
+    "tick": "a short stroke outward from the vertex opposite the gap",
+    "seed": "a filled teardrop pointing at the gap"
+   },
+   "glyphs": [
+    {
+     "id": 0,
+     "gap": "N",
+     "mark": "seed"
+    },
+    {
+     "id": 1,
+     "gap": "W",
+     "mark": "dot"
+    },
+    {
+     "id": 2,
+     "gap": "W",
+     "mark": "tick"
+    },
+    {
+     "id": 3,
+     "gap": "S",
+     "mark": "halo"
+    },
+    {
+     "id": 4,
+     "gap": "E",
+     "mark": "twin_dots"
+    },
+    {
+     "id": 5,
+     "gap": "S",
+     "mark": "spoke"
+    },
+    {
+     "id": 6,
+     "gap": "W",
+     "mark": "seed"
+    },
+    {
+     "id": 7,
+     "gap": "W",
+     "mark": "halo"
+    },
+    {
+     "id": 8,
+     "gap": "E",
+     "mark": "dot"
+    },
+    {
+     "id": 9,
+     "gap": "W",
+     "mark": "twin_dots"
+    },
+    {
+     "id": 10,
+     "gap": "S",
+     "mark": "twin_dots"
+    },
+    {
+     "id": 11,
+     "gap": "S",
+     "mark": "tick"
+    },
+    {
+     "id": 12,
+     "gap": "E",
+     "mark": "spoke"
+    },
+    {
+     "id": 13,
+     "gap": "N",
+     "mark": "dot"
+    },
+    {
+     "id": 14,
+     "gap": "E",
+     "mark": "halo"
+    },
+    {
+     "id": 15,
+     "gap": "E",
+     "mark": "seed"
+    },
+    {
+     "id": 16,
+     "gap": "N",
+     "mark": "halo"
+    },
+    {
+     "id": 17,
+     "gap": "S",
+     "mark": "seed"
+    },
+    {
+     "id": 18,
+     "gap": "N",
+     "mark": "spoke"
+    },
+    {
+     "id": 19,
+     "gap": "N",
+     "mark": "twin_dots"
+    },
+    {
+     "id": 20,
+     "gap": "W",
+     "mark": "spoke"
+    },
+    {
+     "id": 21,
+     "gap": "S",
+     "mark": "dot"
+    },
+    {
+     "id": 22,
+     "gap": "N",
+     "mark": "tick"
+    },
+    {
+     "id": 23,
+     "gap": "E",
+     "mark": "tick"
+    }
+   ]
+  }
+ }
+}

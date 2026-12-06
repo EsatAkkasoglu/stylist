@@ -1,0 +1,70 @@
+{
+  "slug": "reed-pen-calligraphy",
+  "name": "Reed-Pen Calligraphy",
+  "category": "Graphic & Type",
+  "pitch": "An original four-line poem is written right to left in ink, each letter swelling with the reed pen's angle while the oud answers.",
+  "uses": [
+    "Lyric and poetry films",
+    "Secular holiday greetings",
+    "Cultural events",
+    "Titles for right-to-left brands"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "film": {
+    "title": "Four Lines at Dusk",
+    "logline": "A reed pen writes an original secular poem about lamps being lit at dusk, line by line, until the four lines close into a circle and a small English translation appears beneath."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "FOLEY/PAPER",
+        "query": "pen scratch"
+      },
+      {
+        "role": "FOLEY/PAPER",
+        "query": "paper"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "evening room"
+      },
+      {
+        "role": "MISC",
+        "query": "liquid drip"
+      }
+    ],
+    "motion": {
+      "cuts": "one sheet, slow drifts, no cuts",
+      "rig": "calm",
+      "move_frames": [
+        14,
+        20
+      ],
+      "ease": "softLand",
+      "reveal": "draw",
+      "mblur": false
+    },
+    "three_d": "none",
+    "score": {
+      "genre": "drone-sparse",
+      "band": {
+        "lead": "guitar_nylon",
+        "counter": "flute",
+        "pad": "cellos",
+        "bass": "contrabass_pizz",
+        "sparkle": "zither"
+      },
+      "space": "small-room",
+      "drums": "taiko",
+      "key": "D",
+      "mode": "phrygian"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: oud lead, ney counter, qanun runs, daf on beats 1 and 3, Bayati-flavoured mode on D; sampler stand-ins: guitar_nylon for oud, flute for ney, zither for qanun, frame_drum for daf; quarter-flat E needs pitch bend (-50 cents). Key: D, Bayati-flavoured mode with a quarter-flat E. About 72 BPM."
+  }
+}

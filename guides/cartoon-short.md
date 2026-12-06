@@ -71,6 +71,8 @@ github.com/mromidev/claude-animated-shorts (MIT; keep its credit), strips its ty
 otherwise it aligns script phrases (split at punctuation) to silence-detected speech segments. With no ASR and no
 script, ask for the script: Claude cannot hear audio. Check `work/phrases.json`: pauses fall at sentence ends. Total
 frames = round(duration × 30).
+If a character speaks on screen (not only a narrator), make its lip sync now from the same voice file: Rhubarb Lip Sync
+(guide "sound" step 2b) → `work/visemes.json`, and drive the character's mouth from those shapes in every talking shot.
 
 ### 4.2 Shot plan (`work/PLAN.md` before code)
 One row per shot: frames, words, setting, light, camera move, characters / poses / expressions, effects, SFX cue.

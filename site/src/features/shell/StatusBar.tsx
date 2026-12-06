@@ -31,7 +31,7 @@ export default function StatusBar() {
     >
       <a href="#" onClick={e => { e.preventDefault(); window.scrollTo({ top: 0 }); }} className="flex shrink-0 items-center gap-2 font-bold tracking-[-0.01em] text-bone">
         <LogoMark className="size-[18px]" />
-        <span className="hidden sm:inline">Stylist Studio</span>
+        <span className="hidden sm:inline">AstroCom Stylist</span>
         <span className="sm:hidden">Stylist</span>
       </a>
 

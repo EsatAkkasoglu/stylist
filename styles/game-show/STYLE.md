@@ -1,140 +1,119 @@
-<!-- Stylist edition of lemo-opuscar `game-show` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Rhythm Game Show — Style Prompt
+# Rhythm Game Show
 
-> A rhythm-game variety show in flat vector: toy-like mascots with thick ink outlines on candy-coloured stripes and sunbursts, every hit landing on a fixed tempo grid, call-and-response patterns, and a judgement word when each round is won.
-> References (grammar only): rhythm-action party games in the Rhythm Heaven mould (cue → answer, round cards, judgement words), Japanese variety-show telops (thick outlined captions, stripe and sunburst sets), WarioWare-style stage cards. Never use their names, characters, UI, levels or music.
+> A bright rhythm-game stage where every fact is a round, every hit lands on the beat, and outlined words pop at an
+> angle when a round is won.
 
-The length follows the number of rounds: each round is a title card plus its bars of play. Narration is optional: the style can carry a film on short shouts and telops alone.
+## 1. Essence
 
-## 1. Essence, and what it is not
+A variety show built like a music game: a frontal stage, a beat you can see, contestants that hop in time, and a
+story told as rounds. Every event is a hit on the grid; the joke is repetition that speeds up. The feeling is
+playful momentum, a crowd clapping along. It is not a slot-machine casino look (no gold, no glitter rain) and not a
+retro pixel game (vector shapes, smooth curves, thick outlines). Everything is on or popping; nothing fades.
 
-- **Everything is on the grid.** One fixed, fast tempo. Every pop, drop, stamp, typed character and camera punch sits at a (bar, beat) and is also a sound event; the score is generated from the picture's own timeline, so they can't drift.
-- **One drawing kit, many sets.** Flat fills, one heavy ink outline, round caps, hard offset shadows; each round gets a new saturated background colour and pattern.
-- **Characters are toys.** One body construction for the whole cast, told apart by colour, a belly patch, one head accessory and a name tag. They hop on the beat, squash on hits, throw arms up on a shout.
-- **A round = a repeatable verb + a win.** The topic is split into rounds; each round has one action that can repeat on a beat, and ends on a judgement the audience reads in one glance.
+## 2. Materials and rendering
 
-Not a microgame frenzy (no timer or one-verb command per 3 s game, no change of art style per round), not a mid-century cartoon (no textured painted backgrounds, no character acting), not a keynote (no slow reveals, no gradients).
+- Flat vector shapes with a thick ink outline (6-8 px at 1080p) and one cel shadow (darker tone, hard edge, offset
+  down-right).
+- Stage: a frontal set with a floor band (bottom 22 %), a back wall with big geometric patterns (stripes, dots,
+  sunburst) and a proscenium frame.
+- Contestants and props are round and chunky: blobs with two eye dots, objects simplified to 3-5 shapes.
+- Highlights: one white crescent on round props.
+- Stickers and stamps: shapes with a white 10 px border and a drop shadow, placed at angles of +/-6-14 deg.
+- Background patterns scroll slowly (20 px/s) on the bar; no blur, no texture, no gradients except a radial spotlight.
 
-## 2. Materials & rendering
+## 3. Colour
 
-- **Vector only**, SVG or canvas paths at 1920×1080: flat fills, one outline colour (near-black), 8 px outlines on characters and props, 5–7 px on small parts, round joins and caps.
-- **No gradients, no blur, no texture, no soft shadow.** Depth is a **hard offset shadow**: the same shape in outline colour shifted ~10 px (stickers, banners) to ~14 px (cards), then the coloured shape on top.
-- **Sets** = one saturated background + a same-hue pattern one step lighter: diagonal stripes (often scrolling slowly), offset polka dots (~20 % white), or a rotating sunburst. A darker floor band with an ink line on top grounds the characters.
-- **Characters**: a rounded bean body, stubby arms with mitten hands, oval eyes with a catch-light, a mouth that swaps to an open one. Humans share the construction; older machines or eras read through a boxier silhouette.
-- **UI kit**: round card, corner sticker banner, judgement word, burst (star + ring + speed lines), scoreboards.
-- `render(t)` is a pure function of `t`: every element's state is recomputed from `t`, never carried over from the previous frame.
+| Role | Hex |
+|---|---|
+| Ink (outlines, shadows) | `#1B1530` |
+| Stage purple (floor, frame) | `#5A2D91` |
+| Hot magenta (accents, banners) | `#FF3D8B` |
+| Sky cyan (back wall) | `#29C5F6` |
+| Sun yellow (telops, stars) | `#FFD23F` |
+| Lime (success, growth) | `#8CE04A` |
+| White (telop fill, highlights) | `#FFFFFF` |
 
-## 3. Colour logic
+Rules: each round owns one wall colour (cyan, magenta, lime, yellow) and the wall flips on the bar line. Telops are
+white or yellow with an ink stroke. Never more than four saturated colours in one frame.
 
-- **Ink + paper + candy.** Near-black ink, white, and a warm cream for cards and paper props; around eight saturated candy hues (yellow, orange, red, pink, green, lime, sky, blue) plus two or three deep hues with darker partners for night or finale sets.
-- **One set = one hue.** The background, its pattern and the round card share a hue; the card changes colour to match the set it introduces. Neighbouring rounds never share a hue.
-- **Characters own colours.** A contestant's body colour is its identity and never changes; keep it distinct from the set it stands on (a character is never the same hue as the background).
-- Big words are white or yellow with a thick ink stroke; judgement words may be pink or yellow.
-- Set examples: tangerine ground `#FFB870` with `#FFA85A` stripes; teal with mint dots; navy with a gold sunburst.
+## 4. Type and on-screen text
 
-## 4. Type & subtitles
+- Fredoka 700 for all words and numbers; Patrick Hand only on handwritten props.
+- Telop style: white or yellow fill, ink stroke about 14 % of the font size painted under the fill; built glyph by
+  glyph so each character pops (scale 0 -> 1.15 -> 1, 6 frames, 1 frame apart).
+- Round cards: "ROUND 2" (120 px) over a name (72 px) and a tag (48 px).
+- Judgement words: 160-220 px, tilted 8-12 deg, pop with a back ease and a starburst behind.
+- Subtitles, if narrated: telop plates at the bottom in the same outlined type. Hold at least 1.8 s.
 
-- **Display**: a heavy rounded sans for Latin and numbers (e.g. Fredoka 700); a black-weight sans for CJK (e.g. Noto Sans SC 900); a hand-lettered face only for handwritten props (e.g. ZCOOL KuaiLe).
-- **Telop text**: white or yellow fill with an ink stroke ≈ 14 % of the font size painted *under* the fill (`paint-order: stroke`). Titles are built glyph by glyph so each character can pop in.
-- **The telops are the subtitles.** Round cards, corner banners, labels, prop text and judgement words carry the meaning; keep them short (≤ ~20 CJK characters on a banner line, ≤ ~12 on a plate; Latin runs ~1.6× wider). With narration, subtitles are telop plates at the bottom in the same outlined type, never a thin generic caption.
-- Hold every text ≥ max(1.8 s, speech + 0.6 s); a judgement word may be shorter because it is read at a glance.
+## 5. Motion
 
-## 5. Motion quality
+- 30 fps, stepped feel through hard timing, not low frame rate.
+- Idle is a hop on the beat: a parabola per beat, 8-30 px; neighbours hop on the off-beat so a crowd ripples.
+- Hits are squash and wobble: a damped sine (~30 rad/s, decays in 0.35 s) after each hit; a small squash on every
+  downbeat.
+- Entrances drop from the sky with ease-in and land exactly on their beat; crowds drop one per beat or half-beat.
+- Pops use back ease (overshoot 1.15); exits use ease-in and leave the frame in 6 frames.
 
-- **Idle = hop on the beat**: a parabola per beat (8–30 px); neighbours hop on the off-beat so a crowd ripples.
-- **Hit = squash**: a damped wobble (~30 rad/s, ~0.35 s) after each hit; a small squash on every downbeat.
-- **Entrances drop from the sky** with ease-in and land exactly on their beat, so the sound lands with them. Crowds drop in one per beat or half-beat.
-- **Pops use back-ease** for anything appearing (cards, stickers, stamps, words); ease-in for exits. Nothing fades in slowly: things are either on or popping.
-- **Shout pose**: arms up + open mouth for about half a beat.
-- **Typewriter** reveals on fractions of a beat, with a click every few characters.
-- Scene changes are **hard cuts on bar lines**, with a very short white flash. A fade is saved for the very end, if at all.
-- Nothing moves off the grid: an event between beats sits on a subdivision.
+## 6. Camera
 
-## 6. Camera grammar
+- Locked frontal wide: the stage as a game board, the default.
+- Beat punch: zoom 0.8-5 % around centre, decays in ~0.16 s; several per bar in a chorus.
+- Hard cut on the bar line with a 2-frame white flash: a new round.
+- Split stage: two halves answering each other.
+- Snap zoom onto one prop (hard cut to 2x, back on the next bar): this detail is the joke.
+- Vertical scroll of the set, floor to sky: rising stakes.
+- Shrink to thumbnail: a finished round scales into a slot along the bottom.
+- Hard cuts only; no dissolves.
 
-The stage is a frontal, symmetrical proscenium; the frame itself does the moving. A vocabulary, not a route. Opening and ending come from the topic.
+## 7. Music
 
-| Move | What it expresses | Can serve |
-|---|---|---|
-| Beat punch (zoom 0.8–5 % around centre, decays in ~0.16 s) | the hit, felt in the frame | any accent; a slam; a count-in |
-| Several punches in one bar | the frame breathing with the music | a chorus; an escalating pattern |
-| Locked frontal wide | the whole stage as a game board | a pattern being set up; a crowd; a scoreboard |
-| Hard cut on the bar line + flash | a new round, a new set | chapter changes; a before/after |
-| Split stage (two halves, two sets) | two sides answering each other | a rivalry; human vs machine; old vs new |
-| Shrink to thumbnail (a finished bit scales down into a slot) | memory, accumulation | a recap; "and then all of this happened" |
-| Vertical scroll of the set (floor to sky) | rising stakes or scale | a leaderboard; growth; a tower of items |
-| Snap zoom onto one prop (hard cut to a 2× framing, back on the next bar) | this detail is the joke | a price tag; a number; a face reacting |
+Music-led future pop, 128 bpm, C major, four-on-the-floor. Square-wave lead hook, supersaw chord stabs on the
+off-beats, a woody marimba pluck in eighths, slap-style electric bass in octaves, a sine bell on judgement words.
+Each round has a 1-bar jingle (rising bell arpeggio). The pattern speeds up within rounds (quarters -> eighths) as
+the plot. Arc: intro jingle, four 8-bar rounds with a key lift to D for the last, 2-bar break of only claps before
+the remix board, final hit and a 1 s ring.
 
-Keep the sum of simultaneous punches below ~0.06 so the frame edge never shows. Characters stand on the floor band; banners top-left, judgement words centre-top. Hard cuts only; no dissolves.
+## 8. Sound
 
-## 7. Sound palette
+Pitched pips for each crowd drop (rising scale), stamps on judgement words, a typewriter for the report card, a
+bell on round cards. Effects are part of the music: tuned and quantised, sitting just under the lead.
 
-- **All synthesized** from the picture's events: a sine kick with soft saturation, band-passed noise snare and clap, hats, slap bass, detuned-saw brass stabs with a closing filter, square lead with vibrato, marimba-like pluck, music-box bell, triangle pad, square arp, cowbell.
-- **A bright major pop harmony** on a short chord loop, one chord per bar; each round gets its own flavour (funk, quiz, electro, dream, heavy…), not a new song.
-- **Event foley is toy-like and pitched**: pops, plop + boing landings, stamps, typewriter clicks, buzzers, dings, servo whirs, splats; pitched pips can spell a melody as a crowd drops in.
-- **Shouts, not sentences**: one- to three-word calls ("Hey!", a number, a verdict), placed 20–30 ms before the beat so the consonant lands on it. A crowd shout = several different voices stacked a few ms apart and panned across the stereo field.
-- Options to vary intensity (pick what the film needs): a jingle (crash + rising brass + snare roll) into each round; a transposition up for a finale; dropping to drums only for one bar before a big hit; a half-time bar for a reveal; one bar of silence broken by a single shout.
-- **Mix**: voices and foley on their own bus; music ducked from that bus's envelope; soft-clip rather than hard limit; −14 LUFS, true peak ≤ −1 dB.
+## 9. Signature moves
 
-## 8. Native moves
+- Rounds with a card: a 1-bar card flies in on a jingle, then play.
+- Crowd drop: many contestants drop in one per beat, each with a pitched pip.
+- Call and response: anything with a turn becomes a rhythm pattern that speeds up.
+- Judgement word: a big outlined word pops at an angle on the round's last hit.
+- Remix board: each item gets a few bars centre stage, then shrinks into a slot; at the climax all slots bounce.
+- Report card: a typewritten recap with a grade stamp.
 
-A menu: use the ones your story needs.
+## 10. Pitfalls
 
-- **Rounds with a card.** A 1-bar card (round number + name + a tag such as a year or a step) flies in on a jingle, then play. *Fits content like:* the steps of a recipe; the stages of a startup; the chapters of a museum tour.
-- **Report card.** A typewritten recap with a grade stamp. *Fits content like:* a quarterly review; a trip summary; a final score.
-- **Call-and-response.** Anything with a turn becomes a rhythm pattern; speeding up the pattern (quarters → eighths) *is* the plot. *Fits content like:* a teacher's question and the class answer; a customer order and the barista's reply; ping-pong between two negotiators.
-- **Next-level tease.** Something hatches or unlocks. *Fits content like:* a next version; next season; a next grade.
-- **Judgement word.** A big outlined word pops at an angle on the round's last hit. *Fits content like:* "Delivered!" on a logistics step; "Approved!" on a permit; "Personal best!" on a training plan.
-- **Remix board.** One set with a timeline ribbon; each item gets a few bars centre stage, then shrinks into a slot along the bottom; at a climax all slots bounce together. *Fits content like:* a year in review; a team's release list; a festival line-up.
-- **Stats as game UI.** Numbers become podium scores, counters racing to a target, price tags getting hammered, bar charts that grow per beat. *Fits content like:* fundraising progress; calories per dish; downloads of an app.
-- **Crowd drop.** Many contestants drop in one per beat, each with a pitched pip. *Fits content like:* every member of a club; the planets; the ingredients of a dish.
+- Anything off the beat; a pop one frame late reads as broken.
+- Slow fades and crossfades.
+- Thin outlines or gradients; the look needs chunk.
+- Too much text; telops are short.
+- Copying a known game's interface or mascot; invent the set and contestants.
 
-## 9. Pitfalls of the medium
+## 11. Building it
 
-- **Stateful updates break parallel renders**: a worker starting cold shows the initial state. Recompute every pose from `t`; compare single stills with a sequential render.
-- **Cue lists drift** when cut flashes, jingles and arrangement are separate hand lists: derive them from one table.
-- **Fixed-length audio buffers** cut the tail: size them from the duration.
-- **Text measured before fonts load** overflows plates: load fonts, then build.
-- **TTS misreads digits and symbols** in shouts: spell them out.
-- **Real products as characters**: names on tags, original mascots, no logos or UI; real people only as generic stand-ins.
+2D canvas or SVG with a beat clock: compute beat = (t - offset) * bpm / 60 and drive every hop, punch and pop from
+beat phase so everything locks to the score. Contestants are small objects with idle(beat) and hit(beat) functions.
+The remix board is a slot array along the bottom. No external assets.
 
-## 10. Engine
+Demo shot list, Our Garden, Round by Round (32 s, music-led):
+0-2 s: intro jingle; the stage lights; a watering can contestant hops in.
+2-9 s: ROUND 1 SPRING card; seed packets drop one per beat, each with a pip; sprouts pop on the off-beats.
+9-15 s: ROUND 2 SUMMER; tomatoes drop in a ripple; the pattern doubles speed; snap zoom on a giant tomato; judgement
+word "JUICY!".
+15-21 s: ROUND 3 AUTUMN; split stage: pumpkins vs squirrels call and response; "HARVEST!".
+21-26 s: ROUND 4 WINTER, key lift; a snowman drops; each round shrinks into a slot on the remix board.
+26-32 s: all slots bounce together; report card types "GARDEN YEAR" and a stamp lands: "A+".
 
-`demo/frame_head.html` (SVG helpers: `el`, `txt`, `tf`, `op`, easing `E`, per-glyph `chars`/`charsPop`, `measure`), `demo/main_v1.js` (tempo grid `at(bar, beat)`, `ev()` sound events, `punch()`, `hopY`/`hitSq`, `gtext` telops, `stripes`/`dots`/`raysEl` sets, `burst`, `judge`, `banner`), `demo/main_b.js` (`bean()` characters + `pose()`, `human()`, `scene(t0, t1, build)`, `card()`, `dropY`, `heyAt`), `demo/music.py` + `demo/synth_lib.py` (event-driven score and SFX). The contract: `scene()` builds nodes once and returns `update(t)`, which only sets attributes. Module table and a minimal new round: [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/game-show/DEMO.md#engine-reference).
+## 12. Range
 
-## 11. Variation space
-
-You decide the rounds and their verbs, the cast, the sets and colours, whether there is narration, the tempo, the opening, the ending and the length. The grid, the drawing kit and the telop language stay.
-
-All far from our demo:
-
-- Structures: **a tournament bracket** (two contestants per round, the winner advances, the final is a split stage); **one long round** that keeps escalating its single pattern from quarters to sixteenths as the story's pressure rises; **a quiz show** with three contestants where each question is a fact of the topic and the scoreboard is the argument.
-- Openings: **the judgement first** (a "Perfect!" pops on an empty stage, then we rewind to how it was earned); **a single contestant alone** hopping on a bare floor until the crowd drops in; **the scoreboard** showing a final number, then counting back to zero.
-- Endings: **a group photo** (everyone freezes mid-hop, a flash, the frame becomes a polaroid on a card); **a level-select map** where every finished round is a lit node; **a curtain** falling bar by bar with the last shout under it.
-
----
-
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/game-show/DEMO.md). Read it after your treatment exists.
-
-
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `DESIGNED/CHIME` — search word "bell"
-- `IMPACT/HIT` — search word "stamps"
-- `UI/CLICK` — search word "typewriter"
-
-**Motion profile**: camera rig `punchy` (kit `motion/motion_pro.js` `RIGS`); snap zoom, stepped motion; typical move 4–8 frames; default curve `snapSettle`, never linear; text reveal `draw` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves off: this look stays crisp. Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: all synthesized: square lead, saw brass stabs, slap bass, bright major loop. Write it as notes and play it with kit `audio/synth.py` (Surge XT patches in DawDreamer), space `neon`. Band: lead square (`Leads/Square`), pad supersaw (`Polysynths/Super Jupiter`), pulse marimba (`Plucks/Woody`), bass electric_bass (`Basses/E-Bass`), sparkle sinebell (`Plucks/Bell 1`). Drums: kick `Percussion/Kick Tech 1`, snare `Percussion/Snare Tight`, tom `Percussion/Synth Tom 1`. Groove reference `future-pop`. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: none (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- Year in review: a company's releases as rounds on a remix board.
+- Tech timeline: each version a contestant dropping in.
+- Lesson: a quiz on the planets, each one a pitched pip.
+- Event promo: a festival line-up announced round by round.
+- Fundraiser update: a counter racing to a target per beat.

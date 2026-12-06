@@ -1,0 +1,68 @@
+{
+  "slug": "felt-yarn-stop-motion",
+  "name": "Felt & Yarn Stop-Motion",
+  "category": "3D & Miniature",
+  "pitch": "A knitted fox tugs a loose red thread through a woolly winter village, and the yarn unknits fences and knits bridges as it goes.",
+  "uses": [
+    "Kids' singalongs",
+    "Seasonal greetings",
+    "Cosy brand idents",
+    "Charity appeals"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "film": {
+    "title": "The Mitten Thread",
+    "logline": "A knitted fox finds a lost mitten, follows its loose red thread as it unknits a fence and knits a bridge, and reaches a window where an old woman has been knitting mittens for everyone; she knits the fox a scarf."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "FOLEY/PAPER",
+        "query": "fabric"
+      },
+      {
+        "role": "FOLEY/MECHANICAL",
+        "query": "knitting needles"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "wind"
+      },
+      {
+        "role": "DESIGNED/CHIME",
+        "query": "celesta"
+      }
+    ],
+    "motion": {
+      "cuts": "thread-led tracking; the yarn pulls the next scene in",
+      "rig": "calm",
+      "move_frames": [
+        14,
+        22
+      ],
+      "ease": "softLand",
+      "reveal": "draw",
+      "mblur": false
+    },
+    "three_d": "B",
+    "score": {
+      "genre": "chamber-march",
+      "band": {
+        "lead": "glockenspiel",
+        "counter": "clarinet",
+        "pad": "violas_pizz",
+        "pulse": "violins_pizz",
+        "bass": "contrabass_pizz",
+        "sparkle": "music_box"
+      },
+      "space": "vintage-hall"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": ""
+  }
+}

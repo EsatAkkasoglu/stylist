@@ -1,0 +1,68 @@
+{
+  "slug": "afrofuturist-collage",
+  "name": "Afrofuturist Collage",
+  "category": "Print & Printmaking",
+  "pitch": "A girl braids a star map into her hair, and her patterned city lifts into orbit, cut from textiles, chrome and cosmos.",
+  "uses": [
+    "Music videos",
+    "Festival and culture idents",
+    "Tech-for-good campaigns",
+    "Art shorts"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "film": {
+    "title": "Braided Orbit",
+    "logline": "In front of a patterned studio backdrop a cut-out girl braids her hair until the beads join into a star chart, patterned buildings slide up around her with foil glinting, and the whole city lifts off as a collage ship of textile panels to close as a patterned ring around a planet."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "FOLEY/PAPER",
+        "query": "paper"
+      },
+      {
+        "role": "DESIGNED/RISER",
+        "query": "riser"
+      },
+      {
+        "role": "DESIGNED/CHIME",
+        "query": "chime"
+      },
+      {
+        "role": "MISC",
+        "query": "foil"
+      }
+    ],
+    "motion": {
+      "cuts": "collage slides on the beat",
+      "rig": "lively",
+      "move_frames": [
+        6,
+        10
+      ],
+      "ease": "snapSettle",
+      "reveal": "rise",
+      "mblur": false
+    },
+    "three_d": "none",
+    "score": {
+      "genre": "future-pop",
+      "band": {
+        "lead": "harp",
+        "counter": "balafon",
+        "pad": "violas",
+        "bass": "electric_bass",
+        "sparkle": "kalimba"
+      },
+      "space": "vintage-hall",
+      "drums": "taiko"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: kora-like harp ostinato, talking-drum role on frame drum, synth-style bass, F minor pentatonic, 4/4 at 112 bpm, 3-against-2."
+  }
+}

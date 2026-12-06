@@ -1,17 +1,18 @@
-# Stylist — video yönlendirme (router) MCP
+# AstroCom Stylist — video yönlendirme (router) MCP
 
-Kullanıcı bu MCP'yi Claude'una bağlar. Sitede isteğini yazar ve bir stil seçer; router istek + stil + skill'i birleştirip
+**AstroCom Stylist**, kullanıcının Claude'una film stilleri, üretim rehberleri, CC0 ses kütüphanesi ve test edilmiş
+bir kit veren bir MCP yönlendiricisidir (teknik adı `stylist-router`). Kullanıcı bu MCP'yi Claude'una bağlar. Sitede isteğini yazar ve bir stil seçer; router istek + stil + skill'i birleştirip
 Claude'a bir üretim brifi olarak verir. **Router hiçbir model çalıştırmaz, render yapmaz.** Videoyu kullanıcının
 makinesindeki Claude, bizim verdiğimiz stil kuralları, rehberler, sesler ve kit koduyla üretir.
 
 ```
 Kullanıcı isteği + stil ──► build_brief ──► kullanıcının Claude'u
-                                  │            ├─ get_style   (bizim stil kuralları + Stylist katmanı)
+                                  │            ├─ get_style   (bizim stil kuralları + üretim katmanı)
                                   │            ├─ plan_edit   (içerik adımları → bu stilde çekim çekim kurgu, onay tablosu)
                                   │            ├─ get_guide   (ses / hareket / 3D kuralları)
                                   │            ├─ search_sfx  (sesler, akustik karakterle)
                                   │            └─ get_kit     (hazır, test edilmiş kod → kullanıcının projesine)
-                                  └─ skill: lemo-opuscar (render, TTS, mux kullanıcının makinesinde)
+                                  └─ skill: stylist-operator (render, ses, mux kullanıcının makinesinde, ücretsiz araçlarla)
 ```
 
 ## Klasörler
@@ -19,32 +20,33 @@ Kullanıcı isteği + stil ──► build_brief ──► kullanıcının Claud
 | Klasör | Ne var |
 |---|---|
 | `server/index.mjs` | MCP sunucusu (stdio). 7 araç: `build_brief`, `list_styles`, `get_style`, `plan_edit` (adımları stilin kurgu diline çevirir), `get_guide`, `search_sfx`, `get_kit` |
-| `styles/` | **Bizim stil kataloğumuz.** 99 stil, her biri `<slug>/STYLE.md` + `style.json` + (isteğe bağlı) `overrides.json`; `catalog.json` hepsinin listesi |
-| `guides/` | Claude'a verilen üretim kuralları: `sound.md`, `motion.md`, `3d.md`, `cartoon-short.md` (dikey çizgi film kısası), `longform-2d.md` (3–15 dk 2D anlatım, ReachMora skill'i kuruluysa) |
+| `styles/` | **Bizim stil kataloğumuz.** 135 özgün stil (İngilizce), her biri `<slug>/STYLE.md` + `style.json`; `catalog.json` hepsinin listesi |
+| `guides/` | Claude'a verilen üretim kuralları: `sound.md`, `motion.md`, `3d.md`, `cartoon-short.md` (dikey çizgi film kısası), `longform-2d.md` (3–15 dk 2D anlatım, ReachMora skill'i kuruluysa), `draw.md` (kodla çizim zanaatı: stil tarifi, ton rampaları, gölge/ışık şekilleri, karakter) |
 | `kit/` | Kullanıcının projesinde çalışan kod: `audio/` (mix_pro, beats, verify_mix), `gates/` (G0–G6), `motion/` (kamera rig, idle, stagger, easing), `three/` (iskeletsiz 3D), `blender/` (isteğe bağlı), `cartoon-short/` (çizgi film kısası motoru: three.js + Playwright) |
 | `sfx_library/` | Yerel CC0 ses kütüphanesi: `files/`, `sfx_catalog.json` (akustik indeks), `credits.txt` |
-| `tools/` | Bizim bakım araçlarımız: `import_styles.py` (lemo → bizim stiller), `sfx_library.py` (ses indir + indeksle) |
+| `tools/` | Bizim bakım araçlarımız: `build_catalog.py` (stilleri doğrular, `styles/catalog.json` üretir), `sfx_library.py` (ses indir + indeksle) |
 | `test/` | Uçtan uca testler |
-| `site/` | **Stylist Studio**: MCP'nin web arayüzü (React + Three.js). 7 aracı canlı çalıştırır, stilleri, sesleri, rehberleri ve kiti gösterir. Tasarım sistemi: `site/DESIGN.md` |
+| `site/` | **AstroCom Stylist** web arayüzü: MCP'nin vitrini (React + Three.js). 7 aracı canlı çalıştırır, stilleri, sesleri, rehberleri ve kiti gösterir. Tasarım sistemi: `site/DESIGN.md` |
 
-## Stiller nasıl özelleştiriliyor
+## Stiller
 
-`npm run import-styles` lemo-opuscar'daki her stili `styles/<slug>/` altına kopyalar ve üstüne **Stylist katmanı** ekler:
+`styles/` altında **135 özgün stil** var; metinler İngilizce ve bizim, sıfırdan yazıldı. Her stil iki dosya:
 
-- Türkçe ad ve kategori (`name_tr`, `category_tr`)
-- Stilin kendi "Sound palette" metninden çıkarılmış **SFX aileleri** (bizim `search_sfx` rollerine eşlenmiş)
-- Kategoriye göre **hareket profili** (kesme tipi, hareket süresi, varsayılan eğri) ve **3D modu**
-- Formatlar (16:9, 9:16, 1:1), `hidden`, `notes`
+- `STYLE.md`: görünüşün kuralları (öz, malzeme, renk, yazı, hareket, kamera, müzik, ses, imza hareketleri, tuzaklar, yapım, kapsam)
+- `style.json`: router'ın ve sitenin okuduğu veri: `slug`, `name`, `category`, `pitch`, `uses`, `format`
+  (`narrated`, `music-led`, `art`, `promo`), `needs_images`, `film` ve bizim **üretim katmanımız** `stylist`
+  (SFX aileleri, hareket profili `locked`/`calm`/`lively`/`handheld`, 3D modu `none`/`A`/`B`, müzik bandı `score`, formatlar, kurgu dili)
 
-**Bir stili kendimize göre değiştirmek:** `styles/<slug>/overrides.json` yaz (sadece değişen alanlar), sonra `npm run import-styles`. Örnek:
+Şablon ve kurallar: `docs/style-template.md`. `get_style` STYLE.md'nin sonuna `stylist` bloğundan üretilen
+"## Production layer" bölümünü ekler.
 
-```json
-{ "name_tr": "Teknik Çizim", "stylist": { "three_d": "none", "notes": "Kurumsal müşteriler için: logo son karede.",
-  "sfx_families": [{ "role": "FOLEY/PAPER", "query": "paper" }, { "role": "UI/CLICK", "query": "click" }] } }
+**Stil eklemek ya da değiştirmek:** `styles/<slug>/` altına iki dosyayı yaz veya düzenle, sonra:
+
+```bash
+python tools/build_catalog.py   # her style.json'ı doğrular, styles/catalog.json'ı yeniden yazar
 ```
 
-Gizlemek için `{"stylist": {"hidden": true}}`. **Tamamen kendi stilimiz:** `styles/<yeni-slug>/` altına `STYLE.md` ve
-`"source": "stylist"` içeren bir `style.json` koy; içe aktarma ona dokunmaz, katalogda görünür.
+Hatalı bir alan (kategori, format, rig, 3D modu, müzik türü...) varsa hiçbir şey yazılmaz ve hatalar listelenir.
 
 ## Skill'ler
 
@@ -55,13 +57,13 @@ Gizlemek için `{"stylist": {"hidden": true}}`. **Tamamen kendi stilimiz:** `sty
 
 Kurmak için klasörü `~/.claude/skills/` altına kopyala.
 
-## Web arayüzü: Stylist Studio (`site/`)
+## Web arayüzü: AstroCom Stylist (`site/`)
 
 Aynı Vercel projesinde `/` adresinde yayınlanır, `/mcp` uç noktasıyla konuşur (aynı köken, JSON-RPC). Ne gösterir:
 3D yönlendirici sahnesi (sunucu durumuna tepki verir), canlı MCP durum çubuğu (bağlantı, gecikme, kip),
 `Ctrl/⌘+K` komut paleti, her araç çağrısının parametre, süre, ham JSON-RPC ve sonucunu gösteren araç çağrıları
-çekmecesi, 100 stilin kataloğu (71'i STYLE.md'deki gerçek paletiyle, 29'u kategori tonuyla), skill seçimli (lemo-opuscar
-veya stylist-operator) brif ve kurgu planı formları, dalga formlu ses arama, rehber okuyucu, kit kod
+çekmecesi, her stili STYLE.md'deki gerçek paletiyle gösteren stil kataloğu, skill alanlı (bugün tek skill:
+stylist-operator) brif ve kurgu planı formları, dalga formlu ses arama, rehber okuyucu, kit kod
 görüntüleyici ve Claude'a bağlanma adımları. Sunucuya ulaşılamazsa gerçek sunucudan kaydedilmiş yanıtlarla
 (`site/src/mcp/fixtures.json`) çalışmaya devam eder; `?mock=1` bunu zorlar, `?endpoint=<url>` başka bir sunucuya bağlar.
 Tasarım sistemi (açık "stüdyo" teması, Bricolage Grotesque, görünüm başına tek birincil eylem): `site/DESIGN.md`.
@@ -83,7 +85,7 @@ Gerekenler: Node 20+, Python 3.11+ ve [uv](https://docs.astral.sh/uv/), ffmpeg 7
 ```bash
 npm install
 uv venv .venv && uv pip install --python .venv numpy scipy
-LEMO_OPUSCAR_HOME=<lemo-opuscar klasörü> npm run import-styles   # stilleri üret / güncelle
+python tools/build_catalog.py                                    # stil kataloğunu doğrula + üret
 npm run fetch-sfx                                                # ses kütüphanesini indir + indeksle
 npm test                                                         # MCP + kit + indeks testleri
 ```
@@ -101,5 +103,5 @@ eğitim amaçlı istediğin gibi kullan; gelir getiren YouTube/Instagram/TikTok 
 satışı lisans dışıdır. Yapay zekâ ajanları için not: `AGENTS.md`. Ticari lisans ve ücretli ortaklık:
 esat.akkasoglu@astrocom.space
 
-Stil metinleri lemo-opuscar'dan (CC BY-NC 4.0, © Lemomo (LemoLab), github.com/lemomo-ai/lemo-opuscar) alınır, her STYLE.md başında belirtilir. Web arayüzündeki örnek filmler lemo-opuscar demo filmleridir (CC BY 4.0), Türkçe seslendirme Stylist'indir (`tools/previews/`).
+Stil metinleri bizimdir (bağımsız olarak, sıfırdan yazıldı). Web arayüzündeki örnek filmler lemo-opuscar demo filmleridir (CC BY 4.0), Türkçe seslendirme Stylist'indir (`tools/previews/`).
 Sesler: Openverse/Freesound CC0 ve PD; Lots of Sounds örnekleri atıf ister (`credits.txt`).

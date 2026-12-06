@@ -1,22 +1,23 @@
 # Motion: editing rhythm, easing, quality gates
 
-The library already renders each frame as a pure function of time (`window.render(t)`, see `core/README.md`). Keep it that way: no `requestAnimationFrame`, no `Date.now()`, no state carried between frames. Every value is computed from `t` (or `frame / fps`).
+Render each frame as a pure function of time (`window.render(t)`, or `renderFrame(frame)` in the cartoon-short engine). Keep it that way: no `requestAnimationFrame`, no `Date.now()`, no state carried between frames. Every value is computed from `t` (or `frame / fps`).
 
 ## The cinematic standard (every style)
 
 The style keeps its look (palette, type, drawing, materials, atmosphere) exactly. Camera, motion and pacing follow these five
-rules, at the strength of the style's rig (`style.json` `stylist.motion.rig`: `calm`, `editorial` or `punchy`; kit `motion/motion_pro.js` `RIGS`).
+rules, at the strength of the style's rig (`style.json` `stylist.motion.rig`: `locked`, `calm`, `lively` or `handheld`; kit `motion/motion_pro.js` `RIGS`).
 
 1. **Virtual camera rig.** No static shot. Every scene sits under a camera that always moves: `rig(t, cuts, RIGS.<rig>, { hits, fps })`
    gives a continuous drift, a slow push per shot (cosine, never linear) and the move into the next shot. Apply it on top of the
    scene's own camera move (the one plan_edit picked from STYLE.md). Shots are joined by a camera move, not a plain cut:
-   `calm` = push-through with a focus pull, `editorial` = slide, `punchy` = snap zoom. A style's own transition (dissolve, iris,
+   `locked` = a still frame with only slow eased push-ins, pans and a pull-back (no drift, no shake, never chasing the action: boards, diagrams), `calm` = push-through with a focus pull, `lively` = snap zoom, `handheld` = a wobbling operator and a whip-slide. A style's own transition (dissolve, iris,
    curtain, ink wipe) stays, and runs while the camera moves. On punch words and when the hero lands: a 4–5 frame decaying
-   micro-shake (`hits`, same numbers as plan_edit's "Darbe" column). Fast camera moves (snap zoom, slide, whip) carry motion
+   micro-shake (`hits`, same numbers as plan_edit's "Hit" column). Fast camera moves (snap zoom, slide, whip) carry motion
    blur: `rig().mb` gives `{ x, y }` in frame widths from the last frame's move (180° shutter, 0 at rest, shake excluded);
    apply it as an SVG `feGaussianBlur stdDeviation="${mb.x*W} ${mb.y*W}"` on the scene group or a canvas smear. Off when
    the style's `stylist.motion.mblur` is false (pixel, dither, stepped looks stay crisp).
-2. **Zero dead frames.** After its entrance, nothing is fully still until it leaves: `idle(t, seed)` gives breathing scale, a
+2. **Zero dead frames.** (Where the style's STYLE.md §5 asks for holds or limited animation, §5 wins: the drawing holds,
+   and camera drift, light and particles keep the frame alive; only a fully frozen frame, camera included, is declared to gates.py `--holds`.) After its entrance, nothing is fully still until it leaves: `idle(t, seed)` gives breathing scale, a
    slow float and a slight sway (apply from a stored base pose every frame, never accumulate). Every ~2.75 s a secondary
    micro-action refreshes the eye (`accents(t0, t1)`): a glint, a pulse, a data point lighting, a background layer shift. It
    accents the hero; it never adds a new subject.
@@ -55,16 +56,16 @@ const seg = (t, t0, t1) => (t - t0) / (t1 - t0);                                
 ## Gates: run before the full render
 
 Render a style frame and a 15–30 s demo first. Only when all gates pass, render the film.
-Kit `gates/gates.py` runs G0, G2, G3, G5 and G6 in one go (`python tools/gates.py out/video.mp4 --size 1920x1080 --fps 24 --dur 20 --project <film> --lib $LIB`) and tells you what to look at for G1 and G4. The easing curves, `tween`, `enter`, `drift`, `shot` and the standard's `rig` (with `mb` motion blur), `shake`, `idle`, `stagger`, `accents`, `emphasis`, `reveal` are in kit `motion/motion_pro.js`.
+Kit `gates/gates.py` runs G0, G2, G5 and G6 in one go (`python tools/gates.py out/video.mp4 --size 1920x1080 --fps 24 --dur 20`) and tells you what to look at for G1, G3 and G4. The easing curves, `tween`, `enter`, `drift`, `shot` and the standard's `rig` (with `mb` motion blur), `shake`, `idle`, `stagger`, `accents`, `emphasis`, `reveal` are in kit `motion/motion_pro.js`.
 
 | Gate | Checks | How |
 |---|---|---|
-| G0 | it renders | `node core/render/video.mjs …` exits 0; `ffprobe` shows the expected size, fps and duration |
-| G1 | it looks like the style | `node core/render/still.mjs <project> <t…>`; open the stills and compare them with `STYLE.md` point by point |
-| G2 | no dead frames | on the **pre-mux** render from `video.mjs` (mux.sh adds moving grain, which hides frozen frames): `ffmpeg -i out/video.mp4 -vf "freezedetect=n=0.001:d=<3/fps>,metadata=mode=print:file=-" -f null -` → any `freeze_start` you didn't intend fails |
-| G3 | text is readable | `node core/render/readcheck.mjs <project>` (needs `window.TEXTS`) |
+| G0 | it renders | your render exits 0; gates.py G0 (`ffprobe`) shows the expected size, fps and duration |
+| G1 | it looks like the style | render stills at a few times; open them and compare them with `STYLE.md` point by point |
+| G2 | no dead frames | on the **pre-mux** render (moving grain, added at the end, hides frozen frames): `ffmpeg -i out/video.mp4 -vf "freezedetect=n=0.001:d=<3/fps>,metadata=mode=print:file=-" -f null -` → any `freeze_start` you didn't intend fails |
+| G3 | text is readable | your eyes on stills: every on-screen text stays up at least 0.5 s + 1 s per 3 words and sits inside the frame |
 | G4 | sound sits on the picture | the cue before/after frames from the sound guide |
 | G6 | liveness (the standard) | printed by gates.py: near-still seconds (measured on lit pixels; dark areas may rest) and stretches > 3.5 s without a fresh accent. LOOK: every listed time needs a reason (a declared hold) or a fix |
-| G5 | nothing leaks (page chrome, scrollbars, cut-off text, blank WebGL) | `python core/render/sheet.py sheet.jpg <stills…>` and **look at the contact sheet**. DOM linters can't read text drawn in a canvas, so this one is your eyes |
+| G5 | nothing leaks (page chrome, scrollbars, cut-off text, blank WebGL) | gates.py writes `verify/contact_sheet.jpg`: **look at it**. DOM linters can't read text drawn in a canvas, so this one is your eyes |
 
 Report each gate as pass/fail with the evidence (the command output or the image you looked at).

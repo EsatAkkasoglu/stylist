@@ -1,138 +1,114 @@
-<!-- Stylist edition of lemo-opuscar `pen-plotter` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Pen Plotter — Style Prompt
+# Pen Plotter
 
-> A pen plotter on a desk draws the subject one stroke at a time: real pens, real ink on paper, real machine motion. Maps, charts and lettering appear as polylines a gantry lays down, with pen changes at a rack, pen-up travel and pen-down ink, and the camera lives on the desk with the machine.
-> References (grammar only): flatbed plotters of survey and drafting offices (HP-GL era pen carousels, multi-pen drafting plots); hand-drafted topographic maps (contours, hachures, single-line lettering, index contours traced heavier); generative plotter art (hatching as tone, line as the only mark). Copy none of their sheets, typefaces, logos or machines; never name them in the film.
+> A small machine drags fineliner pens across a single sheet, line after constant line, until contours, hatching and numbers add up to a drawing.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-- **Every mark is a stroke.** Nothing appears that a pen could not have drawn: no fills, no gradients, no type set as a font. Tone is hatching; weight is a wider nib or the same stroke traced twice; letters are single-line strokes or traced outlines.
-- **The machine is in the shot.** Gantry, carriage, pen holder and pen rack are physical objects with weight; the pen is where the line ends.
-- **Machine time is honest.** Pens move at plotter speed with acceleration and braking, drop and lift, and go to the rack to change. Time is saved by editing and by the camera, never by a pen that flies.
-- **Information design made by hand.** The sheet is a real document (a map, a chart, a comparison, a number), drawn in plotting order, so the order of drawing is the order of the argument.
-- **Few inks, each with a job**, on cream paper under one warm lamp.
+The output of an XY pen plotter, filmed while it works. Everything is a stroke of constant width laid down by a real
+pen: no fills, no tone, no gradients, only density of lines. The pen carriage is part of the picture, so the viewer
+watches order and patience produce an image. The single feeling: mesmerising precision with a hand-made warmth from ink.
 
-Not Blueprint (no white-on-blue, no CAD chrome), not Data Storytelling (no screen-space charts that grow by tweening), not Whiteboard Explainer or One-line Drawing (no hand, no marker; the line is mechanical, not gestural), not Engineering Briefing Board (the sheet is being made, not presented).
+It is not a hand-drawn line sketch (varying pressure, wobble) and not a laser or vector-screen look (glowing lines on
+black). The paper is real, the ink is real, and the machine is visible.
 
-## 2. Materials & rendering
+## 2. Materials and rendering
 
-- **Strokes are data.** Every mark is a polyline in sheet millimetres, in plotting order, tagged with its pen. A program turns the list into machine time: pen-up travel, drop, ink, lift, pen changes. One function gives the pen's position and how much ink is down at any machine time.
-- **Kinematics**: trapezoidal velocity per move. Reference values: pen-down ≈ 60–125 mm/s, pen-up ≈ 200–300 mm/s, acceleration ≈ 1000–2500 mm/s²; drop and lift ≈ 0.07–0.1 s; a pen change ≈ 2–4 s (travel to the rack, lower, release, move one stall, lower, grip, raise).
-- **Paper**: a canvas texture of the whole sheet (≈ 10 px/mm) plus high-resolution patches (20–40 px/mm) only where the camera is close; ink drawn with multiply blending, round caps; a slightly wetter dot where a pen lands; paper grain and a few fibres as a bump map. Going back in time redraws from scratch; going forward draws incrementally; the stroke under the pen is drawn partially.
-- **Ink**: semi-opaque, never pure black; light inks (grey) at 0.6–0.75 opacity; strokes traced twice read darker, as on paper.
-- **Machine**: rails, a moving beam, carriage, Z holder with a gripper, drag chain, a rack of capped stalls; metals with roughness 0.15–0.35, matte plastics, clearcoat pen barrels colour-coded to their ink. Cast shadows from one lamp are part of the look.
-- **Lettering**: a single-line font (one stroke per subpath) for Latin and figures; CJK as the outline of a hairline-weight font drawn with a pen wider than the stroke, so it reads as single-line; display titles as outlines filled with fine hatching.
-- **Screen space only for the end card**; everything else is on the sheet or in the room.
-- **Post** (reference): supersampling, depth of field from a physical aperture, light ambient occlusion, a warm vignette, a little bloom on metal.
+- Paper: smooth bright cartridge paper, slight warm white, very fine tooth (noise 1 px, 2% contrast), a soft shadow
+  where it lifts at the corners, held by two strips of masking tape.
+- Pen line: constant width 2.2 px (0.3 mm) at 1080p with round caps; ink density 92%, with a small dot of pooling
+  (+0.6 px radius, 100% density) at every pen-down and pen-up point.
+- Overlap darkening: where lines cross, multiply blending so crossings read slightly darker.
+- Hatching: parallel lines at 4-6 px spacing for fills, rotated per region; cross-hatch for dark areas.
+- Pens: up to four colours, each a separate pass; slight registration error between pens (0.5-1.5 px offset).
+- Carriage (3D mode A): a simple grey gantry rail across the sheet and a pen holder block that moves in X and Y; the pen
+  lifts 2 mm (a small shadow change) between strokes.
 
-## 3. Colour logic
+## 3. Colour
 
-- Neutral ground: cream paper (≈ #F1ECDF) under a warm lamp; the room falls to near-black with one cool counter-light (a window).
-- One ink per job, three to four inks at most: a dark ink for the frame and text, a terrain or data ink, a light ink for tone and grids, and **one accent reserved for the finding** (the path, the answer, the circle around the result).
-- The accent appears late and on purpose; it never fills an area except by hatching.
-- Pen barrels carry their ink colour, so a pen change reads at a glance.
-
-Example (our demo): black #16161C, sepia #763C1A, grey #686662 (70 %), red #CC221A.
-
-## 4. Type & subtitles
-
-- **Roles**: single-line sans for figures and Latin labels (2.5–10 mm on the sheet; 40–50 mm for a hero number); hairline CJK labels 3–5 mm; a hatched serif for the sheet title. All OFL, subset to the characters used; letters are baked into stroke data, the page loads no font.
-- **Labels live on the sheet**: next to what they name, one language per line (Chinese line, then English line, then the value), never in screen space.
-- **Weight by retracing**: titles and key values drawn two or three times with a 0.2–0.3 mm offset.
-- **Legibility**: anything to be read must reach ≥ 30 px cap height at 1080p when the camera holds on it; small legend text may stay unread.
-- Hold readable text ≥ CJK characters ÷ 4.5 + other characters ÷ 15 + 1.5 s, measured from when its last stroke is drawn.
-
-## 5. Motion quality
-
-- 30 fps, no stepping; the pen eases into and out of every move; the carriage never teleports inside a shot.
-- **Jump-cut time-lapse**: inside a stretch the pen moves at real speed; between stretches machine time jumps forward, on the beat. The camera keeps moving through the jumps; only the machine jumps. Space the jumps closer as the work grows.
-- Lines appear only under the nib; labels appear stroke by stroke; nothing fades in.
-- What never moves: the sheet (taped down), the rack, the room.
-
-## 6. Camera grammar
-
-| Move | What it expresses | Can serve |
+| Role | Hex | Use |
 |---|---|---|
-| Macro on the nib, paper fibre in focus | the act of drawing; precision | a first line; a last stroke; a value being written |
-| Overhead pull-back during jump-cut time-lapse | a whole emerging from strokes | a map filling in; a chart building; a pattern spreading |
-| Low angle across the paper | the sheet as landscape | relief; depth; a reveal of scale |
-| Long lens following the pen | travel, a path, sequence | a route; a timeline; a process step by step |
-| Locked three-quarter on a panel, slight creep | reading, judging | a comparison; a verdict; a legend |
-| Insert at the pen rack | a change of subject or voice | a new layer; a new data series; the answer's colour |
-| Pull-back from the sheet to the desk and room | context, the work done | an ending; a reveal of the whole document |
+| Paper | #F7F4EC | the sheet |
+| Table | #2B2D30 | around the sheet |
+| Black pen | #1B1D22 | primary linework |
+| Blue pen | #2652A3 | water, secondary data |
+| Red pen | #C93A33 | highlights, the key line |
+| Green pen | #2E7D4F | land, vegetation |
+| Carriage | #8E949B | gantry and pen holder |
 
-Keep the carriage from covering what must be read: frame from the side the beam is not on, or wait until the pen has left. Cuts happen on beats or on a pen drop. No crossfades, no page turns, no screen-space titles.
+Rules: colours come only from pens; each pen colour has one meaning in a film; never more than four pens.
 
-## 7. Sound palette
+## 4. Type and on-screen text
 
-- **The machine is the rhythm**: stepper whine whose pitch follows pen speed, pen-on-paper scratch while the pen is down, the tick of a drop, a servo buzz on lifts, the solenoid clack of the gripper at the rack, a drag chain's rattle.
-- **One instrument per pen** (an option worth keeping): tuned percussion for the first ink (marimba), bowed and struck metal for tone (vibraphone, strings), bells and harp for the accent (glockenspiel), plucked strings for the text pen.
-- **Jumps** can carry a soft woodblock on the beat.
-- **Room**: mains hum, the night outside, almost nothing else. Silence before a verdict: music out, the room and an off-screen pen change stay.
-- **Mix**: music under the machine (the machine is the subject). Reference: about −16 LUFS integrated before mastering, true peak ≤ −3 dBFS, little below 60 Hz.
+- All text is plotted with a single-stroke vector font (a public-domain plotter font), drawn by the pen at the same line width,
+  letter height 28-60 px.
+- Labels follow contours or sit horizontally with a short leader; a title block is plotted last in the corner.
+- Overlay subtitles if needed: DM Mono Regular 28 px in table-grey on the table margin, never on the paper.
 
-## 8. Native moves
+## 5. Motion
 
-- **Contours growing outward.** Plot terrain levels from the top down, each level nearest-neighbour ordered, with a jump per beat; the shape grows from the centre. *Fits content like:* a city's growth rings; a heat map spreading from a source; a population density surface.
-- **The sheet stands up.** In a low shot, lift the drawn lines to their true value (height, time, quantity) and let them settle back; the ink stays on the paper. *Fits content like:* a surface chart of rainfall; a sound spectrogram; a stock price landscape.
-- **Hatching as tone.** A light pen hatches only where a value crosses a threshold (shade, risk, loss), two angles for darker. *Fits content like:* flood-risk zones; areas lost to fire; the shadow side of any terrain.
-- **The path in the accent ink.** A long-lens follow of one line across a quiet base map, a mark at each stop. *Fits content like:* a migration route; a delivery round; a river's course.
-- **The enlarged scale.** A callout from a point on a chart to a zoomed axis where values that differ by 0.1 % can be told apart. *Fits content like:* successive measurements of a constant; three bids within a cent; record times.
-- **The pen change as punctuation.** The answer arrives in a new colour after an on-screen or off-screen trip to the rack. *Fits content like:* the verdict after evidence; the corrected figure after the old one; today's value after history.
-- **The hero number in single line**, each stroke traced twice. *Fits content like:* a total; a date; a record.
+- Pen speed constant while down: 600-900 px/s on the sheet, accelerating only over the first and last 4 frames of each
+  stroke; pen travel while up is faster (1500 px/s) along straight moves.
+- Drawing order is plausible: an optimised path that clusters nearby strokes, not random jumps.
+- Pen change: the carriage parks at the edge, a 12-frame pause, the new colour returns.
+- Time compression is allowed (speed ramps up to 8x) but the pen's motion stays mechanical and linear.
+- Never moves: the paper. Lines never animate after they are drawn.
 
-Our demo opens on a pen chosen from the rack in macro, builds on *contours growing outward* and *the sheet stands up*, uses *the pen change as punctuation* as its turn and ends on *the hero number in single line* and a pull-back to the whole desk. A new film opens and ends another way: the finished sheet seen wide, then rewound to the first line; a blank sheet and the first pen drop, seen low; an ending on the sheet lifted from the bed to show the next blank one; or the lamp switched off over a parked pen.
+## 6. Camera
 
-## 9. Pitfalls of the medium
+- Continuous camera over the one sheet: slow drifts that follow the pen, 10-14 frame re-framings with softLand easing.
+- Top-down orthographic for the main view; a low raking-angle shot shows the pen tip and the wet line catching light.
+- A slow pull-back at the end to reveal the whole sheet on the table with the machine parked.
+- No cuts away from the sheet; the film is one drawing.
 
-- **Flying pens.** Speeding the plot to fit the film reads as animation. Keep real speed and jump between stretches; a full sheet can take an hour of machine time.
-- **The carriage hides the work.** It sits above the line being drawn; frame from the open side, hold until it leaves, or show the result from a different shot.
-- **Beam shadows.** One lamp casts the beam's shadow as a hard bar; place the lamp on the camera's side of the beam for reading shots.
-- **Thin lines vanish in wide shots** (mipmapping). Use darker inks, retrace key lines, keep wide shots for shapes, close shots for text.
-- **Fat lines in 3D.** World-unit line widths grow huge near the lens; use screen-space widths for lifted strokes.
-- **Fonts that are fills.** Outline fonts drawn as outlines look like stencils; use single-line fonts, or hairline weights narrower than the pen.
-- **Made-up data on a "real" map.** If a sheet looks like a survey, its data must be real (DEM, published figures) and its sources in FACTS/SOURCES; mark approximations on the sheet.
-- **Partial redraw cost.** Big canvases must be drawn incrementally and reset only when time runs backward.
+## 7. Music
 
-## 10. Engine
+Music-led minimal pulse at 112 bpm. One instrument per pen: vibraphone for black, marimba for blue, harp for green,
+glockenspiel for red. Each voice plays an interlocking ostinato only while its pen is down, so the arrangement is the
+drawing order. Pizzicato contrabass holds the root on each pen change. Key of A major in a slowly shifting modal frame
+(A Lydian to F-sharp Aeolian). Silence: all voices stop while the carriage parks for a pen change, a beat of only
+machine sound.
 
-- `demo/plot.js`: `buildProgram(data)` (stroke list → machine ops with kinematics, pen changes, marks), `plotState(G, P)` (pen position, holder height, gripper, strokes done at machine time P), `drawStroke()` (ink on a canvas window, partial strokes), `RACK()`.
-- `demo/main.js`: `WARP` (film time → machine time stretches with jumps), `makeSheet()` (paper canvas + patches, incremental redraw), the gantry/holder/gripper/rack rig, the lifted-line layer (`LineSegments2`), camera per shot, `window.TEXTS` from text blocks, the end card plotted in screen space.
-- `demo/tools/textlib.py`: single-line SVG font paths, hairline CJK outlines, hatched titles, `layout()` → strokes. `make_plot.py`: marching-squares contours, hillshade hatching, route and profile, every label, the plotting order → `plot.json`. `fetch_dem.py`, `crop_dem.py`, `route.py`: NASADEM download, crop, least-cost route.
-- Minimal example: a list of polylines for a bar chart → `buildProgram({strokes})` → render the sheet at `plotState(G, t)`; the machine and timing come for free.
+## 8. Sound
 
-## 11. Variation space
+- Stepper motor whir under each move, pitch tied to speed, -30 dB.
+- Pen down and pen up: small plastic ticks.
+- Pen on paper: a faint felt scratch.
+- A metallic click on each pen change; a soft bell when the drawing finishes.
 
-The agent decides the document (map, chart, diagram, lettering), the inks and their jobs, which stretches run at real speed and which jump, the camera route, where the accent ink arrives, and the room.
+## 9. Signature moves
 
-- **Structures**: one sheet drawn layer by layer, each layer a pen; two sheets drawn side by side and compared; a single long line followed end to end, then revealed whole.
-- **Openings**: a blank sheet and the first pen drop; the finished sheet seen wide, then rewound to the first line; a pen chosen from the rack in macro.
-- **Endings**: the hero number written last; the pen parked and the lamp switched off; the sheet lifted from the bed to show the next blank one beneath.
+- Tone built only from line density and hatching angle.
+- The arrangement of the music following which pen is down.
+- Ink pooling dots that betray every start and stop.
+- Speed ramps that compress hours of plotting into a few seconds while staying mechanical.
+- The final pull-back to one finished sheet and a parked machine.
 
----
+## 10. Pitfalls
 
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/pen-plotter/DEMO.md). Read it after your treatment exists.
+- Variable-width or tapered strokes, which break the machine logic.
+- Filled areas, gradients or soft shadows on the drawing.
+- Random drawing order that no plotter would follow.
+- Glow or neon colours.
+- Too many pens; it becomes a colouring book.
 
+## 11. Building it
 
----
+- 2D canvas for the sheet, drawing segments incrementally each frame up to the current pen position; keep the drawn
+  image on an offscreen canvas so cost stays flat.
+- Generate content as polylines: contours via marching squares on a noise height field, hatching via clipping
+  parallel lines to polygons, text via a single-stroke font table.
+- Sort paths with a greedy nearest-neighbour pass to get a believable order.
+- The carriage: three.js boxes with an orthographic camera matched to the canvas, or flat 2D shapes with a shadow.
+- No external assets needed.
 
-## Stylist layer
+## 12. Range
 
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `FOLEY/PAPER` — search word "paper"
-- `UI/CLICK` — search word "tick"
-- `FOLEY/MECHANICAL` — search word "metal"
-- `DESIGNED/CHIME` — search word "bells"
-
-**Motion profile**: camera rig `calm` (kit `motion/motion_pro.js` `RIGS`); continuous camera over one sheet; typical move 10–14 frames; default curve `softLand`, never linear; text reveal `draw` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: one instrument per pen; the machine is the rhythm. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead vibraphone (GM 11), pad marimba (GM 12), pulse harp (GM 46), bass contrabass_pizz (GM 32), sparkle glockenspiel (GM 9). Drums: none: the comping instruments keep time. Groove reference `minimal-pulse`. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: A (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- Sample film: "Contours of Ness Island" (30 s, music-led). The carriage starts in the corner of a blank sheet. The
+  black pen plots the coastline of an invented island, then contour rings climb toward its peak, the vibraphone
+  playing as it goes. The pen parks, silence, and the blue pen hatches the sea in long strokes over a marimba
+  ostinato; green hatches the forested slopes; red plots a single walking trail to the summit with its height, 412 m.
+  The plotter writes the title block and parks, and the camera pulls back.
+- Maps and terrain: elevation, routes, coastlines.
+- Measurements and records: a year of temperatures plotted as a spiral.
+- Generative art pieces and album visuals.
+- Engineering plots: a part outline and its dimensions drawn by machine.

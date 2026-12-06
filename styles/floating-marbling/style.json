@@ -1,0 +1,68 @@
+{
+  "slug": "floating-marbling",
+  "name": "Floating Colour Marbling",
+  "category": "Traditional Crafts",
+  "pitch": "Drops of pigment bloom on still water, are combed into waves and flowers, and are lifted onto paper as a single print.",
+  "uses": [
+    "Meditative art shorts",
+    "Opening titles",
+    "Craft and stationery brands",
+    "Calm loops",
+    "Music visuals"
+  ],
+  "format": "art",
+  "needs_images": false,
+  "film": {
+    "title": "One Pull",
+    "logline": "Rings of blue, ochre and rose are dropped on a tray of thickened water, combed into a fine repeat, grown into a flower, and lifted onto paper to dry on a line among other prints."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "MISC",
+        "query": "water drop"
+      },
+      {
+        "role": "FOLEY/PAPER",
+        "query": "paper"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "room"
+      },
+      {
+        "role": "FOLEY/PAPER",
+        "query": "scratch"
+      }
+    ],
+    "motion": {
+      "cuts": "one overhead take, one cut to the drying line",
+      "rig": "calm",
+      "move_frames": [
+        20,
+        32
+      ],
+      "ease": "softLand",
+      "reveal": "draw",
+      "mblur": false
+    },
+    "three_d": "none",
+    "score": {
+      "genre": "drone-sparse",
+      "band": {
+        "lead": "flute",
+        "pad": "cellos",
+        "bass": "contrabass",
+        "sparkle": "harp"
+      },
+      "space": "vintage-hall",
+      "drums": "taiko"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": ""
+  }
+}

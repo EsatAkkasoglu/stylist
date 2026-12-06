@@ -83,12 +83,12 @@ export interface McpClient {
 /** one row of list_styles */
 export interface StyleSummary {
   slug: string;
-  name_tr: string;
-  name_en: string;
-  category_tr: string;
-  category_en: string;
+  name: string;
+  category: string;
   pitch: string;
   uses: string[];
+  /** narrated | music-led | art | promo */
+  format: string;
   needs_images: boolean;
   three_d: string;
 }

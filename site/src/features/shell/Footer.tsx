@@ -17,7 +17,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-[1600px] flex-col gap-5 px-[var(--gutter)] py-10 text-sm">
         <div className="flex flex-col gap-x-10 gap-y-4 md:flex-row md:items-baseline md:justify-between">
           <p className="max-w-[65ch] leading-relaxed text-bone-2">
-            <span className="mr-2 inline-flex items-center gap-1.5 align-[-0.2em] font-semibold text-bone"><LogoMark className="size-4" /> Stylist Studio</span>
+            <span className="mr-2 inline-flex items-center gap-1.5 align-[-0.2em] font-semibold text-bone"><LogoMark className="size-4" /> AstroCom Stylist</span>
             yalnızca <strong className="font-semibold text-bone">ticari olmayan kullanım</strong> içindir. Ticari lisans:{" "}
             <a href={`mailto:${LICENCE_EMAIL}`} className="break-all text-signal-ink underline underline-offset-4">{LICENCE_EMAIL}</a>
           </p>

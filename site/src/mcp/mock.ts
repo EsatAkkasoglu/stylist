@@ -12,7 +12,8 @@ const key = (name: string, args: ToolArgs) =>
   `${name} ${JSON.stringify(Object.keys(args).sort().reduce<ToolArgs>((o, k) => { if (args[k] !== undefined && args[k] !== "") o[k] = args[k]; return o; }, {}))}`;
 const RECORDED = new Map(F.calls.map(c => [key(c.name, c.args), c.result]));
 const text = (s: string, isError = false): ToolResult => ({ content: [{ type: "text", text: s }], ...(isError ? { isError } : {}) });
-const low = (v: unknown) => String(v ?? "").toLocaleLowerCase("tr");
+// Turkish lower case with dotless ı folded to i, so "Ink" and "ink" match like the server's lookup
+const low = (v: unknown) => String(v ?? "").toLocaleLowerCase("tr").replace(/ı/g, "i");
 
 const styles = (): StyleSummary[] => JSON.parse(RECORDED.get(key("list_styles", {}))!.content[0]!.text);
 const sfxRows = (): SfxHit[] => {
@@ -28,15 +29,17 @@ function answer(name: string, args: ToolArgs): ToolResult {
   if (hit) return hit;
   switch (name) {
     case "list_styles": {
-      const f = low(args.filter);
-      return text(JSON.stringify(styles().filter(s => !f || low(JSON.stringify(s)).includes(f)), null, 1));
+      // the server's rule: an exact category or format first, else a word match anywhere in the row
+      const f = low(args.filter).trim(), all = styles();
+      const exact = all.filter(s => low(s.category) === f || low(s.format) === f);
+      return text(JSON.stringify(!f ? all : exact.length ? exact : all.filter(s => low(JSON.stringify(s)).includes(f)), null, 1));
     }
     case "get_style": {
       const n = low(args.style).trim();
-      const s = styles().find(x => [x.slug, x.name_en, x.name_tr].map(low).includes(n));
+      const s = styles().find(x => [x.slug, x.name].map(low).includes(n));
       if (!s) return text(`No style "${args.style}". Closest: none, call list_styles`, true);
       const rec = RECORDED.get(key("get_style", { style: s.slug }));
-      return rec ?? text(`${MOCK_NOTE}# ${s.name_en} / ${s.name_tr}\n\n${s.pitch}\n\n- Kategori: ${s.category_tr}\n- Kullanım: ${s.uses.join(", ")}\n- 3D modu: ${s.three_d}\n\nTam STYLE.md yalnızca canlı bağlantıda gelir.`);
+      return rec ?? text(`${MOCK_NOTE}# ${s.name}\n\n${s.pitch}\n\n- Category: ${s.category}\n- Format: ${s.format}\n- Uses: ${s.uses.join(", ")}\n- 3D mode: ${s.three_d}\n\nTam STYLE.md yalnızca canlı bağlantıda gelir.`);
     }
     case "get_kit":
       return text(`Mock modunda "${String(args.file)}" kayıtlı değil. Canlı bağlantıda dosyanın tamamı gelir.`, true);
@@ -52,13 +55,12 @@ function answer(name: string, args: ToolArgs): ToolResult {
         .sort((a, b) => b.score - a.score)
         .slice(0, Number(args.limit ?? 5))
         .map(r => r.s);
-      return rows.length ? text(JSON.stringify(rows, null, 1)) : text("No match. Loosen a filter, or use a \"synth\" cue in mix_pro.py (lemo core/audio/sfx.py; guide 'sound').", true);
+      return rows.length ? text(JSON.stringify(rows, null, 1)) : text("No match. Loosen a filter, or use a \"synth\" cue in kit audio/mix_pro.py (effects: kit audio/sfx_synth.py; guide 'sound').", true);
     }
     case "build_brief":
     case "plan_edit": {
-      // an unrecorded brief replays the recorded one for the same skill (the skill changes the brief's workflow)
-      const skill = (a: ToolArgs) => a.skill ?? "lemo-opuscar";
-      const rec = F.calls.find(c => c.name === name && (name !== "build_brief" || skill(c.args) === skill(args))) ?? F.calls.find(c => c.name === name);
+      // an unrecorded call replays the recorded one (one skill today; key build_brief by skill again if a second is added)
+      const rec = F.calls.find(c => c.name === name);
       return rec ? text(MOCK_NOTE + rec.result.content[0]!.text) : text("Kayıt yok.", true);
     }
     case "get_guide":

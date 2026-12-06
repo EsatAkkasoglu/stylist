@@ -1,131 +1,119 @@
-<!-- Stylist edition of lemo-opuscar `crayon-book` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Crayon Picture Book — Style Prompt
+# Crayon Picture Book
 
-> A picture-book page drawn live in wax crayon on toothy paper, with a watercolour wash that reveals what the crayon was hiding.
-> References (grammar only): Raymond Briggs' *The Snowman* (1982) (hand-textured frames that breathe, wordless tenderness, a lyrical passage carried by one tune, still backgrounds with living figures). Copy none of its characters, song or imagery, and never name it in the film.
+> A child's waxy crayon drawing draws and colours itself on a cream page, boiling gently, while a soft voice reads the story aloud.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-A children's picture book page **being drawn while you watch**: wax crayon on warm off-white paper, a limited box of crayons, child-logic perspective, colour that spills past the outline, and every line gently **boiling** because each frame is a fresh drawing. The tone is picture-book storytelling: tender, unhurried, music-led, a few lines of narration that are literally the words printed on the page. Any topic becomes **one page of a picture book that gets finished**: drawing and colouring are the plot.
+The page is a real picture book drawn by a confident six-year-old: waxy outlines, colouring that overshoots the
+lines, a sun with a face, a house with a wonky chimney. The feeling is safety and wonder at bedtime. Drawing,
+colouring and washing are the actions; the story happens as it is drawn.
 
-It is not "cute vector art with a crayon filter": the look comes from **material physics** (wax sticks only to the peaks of the paper tooth, pressure decides how much of the tooth it reaches, watercolour is repelled by wax). Not a whiteboard explainer (no marker, no hand), not a watercolour painting (the wash is a guest, the crayon the host), not a chalkboard.
+It is not a polished vector cartoon (no clean fills, no tweened limbs) and not a coloured-pencil illustration
+(no fine shading, no realistic proportion). Child logic beats correctness every time.
 
-## 2. Materials & rendering
+## 2. Materials and rendering
 
-- **Paper**: warm off-white (around `#f4efe3`). The tooth is **anchored to the page** (it pans with the camera; on zoom two octaves cross-fade so grains stay ~1 px on screen), never screen-fixed: three octaves of value noise plus a horizontal fibre term. A final pass embosses it (lit top-left), less where wax filled the tooth. Low mottling ±2 %, warm vignette.
-- **Wax adhesion (the core rule)**: every crayon layer is a canvas where RGB = colour and **A = pressure**; the shader deposits wax where `tooth > 1 − k·pressure` (soft edge). Light pressure = speckled peaks; heavy = almost solid, slightly darker.
-- **Strokes**: ribbons with a low-frequency hand wobble (1–2 px), width ±15 %, tapered ends, a denser core and 1–2 thin streaks. Characters and buildings get the heaviest outline; refined "adult" objects about half.
-- **Colouring**: back-and-forth zig-zag hatching with a visible gap, each pass at a slightly different pressure; **overshoot the outline by a few px**; a lighter cross-hatch pass on big areas.
-- **Watercolour wash**: a separate density canvas multiplied over the page. Pigment pools at edges (density minus blurred density), granulates in the deepest pits, blooms with noise, and is **resisted by wax** (density × (1 − ~0.9·wax coverage)). Brush strokes are wide bands with bristle streaks and a darker wet leading edge while moving.
-- **Occlusion**: a front part erases what is behind it inside its outline; characters "keep the paper white" behind them (a knock-out that restores paper and resets wax), the way a child draws the figure first and colours around it.
-- **Characters**: a skilled adult imitating a child: round head (≈2.5 heads tall), dot eyes with a white-wax catchlight, pink cheeks, tube limbs, mitten hands, bold hair shapes; objects with faces get big eyes and eyelids. **Child perspective**: gable front + slanted side wall; people bigger than doors.
+- Paper: cream drawing paper with a visible tooth (a fine grain noise at 2-3 px, 4 % contrast) and a faint
+  deckle shadow at the page edge.
+- Crayon line: 6-10 px at 1080p, waxy, with a broken edge where the tooth catches (mask the stroke with the paper
+  grain so 10-15 % of pixels drop out). Pressure varies along the stroke, thicker at the start.
+- Colouring: back-and-forth hatching rows at a shared 25-35 degree angle, overshooting outlines by 4-12 px, with
+  gaps of paper left inside. Layers of two colours show both.
+- Wax resist: white crayon marks are invisible on the paper and appear only when a watercolour wash passes over them.
+- Wash: a translucent watercolour layer with a soft, slightly granulated leading edge and pooled darker rims.
+- Boil: every stroke re-jitters under 1 px each two frames, so a held picture still breathes.
 
-## 3. Colour logic
+## 3. Colour
 
-- **A box of about a dozen crayons, never more.** Outlines in one dark colour (indigo, dark brown, plum), **never black**. One white crayon reserved for wax resist.
-- **At most one watercolour** per film, chosen for what it reveals (ultramarine for night, rose for dawn, sap green for rain). It never paints the characters.
-- Saturated crayon on lots of bare paper; value comes from pressure, not extra hues. One accent on a character may echo the story.
-- Example boxes: *seaside* — navy line, coral, sand, teal, turquoise, lemon, white; *orchard* — brown line, russet, apple red, mustard, olive, plum, cream, white.
+| Role | Hex |
+| --- | --- |
+| Paper | #FBF6EA |
+| Outline crayon (violet-black) | #3B2F5C |
+| Red | #D9412B |
+| Sun yellow | #F2C230 |
+| Night wash blue | #3E6FB0 |
+| Grass green | #5E9E4A |
+| Orange | #EE8A2E |
+| Pink | #EE9AB4 |
 
-## 4. Type & subtitles
+- A box of eight crayons: never mix to in-between hues; layer two crayons instead.
+- No black outline: the darkest mark is the violet-black.
+- Washes cover large areas in one colour; crayon stays bright on top because wax resists water.
 
-- Subtitles are **the book's printed words**: a handwriting face (Patrick Hand, OFL), 50–56 px, in the outline colour, bottom-centre, each glyph tilted and offset, boiling on twos, written left→right in ~0.35 s, on a ragged knock-out patch of blank paper (never a dark box). Hold ≥ max(1.8 s, speech + 0.6 s); none during wordless music.
-- Titles are hand-lettered on the page (Gaegu Bold or similar), written letter by letter. You can't fade crayon: a title leaves by the camera moving off it, a page turn or being coloured over.
+## 4. Type and on-screen text
 
-## 5. Motion quality
+- The book's words are the subtitles: Patrick Hand, 50-56 px, in the outline colour, bottom centre, each glyph
+  tilted and offset slightly, written left to right in about 0.35 s.
+- They sit on a ragged patch of blank paper (the colouring stops around them), never on a dark box.
+- Hold at least max(1.8 s, speech + 0.6 s); no subtitles during wordless music.
+- Titles are hand-lettered on the page (Gaegu Bold), written letter by letter; they leave by being coloured over,
+  by a page turn, or by the camera moving away. Crayon never fades.
 
-- **Everything drawn steps at 12 fps** (lines, colouring, characters, boil seed); camera, the wash's leading edge and twinkles run at 24 fps.
-- **Boil**: each stroke re-jitters offset (<1 px), wobble and hatching rows every 2 frames. Characters full, background lines ~0.6, background colouring still (it also halves the bitrate). Calm the boil to about half when the film goes quiet.
-- **Drawing on**: lines reveal along their length in 0.4–0.9 s; colouring row by row; text letter by letter.
-- **Acting**: substitution, a new drawing per pose on the beat; two key drawings alternate for a repeated action. Big simple poses; a child's drawing doesn't in-between.
-- **Colouring is an action**: being coloured in *is* doing (a coat scribbled on = putting it on; pink scribble = blushing; a wash = night falling).
+## 5. Motion
 
-## 6. Camera grammar
+- Drawn things step at 12 fps (lines, colouring, characters, boil). The camera, the wash's leading edge and
+  sparkles run at 24 fps.
+- Lines draw along their length in 0.4-0.9 s; colouring fills row by row; text letter by letter.
+- Acting is substitution: a new drawing per pose, on the beat. Two key drawings alternate for a repeated action
+  (a flapping wing, a wave). No in-betweens.
+- Calm the boil to half its amplitude when the story goes quiet.
+- What never moves: the page itself, and colouring once finished in the background.
 
-The camera moves over a large page. A vocabulary, not a route; every move needs a reason. Opening and ending come from the topic.
+## 6. Camera
 
-| Move | What it expresses | Can serve |
-|---|---|---|
-| Locked full page | Paper before drawing; the whole picture | a beginning from nothing; a tableau; a reveal that needs the page |
-| Push toward a character | "This one" | a title giving way; a feeling arriving |
-| Locked medium close-up | Substitution poses act | comedy; a decision; a small failure |
-| Tilt along a gaze | We see what they see | discovery; longing; something huge |
-| Tight follow | The world draws itself ahead of the subject | a brave act; a path; building |
-| Held wide while the brush moves | The material is the motion | a wash reveal; weather; day or night falling |
-| Slow truck across the page | Reading left to right | a list; a sequence; a family |
-| Pull out past the page edge | The page is an object | a book on a table; a fridge drawing |
-| Page turn | New chapter, time jump | before/after; the next day |
+- Locked full page: the paper before drawing; a tableau.
+- Push toward a character: "this one", a feeling arriving.
+- Tilt along a character's gaze: we see what they see.
+- Tight follow while the world draws itself ahead of the subject.
+- Held wide while a wash sweeps across: night or weather falling.
+- Pull out past the page edge to reveal the book on a table: the ending.
+- Transitions are drawing on, colouring over, a wash or a page turn; never a dissolve.
 
-Key figures ≥ 1/4 of frame height in close shots; keep bare paper at the bottom for the printed words. Transitions: drawing on, colouring over, the wash, a pan or a page turn; never a dissolve.
+## 7. Music
 
-## 7. Sound palette
+- Format is narrated; the score is small, wooden and gentle.
+- Ukulele strum as the bed, clarinet melody, bassoon counter-line and staccato bassoon bass, glockenspiel for
+  stars and magic, woodblock for footsteps.
+- 84-96 bpm, major key, simple I-IV-V-vi harmony, a lullaby lilt in 6/8 for the night section.
+- Silence for one beat just before the wash reveal; the glockenspiel plays the reveal alone.
+- No strings and no grand piano: the instruments must be ones a child could hold.
 
-- **Small wooden and metal-toothed instruments, no strings or grand piano**: ukulele or nylon guitar, clarinet or bassoon (bass, humour), music box (can wind down with a pitch droop), glockenspiel or celesta (a note per uncovered sparkle), toy piano (one note per counted thing), flute or recorder as the singing voice, shaker and woodblock. A simple lilt; one theme can be held back and heard in full once.
-- **Silence is a beat**: a full beat of nothing after a failure; a short breath before a wordless passage.
-- **Foley follows the material**: crayon = stick-slip band-passed noise whose grain follows stroke speed (colouring = rhythmic swishes); wet brush = soft low-passed noise with bristle grain, panned with the stroke; felt puffs, fabric swishes, a sharpener, a crayon set down). Ambience: faint crickets or birds, room tone, a distant clock.
-- **Mix**: music under narration, rising for wordless passages; metal voices get a gentle high lift. −14 LUFS.
-- **Voice**: a soft, warm storyteller, short lines with breaths. Compress before EQ, cut the highs, de-ess, a warm near-field reverb far under the dry voice; a few dB over the bed, never louder. Whisper-check every line, dry and on the final mix. Avoid famous-book phrases.
+## 8. Sound
 
-## 8. Native moves
+- Crayon scribble on paper under each line and colouring pass (quiet, -30 dB under voice).
+- A soft paper rustle for page turns, a gentle wind under night scenes.
+- A wet brush sweep for the wash.
 
-A menu: use the ones your story needs.
+## 9. Signature moves
 
-- **Wax resist.** White crayon is invisible until a wash passes; hide the payoff in plain sight from the first frame. *Fits content like:* a farewell message; a product's hidden feature; roots under a garden.
-- **Drawn live.** The world draws itself just ahead of the hero. *Fits content like:* a bridge plank by plank; a journey map; a company timeline.
-- **Colouring is an action.** *Fits content like:* a town lighting up window by window; a team putting on kit; fruit ripening.
-- **Boil.** A held frame is alive; calming it quiets the film. *Fits content like:* a pause for thought; grief; rest.
-- **Child logic.** Wrong perspective, faces on objects, numbers in the sky. *Fits content like:* a launch countdown; a talking house on insulation; a sun that clocks out.
-- **It is a book.** Pull back to the object; turn the page. *Fits content like:* a year in review; a "chapter two"; a thank-you card.
+- Wax resist: a message hidden in white crayon from the first frame appears when the wash passes.
+- Drawn live: the path, the bridge or the stairs draw themselves just ahead of the hero.
+- Colouring is an action: a town lights up window by window as each is coloured yellow.
+- Boil as emotion: calming the boil quiets the whole film.
+- Child logic: faces on the moon, numbers in the sky, a too-tall cat.
+- It is a book: pull back to the object and turn the page.
 
-## 9. Pitfalls of the medium
+## 10. Pitfalls
 
-- Gaps between wash bands leave white stripes → overlap bands and cover all intended paper.
-- Wavy band edges and wide light streaks read as hills → small high-frequency waviness, thin faint streaks (α ≤ 0.12).
-- Light-pressure colouring goes muddy under a wash → pressure ≥ 0.8 or cross-hatch wherever the wash crosses.
-- Text where the wash passes survives it (wax resists) → place it elsewhere or accept it.
-- Characters vanish under a wash → composite them *after* the wash.
-- Outlines over hair read as a headband → outline hair masses on their outer edge only.
-- Knock-out drawn into a plain layer shows as grey crayon → use a dummy canvas.
-- Page turn from rectangle strips shows a staircase → an affine transform per strip.
-- Double vignette/emboss at a page-to-object transition → page with vignette 0, ramp the outer scene's in.
-- Screen-fixed tooth bloats the file → anchor it, don't boil background fills, no ffmpeg grain.
-- Reverb IR from unit-variance noise is hugely loud → scale wet to ~18 dB under dry.
+- Clean vector strokes with a crayon texture laid on top; the edge must break, not just be textured.
+- Smooth tweening of characters; it instantly looks like puppet animation.
+- Perfect perspective and proportion.
+- Fading text or images; crayon cannot fade.
+- Too many colours, or blended gradients.
 
-## 10. Engine
+## 11. Building it
 
-In `demo/`: `gl.js` (WebGL2 compositor: paper, wax adhesion, knock-out, watercolour + resist, emboss/vignette/lamp), `crayon.js` (`line` ribbons with taper, streaks, boil; `fill` hatching with overshoot; `text`; shapes), `rig.js` (occlusion + knock-out parts, limb tubes), `sheet.js` (model sheets, `?test=model&page=…`), `end.js` (page on a desk, page turn). Draw your own character's model sheet with them before any shot. File map and commands: [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/crayon-book/DEMO.md#build-notes).
+- 2D canvas. Each drawing is a list of strokes (polylines) with pressure; a renderer draws them progressively
+  with a grain mask and per-stroke jitter seeded by floor(frame / 2).
+- Colouring is generated hatching clipped to a slightly enlarged shape, revealed row by row.
+- Wax resist: draw white strokes into a mask; the wash shader leaves the mask uncoloured.
+- The wash is a large soft polygon advancing with a noisy edge and darker rim (two blurred passes).
+- Assets: none needed; optionally a CC0 paper texture from ambientCG.
 
-## 11. Variation space
+## 12. Range
 
-You decide the structure, the characters (or none), the page, the opening, the ending, the camera path, the pacing, the crayon box and whether there is a wash. All far from our demo:
-
-- Structures: **a colouring-book page** (all outlines there from frame one; each idea colours one area); **a flip through several pages** (one stage per page, joined by turns); **two children, one page** (two crayon colours argue, then combine).
-- Openings: **a finished page rubbed out** to begin again; **a crayon tip in extreme close-up** mid-stroke, pulling back; **a crumpled page being flattened**.
-- Endings: **the page taped to a fridge** among others; **a last scribble** filling the frame with one colour; **a stray splash of water** finding the white-wax message.
-
----
-
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/crayon-book/DEMO.md). Read it after your treatment exists.
-
-
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `FOLEY/MECHANICAL` — search word "metal-toothed"
-- `AMBIENCE` — search word "wind"
-- `FOLEY/PAPER` — search word "crayon"
-
-**Motion profile**: camera rig `calm` (kit `motion/motion_pro.js` `RIGS`); slow drift, push-through with a focus pull; typical move 14–24 frames; default curve `softLand`, never linear; text reveal `focus` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: small wooden and metal-toothed instruments, no strings or grand piano. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead clarinet (GM 71), counter bassoon (GM 70), pad ukulele (GM 24), bass bassoon_stac (GM 70), sparkle glockenspiel (GM 9). Drums: woodblock (GM 115). Groove reference `folk-acoustic`; never violins, cellos, violas, piano. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: none (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- Bedtime stories and picture books read aloud.
+- Kids' lessons: counting, seasons, why the moon changes shape.
+- Thank-you films from a class or a family.
+- Charity appeals told from a child's point of view.
+- A company's story told as if a child drew it, for warmth and humility.

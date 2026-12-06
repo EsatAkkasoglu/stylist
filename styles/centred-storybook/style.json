@@ -1,0 +1,68 @@
+{
+  "slug": "centred-storybook",
+  "name": "Centred Pastel Storybook",
+  "category": "3D & Miniature",
+  "pitch": "A love story is told in dead-centred pastel dioramas, where flat sideways pans and chapter cards turn ordinary moments into a deadpan storybook.",
+  "uses": [
+    "Wedding save-the-dates",
+    "Love-story timelines",
+    "Anniversaries",
+    "Hotel and cafe promos"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "film": {
+    "title": "A Short History of Us",
+    "logline": "Two neighbours meet across their shop counters, share one umbrella in the rain and end up dead centre before a pink house full of waving friends, saving the date."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "UI/CLICK",
+        "query": "tick"
+      },
+      {
+        "role": "FOLEY/DOOR",
+        "query": "shop door bell"
+      },
+      {
+        "role": "FOLEY/PAPER",
+        "query": "card"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "rain"
+      }
+    ],
+    "motion": {
+      "cuts": "hard cuts on chapter cards; 90-degree whip pans between sets",
+      "rig": "calm",
+      "move_frames": [
+        10,
+        14
+      ],
+      "ease": "softLand",
+      "reveal": "wipe",
+      "mblur": true
+    },
+    "three_d": "B",
+    "score": {
+      "genre": "chamber-march",
+      "band": {
+        "lead": "harpsichord",
+        "counter": "strumstick",
+        "pad": "violas",
+        "pulse": "violins_pizz",
+        "bass": "contrabass_pizz",
+        "sparkle": "glockenspiel"
+      },
+      "space": "vintage-hall"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: 2/4, A minor to C major; strumstick tremolo stands in for a mandolin. About 112 BPM."
+  }
+}

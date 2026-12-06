@@ -9,17 +9,17 @@ test("Control+K opens the palette, typing finds a style, Enter opens it", async 
   await expect(palette).toBeVisible();
   const input = palette.getByRole("combobox", { name: "Komut ara" });
   await expect(input).toBeFocused();
-  await input.fill("bakır gravür");
+  await input.fill("copperplate engr");
   await expect(palette.getByRole("option", { selected: true })).toContainText("engraving");
   const req = page.waitForRequest(r => isToolCall("get_style")(r) && (r.postData() ?? "").includes('"style":"engraving"'));
   await input.press("Enter");
   await expect(palette).toBeHidden();
   await req;
-  await expect(page.getByRole("dialog", { name: "Bakır Gravür" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "Copperplate Engraving" })).toBeVisible();
   await expect.poll(() => page.evaluate(() => location.hash)).toBe("#styles/engraving");
 
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog", { name: "Bakır Gravür" })).toBeHidden();
+  await expect(page.getByRole("dialog", { name: "Copperplate Engraving" })).toBeHidden();
   await page.keyboard.press("Control+K");
   await expect(palette).toBeVisible();
   await page.keyboard.press("Escape");

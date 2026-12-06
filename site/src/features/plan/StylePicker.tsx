@@ -9,8 +9,10 @@ import { parseStyles, resultText } from "../../mcp/parse";
 import { spring } from "../../lib/motion";
 import { cn } from "../../lib/cn";
 import { Swatch } from "./parts";
+import { categoryLabel, formatLabel } from "../../data/categories";
+import { fold } from "../styles/catalog";
 
-const low = (s: string) => s.toLocaleLowerCase("tr");
+const low = fold;
 
 export default function StylePicker({ value, onChange }: { value: string; onChange: (slug: string) => void }) {
   const q = useToolQuery("list_styles");
@@ -29,7 +31,7 @@ export default function StylePicker({ value, onChange }: { value: string; onChan
   const filtered = useMemo(() => {
     const f = low(query.trim());
     if (!f) return styles;
-    return styles.filter(s => [s.slug, s.name_tr, s.name_en, s.category_tr, s.category_en].some(x => low(x).includes(f)));
+    return styles.filter(s => [s.slug, s.name, s.category, categoryLabel(s.category)].some(x => low(x).includes(f)));
   }, [styles, query]);
 
   const openList = () => {
@@ -94,9 +96,9 @@ export default function StylePicker({ value, onChange }: { value: string; onChan
           className={cn("flex h-11 w-full items-center gap-2.5 rounded-[10px] border bg-ink-2 px-3 text-left transition-colors hover:border-bone-3/50",
             open ? "border-signal ring-2 ring-signal/25" : "border-line-strong")}
         >
-          <Swatch slug={value} category={current?.category_en} />
+          <Swatch slug={value} />
           <span className="min-w-0 flex-1 truncate text-sm">
-            {current ? <><span className="text-bone">{current.name_tr}</span><span className="text-bone-3"> · {current.name_en}</span></>
+            {current ? <><span lang="en" className="text-bone">{current.name}</span><span className="text-bone-3"> · {categoryLabel(current.category)}</span></>
               : <span className="font-mono text-bone">{value || "stil seçin"}</span>}
           </span>
           {current && <code className="hidden shrink-0 font-mono text-[11px] text-bone-3 sm:inline">{current.slug}</code>}
@@ -149,10 +151,10 @@ export default function StylePicker({ value, onChange }: { value: string; onChan
                     onClick={() => choose(s.slug)}
                     className={cn("flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2", i === active ? "bg-ink-3" : "")}
                   >
-                    <Swatch slug={s.slug} category={s.category_en} />
+                    <Swatch slug={s.slug} />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm text-bone">{s.name_tr}</span>
-                      <span className="block truncate text-xs text-bone-3">{s.name_en} · {s.category_tr}</span>
+                      <span lang="en" className="block truncate text-sm text-bone">{s.name}</span>
+                      <span className="block truncate text-xs text-bone-3">{categoryLabel(s.category)} · {formatLabel(s.format)}</span>
                     </span>
                     {sel && <span className="shrink-0 text-xs font-medium text-signal-ink">seçili</span>}
                   </li>

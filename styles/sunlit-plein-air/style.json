@@ -1,0 +1,67 @@
+{
+  "slug": "sunlit-plein-air",
+  "name": "Sunlit Plein-Air",
+  "category": "Painting & Illustration",
+  "pitch": "A painter's small oil sketches catch one summer day in the bush, with heat haze shimmering through broken colour.",
+  "uses": [
+    "Travel and destination films",
+    "Wine and outdoor brands",
+    "Art shorts",
+    "Calm loops"
+  ],
+  "format": "art",
+  "needs_images": false,
+  "film": {
+    "title": "Nine Panels, One Day",
+    "logline": "On a small wooden panel dawn strokes become a gum-tree grove, the camera steps in past a shimmering noon shearing shed and a cart on a dirt road, sunset turns the panel orange, and a pull-back reveals nine panels of one day."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "FOLEY/PAPER",
+        "query": "brush"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "birds"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "cicadas"
+      },
+      {
+        "role": "FOLEY/MECHANICAL",
+        "query": "cart wheel"
+      }
+    ],
+    "motion": {
+      "cuts": "camera steps into the panel and glides through one painted day",
+      "rig": "calm",
+      "move_frames": [
+        18,
+        30
+      ],
+      "ease": "softLand",
+      "reveal": "draw",
+      "mblur": false
+    },
+    "three_d": "none",
+    "score": {
+      "genre": "ambient-wonder",
+      "band": {
+        "lead": "violin",
+        "counter": "violas",
+        "pad": "cellos",
+        "pulse": "piano",
+        "bass": "cellos_pizz"
+      },
+      "space": "small-room"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": ""
+  }
+}

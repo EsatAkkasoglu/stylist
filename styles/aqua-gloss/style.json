@@ -1,0 +1,68 @@
+{
+  "slug": "aqua-gloss",
+  "name": "Aqua Gloss",
+  "category": "Screens & Interfaces",
+  "pitch": "One water drop falls from a glossy cloud through shining bubbles, over green hills and down a bright stream into a glass, in the sunny, shiny optimism of mid-2000s screens.",
+  "uses": [
+    "Water and wellness brands",
+    "App idents",
+    "Nostalgia music videos",
+    "Eco campaigns"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "film": {
+    "title": "One Drop for rillwater",
+    "logline": "A glossy cloud releases a drop that falls through refracting bubbles, rides a bright stream past shiny fish and leaf icons, and is filtered into a glass that clinks beside the rounded logo of the invented water brand rillwater."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "MISC",
+        "query": "water drop"
+      },
+      {
+        "role": "UI/CLICK",
+        "query": "bubble"
+      },
+      {
+        "role": "DESIGNED/CHIME",
+        "query": "glass"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "stream"
+      }
+    ],
+    "motion": {
+      "cuts": "one continuous fall, camera rides the drop",
+      "rig": "calm",
+      "move_frames": [
+        12,
+        20
+      ],
+      "ease": "softLand",
+      "reveal": "rise",
+      "mblur": true
+    },
+    "three_d": "B",
+    "score": {
+      "genre": "future-pop",
+      "band": {
+        "lead": "glass",
+        "counter": "celesta",
+        "pad": "vibraphone_bowed",
+        "pulse": "marimba",
+        "bass": "electric_bass",
+        "sparkle": "music_box"
+      },
+      "space": "small-room"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": ""
+  }
+}

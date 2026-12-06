@@ -1,0 +1,68 @@
+{
+  "slug": "archviz-light",
+  "name": "Architectural Light Walkthrough",
+  "category": "3D & Miniature",
+  "pitch": "Morning sun travels through an empty apartment as furniture appears room by room, from floor plan to lived-in home.",
+  "uses": [
+    "Property listings",
+    "Architecture studios",
+    "Before-and-after renovations",
+    "Hotel and co-working promos"
+  ],
+  "format": "promo",
+  "needs_images": false,
+  "film": {
+    "title": "Morning at 9 Quillfield Lane",
+    "logline": "A line-drawn plan extrudes into an empty flat, the sun crosses it as floors, a sofa, plants and books arrive, and the camera settles at the window at golden hour."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "FOLEY/MECHANICAL",
+        "query": "wood"
+      },
+      {
+        "role": "FOLEY/DOOR",
+        "query": "door"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "room tone birds"
+      },
+      {
+        "role": "UI/CLICK",
+        "query": "click"
+      }
+    ],
+    "motion": {
+      "cuts": "one continuous dolly; hidden cuts behind walls",
+      "rig": "calm",
+      "move_frames": [
+        20,
+        30
+      ],
+      "ease": "softLand",
+      "reveal": "draw",
+      "mblur": true
+    },
+    "three_d": "B",
+    "score": {
+      "genre": "ambient-wonder",
+      "band": {
+        "lead": "piano",
+        "counter": "cellos",
+        "pad": "violins",
+        "pulse": "glass",
+        "bass": "contrabass",
+        "sparkle": "glockenspiel"
+      },
+      "space": "vintage-hall"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: 4/4, D major; soft damped piano; chopped glass and stick ticks as light glitch percussion. About 90 BPM."
+  }
+}

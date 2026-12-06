@@ -49,29 +49,39 @@ test("warm deep link #plan/engraving selects the engraving style", async ({ page
   await expectLive(page);
   await page.evaluate(() => { location.hash = "plan/engraving"; });
   await expect(rail(page).getByRole("button", { name: /^Kurgu/ })).toHaveAttribute("aria-current", "page");
-  await expect(page.getByRole("button", { name: /Bakır Gravür/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Copperplate Engraving/ })).toBeVisible();
+});
+
+test("the style picker finds a style by its English name, in any case", async ({ page }) => {
+  await page.goto("/?mock=1#plan");
+  await expectOnline(page);
+  await page.getByRole("button", { name: /Blueprint/ }).first().click();
+  const search = page.getByRole("combobox", { name: "Stil ara" });
+  await search.fill("INK WASH");   // Turkish lower case alone would turn "Ink" into "ınk"
+  await expect(page.getByRole("option", { name: /Chinese Ink Wash/ })).toBeVisible();
+  await search.press("Enter");
+  await expect(page.getByRole("button", { name: /Chinese Ink Wash/ })).toBeVisible();
 });
 
 test("cold deep link #plan/engraving opens Kurgu with the engraving style", async ({ page }) => {
   await page.goto("/#plan/engraving");
   await expectLive(page);
   await expect(rail(page).getByRole("button", { name: /^Kurgu/ })).toHaveAttribute("aria-current", "page");
-  await expect(page.getByRole("button", { name: /Bakır Gravür/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Copperplate Engraving/ })).toBeVisible();
 });
 
-// the user's complaint: the Skill field had one option. Both skills are choosable and the brief follows the choice.
+// One skill today: the field shows it as text (no radio to pick) and the brief routes to it by default.
 for (const mode of ["live", "mock"] as const) {
-  test(`build_brief with the operator skill routes to stylist-operator (${mode})`, async ({ page }) => {
+  test(`build_brief routes to the stylist-operator skill (${mode})`, async ({ page }) => {
     await page.goto(mode === "mock" ? "/?mock=1" : "/");
     if (mode === "live") await expectLive(page); else await expectOnline(page);
     await openView(page, /^Kurgu/);
     await page.getByRole("textbox", { name: /^İstek/ }).fill("Bir çay fincanının fabrikadan masaya yolculuğu");
-    const skills = page.getByRole("radiogroup", { name: "Skill" });
-    await expect(skills.getByRole("radio")).toHaveCount(2);
-    await skills.getByRole("radio", { name: /^Operatör/ }).check();
+    await expect(page.getByRole("radiogroup", { name: "Skill" })).toHaveCount(0);
+    await expect(page.getByText("Operatör (stylist-operator)")).toBeVisible();
     const req = mode === "live" ? page.waitForRequest(isToolCall("build_brief")) : null;
     await page.getByRole("button", { name: "Brif oluştur" }).click();
-    if (req) expect((await req).postData()).toContain('"skill":"stylist-operator"');
+    if (req) expect((await req).postData()).not.toContain("lemo-opuscar");
     const body = page.locator(".prose-stylist").first();
     await expect(body).toContainText("stylist-operator");
     await expect(body).not.toContainText("TREATMENT.md");

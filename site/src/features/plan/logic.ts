@@ -44,7 +44,6 @@ export function buildBriefArgs(schema: JsonSchema, v: BriefValues): Record<strin
 
 /** Turkish title + one line for the skill enum; values the studio does not know yet show as themselves */
 const SKILL_TR: Record<string, { title: string; desc: string }> = {
-  "lemo-opuscar": { title: "lemo-opuscar", desc: "Kütüphanenin kendi render motorlarıyla üretir." },
   "stylist-operator": { title: "Operatör (stylist-operator)", desc: "Yalnızca ücretsiz araçlarla, önizleme kapılarıyla adım adım yönetir." },
 };
 export const skillOptions = (values: string[]) =>

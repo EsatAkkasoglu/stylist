@@ -1,5 +1,5 @@
 // Boot against the live router, rail / tab bar navigation to every view, no horizontal page scroll anywhere.
-import { test, expect, VIEWS, rail, openView, expectLive, expectOnline, expectNoHorizontalScroll } from "./fixtures";
+import { test, expect, VIEWS, rail, openView, expectLive, expectOnline, expectNoHorizontalScroll, ALL_STYLES } from "./fixtures";
 
 test("boots online against the live router: stylist-router, 7 tools", async ({ page }) => {
   await page.goto("/");
@@ -26,7 +26,7 @@ test("every view is reachable from the rail / tab bar, updates the hash and neve
   // each view's own first content, so the overflow check runs on a loaded view
   const ready: Record<string, () => Promise<void>> = {
     "": () => expect(page.getByRole("button", { name: /^Dene: .+ görünümünde$/ })).toHaveCount(7),
-    "#styles": () => expect(page.locator('[role=search] p[aria-live="polite"]')).toHaveText("100 / 100 stil"),
+    "#styles": () => expect(page.locator('[role=search] p[aria-live="polite"]')).toHaveText(ALL_STYLES),
     "#plan": () => expect(page.getByRole("button", { name: "Brif oluştur" })).toBeEnabled(),
     "#sound": () => expect(page.getByRole("button", { name: /^(Çal|Durdur): / }).first()).toBeVisible(),
     "#guides": () => expect(page.locator("#guide-title")).toHaveText("Yaratıcı çıta"),

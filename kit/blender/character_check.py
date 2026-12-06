@@ -11,7 +11,11 @@ Checks (each one PASS / WARN / FAIL with numbers):
              IK on the limbs has a pole target
   bend       each deform bone bent 70 deg (IK muted): wrong-side drag (a .L bone moving .R vertices = a leg pulling the
              other leg), pinch (faces shrinking under 25 % of their area), volume kept
-The sheet: 4 rest views + 4 posed views (IK targets moved: arms up and forward, one knee raised), Workbench, flat light.
+  hands      (rigs with finger bones, via hand_pose.py) a fist and a power grip on a test rod, each validate()d: angles
+             read back inside the anatomical limits, DIP coupled, no twisted phalanx, no finger through another, grip
+             fingers and thumb touching the rod, nothing inside it
+The sheet: 4 rest views + 4 posed views (IK targets moved: arms up and forward, one knee raised), Workbench, flat light;
+with finger bones a close-up of the left hand ends each row (fist above, rod grip below): count the fingers there.
 """
 import json, math, os, subprocess, sys
 from pathlib import Path
@@ -24,7 +28,7 @@ def host(blend, out):
     code = run_blender(__file__, blend, out, show=("CHECK", "Error", "Traceback", "  File"))
     views = sorted(Path(out).glob("view_*.png"))
     if views:   # 4x2 contact sheet with ffmpeg (a Stylist requirement anyway)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(Path(out) / "view_%d.png"), "-vf", "tile=4x2", str(Path(out) / "sheet.png")], check=False)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(Path(out) / "view_%d.png"), "-vf", f"tile={len(views) // 2}x2", str(Path(out) / "sheet.png")], check=False)
         for v in views: v.unlink()
     rep = json.loads((Path(out) / "check.json").read_text("utf8")) if (Path(out) / "check.json").exists() else None
     if not rep: return 1
@@ -162,14 +166,37 @@ def inside(blend, out):
         cam.rotation_euler = (tgt - cam.location).to_track_quat("-Z", "Y").to_euler()
         sc.render.filepath = str(Path(out) / f"view_{i}.png"); bpy.ops.render.render(write_still=True)
     angles = (0, 45, 90, 180)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import hand_pose as HP; bmap = HP.detect(arm) if arm else None
+    except ImportError: bmap = None
+    nrow = 5 if bmap else 4
     for i, a in enumerate(angles): shoot(i, a)
+    from mathutils import Matrix
     if arm:   # move IK targets in armature space: left hand up, right hand forward, left knee raised
-        from mathutils import Matrix
         goals = {"hand_ik.l": (.28 * h, -.05 * h, .95 * h), "hand_ik.r": (-.12 * h, -.32 * h, .62 * h), "foot_ik.l": (.09 * h, -.22 * h, .28 * h)}
         for pb in arm.pose.bones:
             g = goals.get(pb.name.lower())
             if g: pb.matrix = Matrix.Translation(Vector(g)) @ pb.bone.matrix_local.to_3x3().to_4x4(); bpy.context.view_layer.update()
-    for i, a in enumerate(angles): shoot(i + 4, a)
+    for i, a in enumerate(angles): shoot(i + nrow, a)
+    if bmap:   # hands: a fist and a rod grip, validated, then a close-up of each at the end of its row
+        try:
+            for pb in arm.pose.bones: pb.rotation_mode = "QUATERNION"; pb.rotation_quaternion = (1, 0, 0, 0); pb.location = (0, 0, 0)
+            h = HP.Hand(arm, "L", bmap); cam_d.type = "ORTHO"; cam_d.ortho_scale = 2.6 * h.pl
+            for idx, name, view in ((4, "fist", (-.5, .6, .3)), (9, "cylinder", (-.6, -.3, .45))):
+                h.reset(); g = HP.PRESETS[name](h); v = HP.validate(h, g)   # rest arm: the presets work in the hand's own frame
+                put(f"hand_{name[:4]}", "PASS" if v["ok"] else "FAIL", ("; ".join(v["fails"][:4]) if v["fails"] else
+                    f"{len(h.fingers) + 1} digits, validate() passes" + (f", load gaps {v['num']['gap_mm']} mm" if "gap_mm" in v["num"] else "")), hand=v["num"])
+                W, fw, n, rad = h.frame(); c = (W + sum((h.tail(f + "_02") for f in h.fingers), Vector()) / len(h.fingers)) / 2
+                d = (n * view[0] + rad * view[1] + fw * view[2]).normalized(); y = (fw - d * fw.dot(d)).normalized()
+                cam.matrix_world = Matrix.Translation(c + d) @ Matrix((y.cross(d), y, d)).transposed().to_4x4()
+                sc.render.filepath = str(Path(out) / f"view_{idx}.png"); bpy.ops.render.render(write_still=True)
+            h.release()
+        except Exception as e:
+            put("hands", "WARN", f"hand check could not run: {type(e).__name__}: {e}")
+        for idx in (4, 9):   # keep the sheet's tiles numbered even if the hand check stopped
+            if not (Path(out) / f"view_{idx}.png").exists():
+                sc.render.filepath = str(Path(out) / f"view_{idx}.png"); bpy.ops.render.render(write_still=True)
 
     ok = all(c["status"] != "FAIL" for c in checks.values())
     Path(out, "check.json").write_text(json.dumps({"pass": ok, "checks": checks}, indent=1), "utf8")

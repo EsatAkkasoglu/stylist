@@ -1,0 +1,70 @@
+{
+  "slug": "polygon-fog",
+  "name": "Polygon Fog",
+  "category": "Games",
+  "pitch": "A night-shift attendant at a mountain petrol station rendered in wobbling low polygons, where thick fog swallows the world twenty metres out.",
+  "uses": [
+    "Indie game teasers",
+    "Eerie art shorts",
+    "Nostalgia pieces",
+    "Music-video interludes"
+  ],
+  "format": "art",
+  "needs_images": false,
+  "film": {
+    "title": "Night Shift at the Pass",
+    "logline": "A lone attendant mops a fog-bound mountain petrol station, steps out with a torch toward a looming shape, and meets a deer that walks calmly past the pumps."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "AMBIENCE",
+        "query": "hum"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "wind"
+      },
+      {
+        "role": "FOLEY/MECHANICAL",
+        "query": "radio static"
+      },
+      {
+        "role": "FOLEY/DOOR",
+        "query": "door"
+      },
+      {
+        "role": "MISC",
+        "query": "footsteps"
+      }
+    ],
+    "motion": {
+      "cuts": "few cuts, held fixed angles, slow pushes into fog",
+      "rig": "calm",
+      "move_frames": [
+        18,
+        30
+      ],
+      "ease": "linear",
+      "reveal": "wipe",
+      "mblur": false
+    },
+    "three_d": "B",
+    "score": {
+      "genre": "drone-sparse",
+      "band": {
+        "lead": "pluck:music_box",
+        "pad": "pad",
+        "bass": "synthbass",
+        "sparkle": "glass"
+      },
+      "space": "vintage-hall"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: detuned FM pad and a bit-crushed music box in B Phrygian, rubato around 66 bpm; uneasy."
+  }
+}

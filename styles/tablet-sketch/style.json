@@ -1,0 +1,63 @@
+{
+  "slug": "tablet-sketch",
+  "name": "Tablet Sketch Explainer",
+  "category": "Sketch & Board",
+  "pitch": "A stylus sketches an idea live on a cream digital page, grainy pencil lines first and offset blocks of flat colour after, while the camera pinches and pushes across one sheet.",
+  "uses": [
+    "Food & drink explainers",
+    "Craft and how-to",
+    "Lifestyle science"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "film": {
+    "title": "Why Bread Has Holes",
+    "logline": "A loaf is sketched, cut open and magnified until yeast cells are seen breathing out the bubbles that become its crumb."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "FOLEY/PAPER",
+        "query": "pencil"
+      },
+      {
+        "role": "UI/CLICK",
+        "query": "tick"
+      }
+    ],
+    "motion": {
+      "cuts": "draw-on, camera reframes",
+      "rig": "calm",
+      "move_frames": [
+        8,
+        12
+      ],
+      "ease": "softLand",
+      "reveal": "draw",
+      "mblur": true
+    },
+    "three_d": "none",
+    "score": {
+      "genre": "folk-acoustic",
+      "band": {
+        "lead": "vibraphone",
+        "pad": "pluck:nylon_guitar",
+        "bass": "contrabass_pizz",
+        "sparkle": "kalimba"
+      },
+      "space": "vintage-hall",
+      "drums": "hand",
+      "avoid": [
+        "piano",
+        "violins"
+      ]
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: warm, small, acoustic: nylon guitar, double bass, soft vibraphone.",
+    "hidden": false
+  }
+}

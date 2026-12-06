@@ -1,0 +1,66 @@
+{
+  "slug": "star-lattice",
+  "name": "Star Lattice Geometry",
+  "category": "Line Diagrams",
+  "pitch": "With only a compass and a straight edge, one circle grows into a ten-point star pattern that covers a dome.",
+  "uses": [
+    "Maths and symmetry lessons",
+    "Architecture explainers",
+    "Museum films",
+    "Design education"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "film": {
+    "title": "One Circle, Ten Points",
+    "logline": "A compass divides one circle into ten, a star appears, five tile shapes cover the plane, strapwork weaves over them, and the pattern lifts onto a dome."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "FOLEY/PAPER",
+        "query": "pencil"
+      },
+      {
+        "role": "FOLEY/PAPER",
+        "query": "paper"
+      },
+      {
+        "role": "UI/CLICK",
+        "query": "click"
+      },
+      {
+        "role": "IMPACT/HIT",
+        "query": "tap"
+      }
+    ],
+    "motion": {
+      "cuts": "locked top-down construction, slow pull-outs, one 3D dome shot",
+      "rig": "calm",
+      "move_frames": [
+        12,
+        24
+      ],
+      "ease": "softLand",
+      "reveal": "draw",
+      "mblur": false
+    },
+    "three_d": "A",
+    "score": {
+      "genre": "folk-acoustic",
+      "band": {
+        "lead": "dan_tranh",
+        "counter": "flute",
+        "pad": "guitar_nylon"
+      },
+      "space": "vintage-hall",
+      "drums": "taiko"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: low plucked bed in a Hijaz-flavoured mode on D (D Eb F# G A Bb C), 4/4 at 84 bpm, under the narration."
+  }
+}

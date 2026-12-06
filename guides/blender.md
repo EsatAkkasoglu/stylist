@@ -49,7 +49,11 @@ an untidy mesh costs more later.
    - pinch at a joint → one more loop beside that joint, or move the existing loops to straddle the pivot.
    - volume under 90 % on a bend → Preserve Volume on, or a corrective loop.
    - asymmetric mesh → something was edited after the Mirror was applied; redo it on the half.
-7. **Export.** glTF has no IK: bake the animation to keys on export (the exporter samples constraints) and apply
+7. **Hands.** A hand that is seen close or holds anything needs finger bones (`"fingers": 5` in the blockout spec,
+   three bones per digit, the thumb's first bone is its metacarpal) and is posed with kit `blender/hand_pose.py`:
+   angles clamped to the anatomy, the grip closed by contact on the object, `validate()` passing before any render.
+   Guide "hands" has the numbers and the skin rules that keep it from looking plastic.
+8. **Export.** glTF has no IK: bake the animation to keys on export (the exporter samples constraints) and apply
    Subdivision for the export copy. Check the GLB: one skin, all joints, `JOINTS_0`/`WEIGHTS_0` present.
 
 If the user picked a style whose renderer is not Blender (for example an ink renderer in the project), export the

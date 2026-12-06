@@ -1,146 +1,123 @@
-<!-- Stylist edition of lemo-opuscar `map-explainer` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# 3D Map Explainer — Style Prompt
+# 3D Map Explainer
 
-> Real elevation and real imagery built into a three-dimensional map with the vertical exaggerated, lit by one warm, low sun; a sea coloured by its real depth; and over it a layer of data that glows, flows and lights up along true geography: routes, lanes, measurements, pillars. One camera falls from space into the place, flies over it, cuts it open, and climbs back out.
-> References (grammar only): news organisations' 3D terrain explainers (a dive from the whole region to the point that matters, then back out); documentary aerials in low raking light (relief stood up by its shadows); nautical charts (lanes, separation zones, soundings, title blocks). Copy none of their colours, icons, typefaces or camera paths; never name them in the film.
+> A dark relief map lit by glowing data, where the camera dives from orbit, lanes ignite along their true course and
+> the ground is cut open to show what lies beneath.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-- **The ground is real data.** Elevation and bathymetry from public tiles, imagery from licence-clean satellite mosaics, coastlines and place names where they really are. Nothing on the ground is invented or traced; whatever is drawn (a route, a pipeline path) is labelled schematic.
-- **Two layers.** The terrain says *what this place is like*; the glowing layer says *what happens here*. The data layer is the only thing that glows.
-- **Relief stands up.** Heights are exaggerated (about ×3 for land, stated on screen) and lit by a low sun, so mountains read even from orbit.
-- **The data layer advances.** Each time it appears it does one more thing than before: flow, structure, depth, volume, alternatives, the whole world.
-- **One camera, one world.** Globe, region and close-up are the same place at different heights; moving between them is a camera move or a dissolve through the atmosphere, never a cut to a different map.
+A news-desk geography lesson filmed like a flight: a sober, desaturated 3D terrain at dusk, a single layer of warm
+light that carries the data, and a camera that never stops moving. The feeling is understanding a place's weight:
+why this strait, this river, this border matters. It is not a satellite photo tour (the land is stylised relief, not
+imagery) and not a flat infographic map (it has depth, atmosphere and real camera moves). Facts are drawn onto the
+ground where they happen.
 
-Not Satellite Briefing (grey analyst imagery seen straight down, hairline measurements), not Transit Map (an abstract diagram), not Isometric Infographic or Low-poly Island (no stylised diorama), not Sci-fi Hologram HUD (no invented chrome, no wireframe terrain), not a slide deck over a map (no header bars, centred blocks or page turns).
+## 2. Materials and rendering
 
-## 2. Materials & rendering
+- Terrain: a heightmap mesh (exaggerated 3-6x vertically) with a matte, desaturated material; hillshade from one
+  low sun at azimuth 315 deg; slopes darker, flats lighter.
+- Water: flat plane with a depth-tinted colour (shallow lighter) and faint bathymetric contour lines every 50 m.
+- Coastlines: a 1.5 px light line; borders a 1 px dashed line.
+- Atmosphere: height fog (exponential, denser near the horizon), a blue rim at the globe's edge from orbit.
+- Data layer: emissive lines 3-6 px with a glow pass, pillars as stacked slabs with emissive tops, pulses as bright
+  dots flowing along lines.
+- Cross-sections: the terrain cut along a line, the cut face shaded in strata bands with a depth scale.
+- Depth of field and bloom change continuously with camera height; nothing pops.
 
-- **Terrain**: one mesh per level of detail (a detailed grid for the place, a coarser one for the region; the coarse one discards itself under the fine one with a small overlap and is lowered a few tens of metres so the seam never fights). Imagery as albedo, graded warm with a little less saturation and a little more contrast; a roughness map from the land–sea mask, so the sea has a soft sheen and land is matte.
-- **The sea**: not the imagery's colour. Shade it by real depth: coastal shallows keep a little of the imagery's texture toned teal, deep water goes to navy. Distances along the coast are measured in kilometres, so every zoom level shades alike.
-- **Sun and shadows**: one directional sun about 20° high, a weak sky/ground hemisphere fill. Shadows are **baked** into textures (march toward the sun over the height grid, penumbra widening with distance to the occluder) and multiplied into the direct light; shadow maps shimmer when a camera flies over hundreds of kilometres.
-- **The glowing layer**: additive ribbons, not tone-mapped, so only they trigger bloom. Width = the larger of a real width and a minimum in pixels (computed per vertex from the distance to the camera): routes stay 2–3 px from orbit, a lane or a road keeps its true width up close. One shader serves draw-on (reveal), a bright travelling head, flowing pulses, dashed boundaries and wakes or trails behind traffic.
-- **Lines on land** (pipelines, borders): the glowing line sits on a dark casing in normal blending, the way charts print a cased line; on bright desert a glow alone washes out.
-- **Traffic** (ships, trains, trucks, planes): flat warm-white glyphs with a short fading wake or trail, scaled to stay about the same size on screen at any height; offset a little inside their lane so they never sit on the bright centre line.
-- **Data pillars**: stacked slabs, one slab per unit, each with a lit rim; they grow slab by slab where the quantity belongs. A comparison stands side by side, on the same scale, on open ground or water, seen square-on.
-- **The cross-section**: cut the map along a meaningful line (the narrowest point, a border, a river); the camera side of the terrain is swept away in about a second and a wall shows the profile: water at real depth times a stated factor (×100–200), a bright surface line, a faint contour every 25 m, a warm sea-floor line and finely striated rock below.
-- **The globe**: the same imagery on a sphere (a whole-Earth mosaic plus the regional imagery laid over its own area), a thin Fresnel rim of atmosphere, a dark star field, the night side in shadow. During a dissolve the globe camera is computed from the map camera (latitude, longitude, height, north up) so the two line up.
-- **Post**: physical depth of field with the focus on the subject and the aperture proportional to distance (it deepens smoothly as the camera descends), bloom on the glowing layer, a warm grade and vignette, 2× supersampling.
-- **2D overlay** for all type and measurements, positioned every frame through one world → screen function.
+## 3. Colour
 
-## 3. Colour logic
+| Role | Hex |
+|---|---|
+| Deep ocean | `#071A2C` |
+| Shelf water | `#12395A` |
+| Land relief | `#3B4A3F` |
+| Coast and border lines | `#9FB8C8` |
+| Label white | `#E8EEF2` |
+| Data amber (primary flow) | `#FFB547` |
+| Data cyan (second flow) | `#4FD1E8` |
+| Alert red (one risk only) | `#FF5A4E` |
 
-- Neutral ground: the place's own colours, warmed. No colour ramps over the terrain.
-- **Amber is data** (routes, lanes, the main quantity). **Cool white is boundaries** (lane edges, limits). **Warm white is what moves and what measures** (traffic, rulers, the measured line). A **second data hue** (a teal) appears only when a quantity is compared against the main one; a range is the same hue one step lighter.
-- Type on land is dark brown ink, type on water pale sea blue, type on dark shadowed mountains warm white. No outlines, no drop shadows.
-- The sea's navy and the night side of the globe are the only large dark areas.
+Rules: land and sea stay muted; only data glows. Two data colours at most. Red appears once, for the risk or the
+choke point.
 
-Example (our demo): deep sea #0E2230, shallows #1F5A5C, sand highlight #E8D2A6, data amber #FFA63D / core #FFC36B, boundaries #D9E6EE, traffic #F4E6CF, rulers and the measured line #F6EEE0, land ink #2B2119, sea type #BCDBE6, comparison teal #2FA3B0 / range #8FD6DE.
+## 4. Type and on-screen text
 
-## 4. Type & subtitles
+- Barlow Condensed for everything: country names 600 at ~30 px with wide tracking (~0.3 em), sea names 500 at
+  ~21 px in pale blue, port names 15 px, data numbers 600 at 70-96 px with a small unit and a smaller source line.
+- Labels sit on the map where the thing is and fade with camera height: a far set (countries, seas) hands over to a
+  near set (islands, ports).
+- Measurements are drawn, then labelled: a line grows from its middle, end ticks snap on, the label appears beside.
+- Subtitles: Barlow 500, 36 px, bottom centre on a 55 % deep-ocean bed.
 
-- **A condensed grotesk** for everything Latin (e.g. Barlow Condensed, OFL): country names 600 at ~30 px with wide tracking (≈ 0.3 em); sea names 500 at ~21 px, pale blue; island and port names 15 px; data numbers 600 at 70–96 px with a small unit and a smaller source line beside or under them. A CJK sans (e.g. Noto Sans SC, OFL, subset to the characters used) for Chinese, ≥ 34 px.
-- **Labels sit on the map** where the thing is, and fade with the camera's height: a far set (countries, seas) hands over to a near set (islands, ports). A label the frame would cut fades out instead.
-- **Measurements are drawn, then labelled**: a line grows from its middle to both ends, end ticks snap on, then the label appears beside the line, never on the data.
-- **A cross-section is labelled like an engineering drawing**: a small caption and a headline in the upper left, the exaggeration factors under them, a depth scale on the side, dashed soundings from the surface to the floor with their value.
-- **Title**: a pin on the place, a ring pulse, a leader line to the title set in empty space (sea, sky); English with one short Chinese line under it.
-- **Subtitles** (when the film is spoken): a map-legend shelf at the bottom left, an amber vertical rule, one Chinese line over one English line, never wrapped, on a soft dark gradient floor; map labels keep out of that area.
-- **Sources**: one small line in a corner for the whole film (data, imagery licence, OSM ODbL if used, "routes schematic", the vertical exaggeration).
+## 5. Motion
 
-## 5. Motion quality
+- 30 fps. The camera never stops dead: distance interpolates in log space, keys are monotone cubic, holds keep a slow
+  drift (0.5 deg/s orbit).
+- Data arrives by being drawn: lines grow from their source; a lane ignites with a bright head running along its
+  real course (about 2 s per crossing); pulses flow in the direction of travel.
+- Pillars grow slab by slab on the beat (one slab per eighth note).
+- Traffic moves at a readable time-lapse speed, always inside its lanes.
 
-- The camera never stops dead: distance interpolates in log space, keys are monotone cubic, holds keep a slow drift.
-- The glowing layer arrives by being drawn: lines grow from their source, a lane ignites with a bright head running along its real course, pulses flow in the direction of travel, pillars grow slab by slab on the beat.
-- Depth of field, fog and bloom change continuously with height; nothing pops.
-- Traffic moves at a time-lapse speed that reads (a few km per film second), all in its lanes.
-- **Frame rate and grain**: 24 fps; mux grain 1, a light film grain.
+## 6. Camera
 
-## 6. Camera grammar
+- Push in from space: finding the place.
+- Dive and level out (pitch from ~80 deg to ~45 deg): arriving.
+- Near-locked oblique: reading a measurement.
+- Orbit and crane down to the cut: looking under the surface.
+- Low tracking shot along a line: travelling it.
+- Crane up around a quantity: weight and scale.
+- Square-on side view: an honest comparison of pillars.
+- Pull back to the globe: consequence.
+- Transitions are dissolves through the atmosphere with matched cameras, or the cut that opens the ground.
 
-| Move | What it expresses | Can serve |
-|---|---|---|
-| Push in from space | finding the place | an opening |
-| Dive and level out (log distance, pitch from ~80° to ~45°) | arriving | a region to its key point |
-| Near-locked oblique | reading a measurement | a width, a name, a verdict |
-| Orbit + crane down to the cut | looking under the surface | a cross-section |
-| Low tracking shot along a line | travelling it | a lane, a river, a road |
-| Crane up around a quantity | weight, scale | a pillar growing |
-| Big pull-out over the whole region | context, alternatives | routes around, other places |
-| Square-on side view | an honest comparison | quantities on one scale |
-| Pull back to the globe | consequence | an ending |
+## 7. Music
 
-Transitions: dissolves through the atmosphere (globe ↔ map, with the cameras matched), the cut that opens the ground, one rhythmic hard cut at most, everything else continuous. At key moments the subject fills a third of the frame; subtitles bottom left; sources in a corner.
+Cinematic pulse, 92 bpm, D minor. Spiccato cellos drive eighths; pizzicato contrabass on roots; a bowed vibraphone pad
+shimmers; a horn states a four-note theme at the dive and again at the pull-back; hand chimes sparkle when lanes
+ignite; a low frame-drum hit on section downbeats. Arc: sparse pad in orbit, pulse enters at the dive, thins to pad
+alone under the cross-section, full return for the final pull-back, ends on an open fifth.
 
-## 7. Sound palette
+## 8. Sound
 
-- **Score**: low plucked strings for a pulse, cello spiccato when things move, bowed vibraphone and harp for light and air, hand chimes or glockenspiel for each thing that lights up, frame drum on downbeats, a horn swell under a quantity; a low sine pedal with 2nd and 3rd harmonics. Avoid the generic piano-and-strings bed.
-- **Foley**: small data ticks for terminals and rulers, a sub thump and an electric shimmer when a lane ignites, a low tearing sweep for the cut, a muffled undersea hush inside a cross-section, the sea under low shots, one pizzicato per pillar slab.
-- **Silence**: under the cross-section the music thins to a pedal; before a verdict, half a bar of nothing.
-- **Mix**: narration compressed and ~10 dB (RMS) over the music; the music bus dips 300 Hz–4 kHz and ducks under each line; −14 LUFS, true peak ≤ −1 dB.
+Soft chimes when lines ignite, ticks for label and measurement snaps, a swell into the cut. Faint wind under orbit
+shots. Effects stay at -26 LUFS under the voice.
 
-## 8. Native moves
+## 9. Signature moves
 
-- **The dive from orbit.** One push from the globe into the place, a dissolve through the atmosphere where the globe and the map share one camera. *Fits content like:* any place that matters to the world; a city in a country; a reef in an ocean.
-- **Flows converge.** Points light up and their routes grow and pour into one line. *Fits content like:* commuters into a city centre; tributaries into a river; roads into a pass.
-- **A line ignites along its true course.** A bright head runs along the real geometry and leaves the line, its boundaries and its traffic behind. *Fits content like:* a rail line; a border; a pipeline; a migration route.
-- **Cut the map open.** Sweep away one side of the terrain along a line and show the profile underneath. *Fits content like:* the depth of a lake; a river valley; a tunnel under a mountain; an aquifer.
-- **Fly the line.** A low tracking shot along it, a ruler across it. *Fits content like:* a bridge's span; a canal; a runway; a front line.
-- **Quantities on the ground.** A pillar grows where the quantity belongs, and its alternatives grow beside it on the same scale. *Fits content like:* a river's yearly discharge; a dam's output; harvests by region.
-- **Back to the world.** Pull out to the globe, the data layer still glowing. *Fits content like:* where things go next; who depends on this place.
+- The dive from orbit: one push from the globe into the place through the atmosphere.
+- A line ignites along its true course, leaving its boundaries and traffic behind.
+- Cut the map open: sweep away one side of the terrain to show the profile beneath.
+- Quantities on the ground: pillars where the quantity belongs, alternatives beside them on one scale.
+- Flows converge: points light and their routes pour into one line.
+- Back to the world: pull out to the globe, the data still glowing.
 
-Our demo opens on *the dive from orbit*, uses *cut the map open* and *quantities on the ground* as its turns and ends *back to the world*. A new film opens and ends another way: a close, low shot that climbs to reveal the region, a single glowing point on a dark region, an ending on a last quantity held over the place, or the cross-section closing back into the map.
+## 10. Pitfalls
 
-## 9. Pitfalls of the medium
+- Saturated green land and bright blue sea; keep it muted at dusk.
+- Labels floating in the sky or covering the data.
+- Hard stops of the camera.
+- Inventing data for a real place; use real sources or an invented place.
+- Charts pasted flat over the map instead of standing on it.
 
-- **Licences**: Sentinel-2 cloudless by EOX is CC BY 4.0 only for the 2016 release (later releases are CC BY-NC-SA); AWS Terrain Tiles (SRTM, GMTED, ETOPO1, GEBCO) are free with attribution; OSM data is ODbL (credit and share-alike for the database): name the terms to the user before using it. Not usable: Google Earth/Maps, Bing, Esri World Imagery, Mapbox Satellite, Maxar, Planet, news photos, AI-generated imagery as ground. Log every download (URL, date) and put the credit line in the picture.
-- **Facts**: every number on screen and in the narration needs a named source and a stated basis (whose estimate, which year, what is counted); when sources disagree, show both and say whose is whose. Keep them in `FACTS.md`. Schematic things (routes, simplified pipelines) are labelled as such on screen.
-- **Resolution**: z10 terrain is ~150 m per cell; very close flights look soft, small islands are missing (mark them with a dot, do not invent them). Fetch finer data only for the area the camera will really approach.
-- **Mercator vs sphere**: the flat map is Web Mercator, the globe is a sphere; matching a dissolve needs the camera converted, not hand-placed, and the dissolve kept short (≈ 0.8 s).
-- **Shimmer**: no real-time shadow maps over large flights; no lines under ~2 px; no thin dashes from orbit (fade dashes out with distance).
-- **Sun glint**: a camera that looks toward a low sun over water gets a large specular blob that blooms; keep the sea's roughness high enough, or look away from the sun.
-- **Glow close to the lens**: a pillar or a lane right in front of the camera blooms into a blob; start growth after the camera has risen, or lower bloom with distance.
-- **Comparisons**: a small quantity in a pale colour on bright terrain disappears; use a solid contrasting hue, the same scale, a clean background and number labels as large as the main one, and hold ≥ 2.5 s.
-- **Borders and place names**: imagery and terrain carry no borders; draw none unless the film is about them. Labels and any border data follow DIRECTOR.md §13.
-- **Ribbons are double-sided**: a flat ribbon whose side vector flips loses its faces to back-face culling.
+## 11. Building it
 
-## 10. Engine
+three.js: a PlaneGeometry displaced by a heightmap (procedural noise for invented places, or open elevation data),
+a custom shader for hillshade and contour lines, a water plane, exponential fog, and an additive data layer (lines
+as tube or fat-line geometry with glow via a bloom pass). The cross-section is a clipping plane plus a generated
+side wall mesh. Camera path is a list of keys interpolated in log distance.
 
-- `demo/index.html`: the demo's whole film on one timeline (its strait, ships and pipelines are the demo's subject; your film maps its own): terrain meshes with baked shadows, the ribbon shader, ships, the cross-section wall, pillars, pipelines, the globe and its routes, both camera tracks and the globe ↔ map conversion, the 2D overlay (labels, measurements, rulers, subtitles, end card).
-- `demo/post.js`: physical depth of field, bloom, grade (a copy of `core/three/post.js`).
-- `demo/tools/`: `fetch.py`, `fetch_wide.py`, `fetch_world.py` (tiles), `prep.py`, `prep_wide.py` (height grids, graded albedo, depth-shaded sea, water masks), `bake.py` (low-sun shadows), `fonts.py`, `cues.py`.
-- **Extra packages**: none; the data tools use the standard library, numpy, SciPy and Pillow from the library's venv.
+Demo shot list, The Keldran Gate (34 s, narrated, invented geography):
+0-6 s: globe at night; push in through the atmosphere to the narrow strait between the invented coasts of Varn and
+Ostmere.
+6-12 s: dive and level out; labels hand over: "KELDRAN STRAIT", then the port of Halse; a measurement line: 21 km.
+12-18 s: two lanes ignite, inbound amber, outbound cyan; ships pulse along them.
+18-25 s: orbit and crane down; the seabed is cut open: a shallow sill at 38 m, marked red, deep basins either side.
+25-30 s: three pillars grow side by side: ships per day through the strait vs the two long routes around.
+30-34 s: pull back to the globe; the lanes still glow, connecting to distant coasts.
 
-## 11. Variation space
+## 12. Range
 
-The agent decides the place, the question, the data layers and their order, the camera path, the exaggeration factors and whether there is narration.
-
-- **Structures**: a funnel (world → region → point → back out); a journey along one line (a river from source to sea); two places compared on one scale; a before/after on the same terrain.
-- **Openings**: the globe; a close, low shot that climbs to reveal the region; a single glowing point on a dark region.
-- **Endings**: back to the globe; a last quantity held over the place; the cross-section closing back into the map.
-
----
-
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/map-explainer/DEMO.md). Read it after your treatment exists.
-
-
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `DESIGNED/CHIME` — search word "chimes"
-- `DESIGNED/RISER` — search word "swell"
-- `UI/CLICK` — search word "ticks"
-
-**Motion profile**: camera rig `editorial` (kit `motion/motion_pro.js` `RIGS`); continuous camera, chart builds; typical move 10–14 frames; default curve `softLand`, never linear; text reveal `wipe` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: low plucked pulse, cello spiccato, bowed vibraphone, frame drum on downbeats. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead horn (GM 60), pad vibraphone_bowed (GM 11), pulse cellos_spic (GM 48), bass contrabass_pizz (GM 32), sparkle hand_chimes (GM 14). Drums: taiko (GM 116). Groove reference `cinematic-pulse`. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: A (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- River lesson: a river's course ignited source to sea, a dam's reservoir cut open.
+- Energy: pipelines converging on a terminal.
+- Trade news: a canal closure and the routes around it.
+- Climate: a glacier's retreat shown as receding outlines on relief.
+- Travel: a mountain pass flown low along the road.

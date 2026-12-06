@@ -1,132 +1,100 @@
-<!-- Stylist edition of lemo-opuscar `vintage-collage` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Vintage Engraving Collage — Style Prompt
+# Vintage Engraving Collage
 
-> A magazine collage made on a paper table: public-domain engravings, stamps, old photographs and printed ephemera are cut out with a white paper margin and laid over torn sheets of flat colour, and the pieces move like cut-out animation, on twos, with paper thickness and real shadows. Numbers are drawn as our own "data engravings": engraved lines that swell with the value.
-> References (grammar only): Terry Gilliam's cut-out animation (hinged moves, pieces that pop out, the stepped rhythm); Saul Bass's paper title sequences (a shape that becomes the next shot); contemporary editorial collage (torn colour fields, halftone clippings, ransom letters, typewriter slips). Copy none of their characters, layouts, typefaces or music, and never name them in a film.
+> Cut-out engravings of hands, machines and animals slide across old cream paper, jumping like a misregistered print, to tell the life story of an everyday object.
 
-## 1. Essence, and what it is not
+## 1. Essence
+A collage built from nineteenth-century style line engravings: fine cross-hatched illustrations cut out with
+scissors, laid on aged paper, moved by an unseen hand and printed with slightly off registration. Wit comes from
+scale and juxtaposition: a giant hand lifting a factory, a sheep beside a pencil the size of a tree. The feeling
+is a clever magazine essay, curious and dry-humoured. It is not a modern photo collage (no colour photographs,
+no glossy cut-outs), and it is not a forward-looking patterned collage (no foil, no star fields, no saturated
+textile grounds).
 
-- **Real printed matter, cut by hand.** Every figure is a cut-out of a real public-domain print (an engraving, a stamp, a news photo, a line drawing), with a slightly rough white paper margin around it. Nothing is drawn in a vector or 3D way to look printed.
-- **Flat torn colour behind it.** Large torn sheets of a few flat colours (teal sky, ochre disc, mustard sun, cream strips, paper clouds) make the space; their edges show a white fibre fringe.
-- **It is paper on a table.** Every piece has a thickness (a 1–1.5 px cut edge), a shadow from a top-left light that grows softer and further as the piece lifts, and a paper back that shows when it turns over. The table is old paper, visible at the edges.
-- **Cut-out motion.** Pieces slide in, overshoot and settle, drop and bounce, swing on a pin, turn over, get cut and scatter, stepped on twos. Nothing scales or rotates smoothly like software.
-- **Our own addition: the data engraving.** Charts are engraved, not plotted: parallel lines whose width follows the value (the copperplate swelling line), cross-hatching at the peaks, a thin ochre wash, double-rule axes, torn breaks for broken scales.
+## 2. Materials and rendering
+- Ground: cream paper with foxing spots (sparse brown blotches, 2 to 6 per frame area, soft edges), fibre noise
+  and a darker edge vignette of 10 percent.
+- Engravings: drawn in code as line art made of hatching, never solid fills. Shade by line density:
+  parallel hatching at 4 px spacing for mid-tones, cross-hatching at 3 px for shadow, stipple for skin.
+  Line weight 0.8 to 1.6 px, varying with tone along the line (swelling lines).
+- Cut-outs: each piece has a slightly irregular scissor edge offset 3 to 6 px from the drawing, a thin white paper
+  margin, and a soft drop shadow (4 px offset, 6 px blur, 25 percent) to show it lies on the ground.
+- Print registration: a second ink layer (the tint) offset by 2 to 4 px, jumping to a new offset on cuts.
+- Tints: flat transparent colour blocks printed under some pieces, multiply blend, edges not matching the drawing.
+- Data: comparisons drawn as engraved objects stacked or scaled (a column of coins, a row of sheep).
 
-Not Halftone Dossier (that one is a case file of documents; here the printed matter is cut free and performs), not Woodcut Print or Copperplate Engraving (we never re-engrave the whole frame; engravings arrive as found pieces), not Paper Pop-up Book (no 3D folds or depth stages), not a scrapbook slideshow (pieces move as puppets, the camera moves over a table).
+## 3. Colour
+| Role | Hex | Use |
+|---|---|---|
+| Paper | #EFE6D2 | ground |
+| Paper shadow | #D9CCB0 | vignette, folds |
+| Engraving ink | #2A2420 | all line work |
+| Tint red | #C2462E | one tint block, a highlight |
+| Tint teal | #3F7E7A | second tint for a contrast |
+| Ochre | #D4A548 | gold, light, a sun |
+| Fox brown | #B8916A | foxing spots |
+Rules: line work is always brown-black. Tints are flat and printed under, never on top. Two tints per scene at most.
 
-## 2. Materials & rendering
+## 4. Type and on-screen text
+- Display: Playfair Display Black or IM Fell English for headings in the manner of an old masthead, 90 to 160 px.
+- Labels: IM Fell English small caps 28 px, printed on small paper slips pinned or glued on the collage.
+- Captions in the lower third set like an old print caption: italic, centred under the scene, 34 px, ink colour.
+- Dates and numbers in old-style figures. Type can be cut out of paper too, with the same scissor edge.
 
-- **Cut-outs**: a scan, a hand-traced or computed mask, the scan's grey turned into ink amount on a cream card, a white margin dilated around the mask with a slightly torn edge. Line art with a transparent ground gets its silhouette by closing and filling holes. Hand-colour (brass, mustard) only inside the cut, never as a gradient.
-- **Separated plates**: a two-colour print (a poster, a label) is split into its ink plates by hue and re-inked in the palette; each plate can then be printed, shifted or turned on its own. Upscale before tightening the ink edge so lines stay crisp.
-- **Torn colour papers**: flat colour with a faint mottle, the edge displaced by fractal noise, a thin white fibre fringe outside it.
-- **Old paper**: a mottled cream base with fibres and faint foxing, lighter than a raw scan; it can be tiled with mirrored copies, so the table extends without seams.
-- **Halftone**: any photograph enters as a 45° dot-screen news clipping on newsprint, torn edges, a typed caption.
-- **Paper physics in the composite**: under each piece a cut-edge copy in a darker paper colour, offset down-right; two pre-blurred shadows mixed by height; the back side is paper colour with about 10 % of the mirrored ink showing through.
-- **Bake, then move**: the heavy work (masks, separations, tearing, textures, engraving, halftone, typed slips) is baked once into sprites; the page only moves sprites. Grain is added in the mux, not drawn.
+## 5. Motion
+- Pieces slide on and off as if pushed by a hand: 10 to 14 frames with a snap settle and a 1 degree rotation
+  wobble on landing.
+- Cuts are print-registration jumps: the tint layer jumps offset, then the scene slides.
+- Rise reveal: a piece rises from below the frame edge.
+- Limited animation: mechanical parts (a gear, a pump arm, a sheep's jaw) move on a pivot in 2 or 3 positions,
+  at 8 to 12 fps, like a paper puppet.
+- Paper flutter: a piece can lift and curl at a corner (a quick mesh warp) when replaced.
+- What never moves: the paper ground, except when the camera moves over the table.
 
-## 3. Colour logic
+## 6. Camera
+- Wide establishing on the assembled collage, then follow a moving piece, then push in to read a label.
+- Through a shape: the camera moves through a cut-out window, a keyhole or the hole of a gear into the next scene.
+- Whip pan sideways along the table, with a paper seam between the two scenes.
+- Match cuts on the same piece at a new size; match on action as a piece leaves one scene and enters the next.
+- Rise along a growing engraved data stack, then pull back so the whole comparison is in frame.
+- Keep the view on the paper: never cut to a photograph or to a flat colour screen.
 
-- A restrained palette of six: old paper, cream card, warm black ink, ochre red, teal, mustard. Large areas are paper and flat colour; heavy black is limited to engraved lines, small slips and silhouettes.
-- A printed subject keeps its own inks, re-inked once into two tones close to the palette (for a two-colour poster: its red and its black), and only the subject uses them.
-- One colour carries meaning per film beyond decoration (ochre for the data wash and one key figure, mustard for the slip that names it); flat colour papers are scenery.
-- Example (our demo): paper #ECDFC2, card #F6EEDB, ink #221C17, ochre #C65F3A, teal #2F7F7A, mustard #E1AB3B; subject inks #C8463F and #2F5D8C; cut edge #B49D78, paper back #E9DFC8.
+## 7. Music
+Narrated; a music-hall chamber march with a wink. 104 to 116 BPM, 2/4, major with chromatic passing notes.
+- Lead: clarinet tune, slightly comic. Counter: xylophone runs.
+- Pad: pizzicato violins on offbeats. Pulse: staccato bassoon. Bass: staccato tuba oom-pah.
+- Sparkle: glockenspiel for an "aha". Timpani for a big scale reveal.
+- No piano. A full stop of the band for the punchline, then a single clarinet note.
 
-## 4. Type & subtitles
+## 8. Sound
+- Paper: slides, a scissor snip on new pieces, a page turn between chapters, glue tap.
+- Type: an old typewriter or letterpress clack when labels land.
+- A small bell for a correct answer or a finished object.
+- Effects at -22 LUFS under the voice.
 
-- All type is printed on its own slip of paper and placed like any other piece: no type floats on the frame, no outlines or drop shadows on letters, only the slip's shadow.
-- Faces with a period feel, all OFL: an old-style serif (e.g. IM FELL English roman, italic and small caps) for titles and labels; a typewriter (e.g. Courier Prime) for slips, receipts and data; a CJK serif (e.g. Noto Serif SC, subset) for Chinese.
-- **Ransom letters** for a hero word or number: one slip per character, rotating fonts, papers and inks, slapped in one per eighth note. Old-style serifs have old-style figures (1 like I, 0 like o): digits come from a lining face.
-- **Typewriter slips** type out letter by letter on a blank slip (monospace advance), with a key sound per letter.
-- On screen: Chinese ≥ 34 px, English labels ≥ 24 px, data numbers large enough to read at the widest framing they appear in.
-- **Subtitles** (when there is a voice): two slips stacked at the bottom left, a black newsprint slip with the Chinese line (about 40 px) over a cream typewriter slip with the English line (about 30 px) typing out. One line per language, split long lines into two cues. Keep that corner (about 1100 × 180 px) free of anything the viewer must see.
-- Comparisons and verdicts: every compared item fully in frame and held ≥ 2.5 s.
+## 9. Signature moves
+1. A giant engraved hand enters the frame and moves a whole factory like a chess piece.
+2. Misregistered tint blocks that jump on every cut, like a press slipping.
+3. Pass through a gear's hole into the next century.
+4. A comparison built as a rising stack of engraved objects, then a pull back.
+5. A label slip glued on with a tap and a little bounce.
 
-## 5. Motion quality
+## 10. Pitfalls
+- Using actual scanned historical engravings without checking they are public domain; drawing them in code is safer.
+- Solid black fills or vector-flat shapes instead of hatching.
+- Too many colours; tints are flat and few.
+- Modern fonts or clean digital captions.
+- Moving everything at once; collage reads when one piece moves at a time.
 
-- **On twos** (12 drawings a second) for every paper piece; the camera moves smoothly every frame.
-- Slide in from off-frame with a small overshoot and a 2–3 drawing side-to-side settle; drops accelerate and bounce once; a slap arrives in two drawings (a slightly larger copy high above, then down).
-- Moving pieces carry a hand jitter (≈ 0.7 px, 0.25° per drawing); resting pieces are still.
-- Hinges turn around a pin and overshoot; a sheet can turn 180° flat on the table.
-- Flips around the vertical axis show the paper back and a wider cut edge mid-turn.
-- State changes are substitutions, not morphs: swap in a new cut-out (an open lid for a closed one, a printed sheet for a blank one).
-- Never a smooth software scale, never transparency fades between pieces.
+## 11. Building it
+- 2D canvas. Each engraving is a set of hatching paths generated from simple shape masks (fill a shape with
+  parallel lines clipped to it, density from a tone map), cached to an offscreen canvas with its cut-out edge.
+- Scene graph of pieces with pivots for limited animation.
+- Public-domain engravings (old encyclopaedias, patent drawings) may be used if their status is verified.
+- Fonts: Playfair Display, IM Fell English (OFL), self-hosted.
 
-## 6. Camera grammar
-
-A rostrum camera over a paper table: 2D only, but it can push, pull, pan, rise and tilt across a table much larger than the frame.
-
-- Wide establishing on the assembled collage; follow a moving piece; push to read a detail; pull back for scale.
-- **Through a shape**: push into a hole in the paper (an oval frame, a window, an empty album slot) and the next scene is already inside it.
-- **Whip pan** sideways along the table, a paper seam between the two scenes.
-- **Match cuts** on the same piece at a new size; match on action (a piece leaves the top of frame, enters the next shot from below).
-- **Rise** along a growing data engraving, then pull back so the whole comparison is in frame.
-- Keep the view on the paper: zoom ≥ 1 on a single-sheet table, or tile the table for wide pulls.
-
-## 7. Sound palette
-
-- Paper foley for every piece: slides (band-passed noise with fibre grain), pats when a piece lands, slaps for type, flutter for flips and wings, scissors snips, typewriter keys and the carriage bell, a rubbing roller, the scrape of a growing chart.
-- Score from small-ensemble period instruments: tuba and bassoon staccato, pizzicato strings, clarinet, xylophone, glockenspiel, harp, woodblock, timpani; a march or music-hall oom-pah, with a minor turn where the story turns. No generic piano and strings.
-- One near-silence before the turn, and transitions carried by sound (a whip).
-- With a voice: compress it and set it about 10 dB over the music; duck the music's 300 Hz–4 kHz band while it speaks.
-
-## 8. Native moves
-
-- **Cut it out**: a found print enters as a cut-out with its white margin; it can be cut again on screen with scissors and scatter.
-- **Assemble**: torn colour papers and cut-outs slide in one by one and build the scene or the subject.
-- **Turn the sheet**: a whole sheet or piece turns 180° flat on the table, or flips to show its back.
-- **Through the hole**: the camera enters a shape cut in the paper into the next scene.
-- **Ransom and typewriter**: words arrive letter by letter as slapped clippings or typed slips.
-- **Data engraving**: a value grows as engraved lines, the camera rises with it, a torn break marks a broken scale.
-
-Our demo opens on *assemble* with ransom letters, uses *turn the sheet* as its turn and ends *through the hole* back into the first scene. A new film opens and ends another way: a single cut-out falling into frame and landing with a thud, a typewriter slip typing the first line before anything else appears, an ending on a last stamp or seal pressed onto the collage, or a rise until the whole table reads as one poster.
-
-## 9. Pitfalls of the medium
-
-- A cut-out without a margin or shadow reads as a digital sticker; one with a fat, even margin reads as a sticker too. Keep the margin thin and slightly torn.
-- Shadows from different light directions, or shadows that do not change with height, flatten the table.
-- Smooth scaling, fades and easing curves that never overshoot read as software, not paper.
-- Too many pieces: one subject per frame, about twenty flying pieces at most, leave the bottom-left free for subtitles.
-- Upscaled scans go soft and blotchy: separate and tighten the ink, use the largest public-domain scan, and keep cut-outs at or below their source size where possible.
-- Old-style serif figures in numbers, letters with outlines or glows, system fonts.
-- Copyrighted or "no known restrictions" images: only public domain and CC0 prints, each one in the credits.
-
-## 10. Engine
-
-- Python (numpy, scipy, Pillow) bakes the parts into `parts/*.png` and `parts/manifest.json`: paper and torn papers (`demo/src/bake.py`), cut-outs, separations, halftone, slips, subtitles, data engraving (`demo/src/bake2.py`, helpers in `demo/src/collage_lib.py`, the tone-to-line `engrave()` among them).
-- The page (`demo/index.html`, Canvas 2D) loads the sprites, derives each piece's cut edge, two shadows and paper back at load, and draws `render(t)`: keyframed poses on twos with overshoot, settle and jitter, scenes with their own cameras, transitions by clipping one scene inside a shape of another.
-- Foley and score come from the page's events (`window.EV`) in `demo/mix.py`.
-
-## 11. Variation space
-
-The agent decides the printed matter, the story, which pieces move, where the camera goes, the data that gets engraved, the words, the pacing and the score.
-
-- **Three structures:** an object's history told by the objects themselves (a ticket, a map, a letter); a portrait assembled from the clippings of one life; a social or psychological idea taken apart into its printed symbols, then put back together.
-- **Three openings:** an empty paper table that fills one torn sheet at a time; a single cut-out falling into frame and landing with a thud; a typewriter slip typing the first line before anything else appears.
-- **Three endings:** the camera passes through a hole back into the first scene; a last stamp or seal pressed onto the collage; the camera rises until the whole table reads as one poster.
-
----
-
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/vintage-collage/DEMO.md). Read it after your treatment exists.
-
-
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `FOLEY/PAPER` — search word "paper"
-- `UI/CLICK` — search word "type"
-- `DESIGNED/CHIME` — search word "bell"
-
-**Motion profile**: camera rig `editorial` (kit `motion/motion_pro.js` `RIGS`); print-registration jumps with a slide; typical move 10–14 frames; default curve `snapSettle`, never linear; text reveal `rise` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: music hall oom-pah: tuba and bassoon staccato, pizzicato, clarinet, xylophone. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead clarinet (GM 71), counter xylophone (GM 13), pad violins_pizz (GM 45), pulse bassoon_stac (GM 70), bass tuba_stac (GM 58), sparkle glockenspiel (GM 9). Drums: timpani (GM 47). Groove reference `chamber-march`; never piano. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: none (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+## 12. Range
+- History of an object: the zip fastener, the bicycle, the teacup.
+- Magazine explainer on an idea: how credit works, why cities grew.
+- Archive or collecting story: one item from a museum drawer.
+- Science history: the instruments behind one discovery.
+- Book trailer for nonfiction.

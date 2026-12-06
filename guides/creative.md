@@ -1,6 +1,6 @@
 # Creative bar: what makes a film not "simple"
 
-Lemo's DIRECTOR.md is the method; this is the bar a customer film has to clear, written as checks you can run. Our first demo failed it: nothing on screen in the first second, half the frame empty paper for 5 s, three shots in 15 s that all looked alike, one camera move.
+This is the bar a customer film has to clear, written as checks you can run. Our first demo failed it: nothing on screen in the first second, half the frame empty paper for 5 s, three shots in 15 s that all looked alike, one camera move.
 
 ## 0. Clarity beats cleverness (explainers)
 
@@ -48,4 +48,15 @@ Report C1–C11 as pass/fail with the tile numbers, next to gates G0–G6.
 
 ## 4. Use the style's engine, not a sketch of it
 
-Each lemo style ships a real engine in its demo (brushes, paper shaders, 3D materials, camera rigs). After the treatment, `sh "<skill dir>/scripts/setup.sh" demo <slug>`, read `DEMO.md`, copy the engine files into the project and build the new film on them. A hand-rolled imitation of the style looks cheap next to the gallery, and customers compare.
+Build the style's engine in code from its STYLE.md before the film: brushes, paper shaders, 3D materials, camera rigs, as real modules in the project, checked at the first preview gate. Then build the new film on them. A quick sketch of the style looks cheap next to the gallery, and customers compare.
+
+## 5. Music-led and art films still tell a story
+
+No voice is not the same as no plot. A film carried by music or by its look still needs someone to follow and something to happen; without it, it is a moving wallpaper and viewers leave by the third second.
+
+- **A protagonist with a visible want in the first 3 s.** A person, an animal, an object or light itself (a lamp that won't stay lit, a paper boat heading for the sea, a beam trying to reach the floor). The want is shown, not told: it reaches, looks, leans, tries.
+- **Obstacle, reversal, payoff.** Something stands in the way; the protagonist tries and fails or the situation flips; then the want is met, or turned into something better. Three beats are enough for 20 s.
+- **A visible change at least every 3 s**: a new action, a new place, a new state of the hero, a new scale. Camera drift alone is not a change.
+- **The picture carries the plot when no one speaks.** Every story beat is an action on screen; a viewer with the sound off can still tell the story back. On-screen text names things, it does not narrate.
+- **End on an image that pays off the opening** (C10): the same framing, place or object, now changed by what happened.
+- **Design the ending, don't let the film run out.** The last image lands on the music's final hit or held chord; that hit or ring gets its own sound (an impact, a bell, a chime from the style's materials) and its tail rings out to the end of the file. The music resolves to the tonic on that same frame. No dead air: no frames of silent, still picture after the music stops and no cut-off reverb; leave 0.5–1.5 s for the ring-out to fade under the last frame, then end.

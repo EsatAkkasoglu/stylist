@@ -1,0 +1,68 @@
+{
+  "slug": "painted-3d",
+  "name": "Painted 3D",
+  "category": "Painting & Illustration",
+  "pitch": "Two sisters cross a lantern market on a canal at dusk, modelled in 3D but painted stroke by stroke, with light laid down like oil.",
+  "uses": [
+    "Art shorts",
+    "Game cinematics",
+    "Music-video interludes",
+    "Gallery loops"
+  ],
+  "format": "art",
+  "needs_images": false,
+  "film": {
+    "title": "Lanterns on the Low Canal",
+    "logline": "Lanterns ignite one by one along a canal market as the camera glides behind two sisters in a small boat, one drops a lantern and painted ripples spread across the water, the other catches it just in time, and the scene freezes into a canvas on an easel."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "AMBIENCE",
+        "query": "water"
+      },
+      {
+        "role": "FOLEY/PAPER",
+        "query": "paper"
+      },
+      {
+        "role": "DESIGNED/CHIME",
+        "query": "chime"
+      },
+      {
+        "role": "MISC",
+        "query": "splash"
+      }
+    ],
+    "motion": {
+      "cuts": "long glides, no cuts mid-move",
+      "rig": "calm",
+      "move_frames": [
+        16,
+        24
+      ],
+      "ease": "softLand",
+      "reveal": "draw",
+      "mblur": true
+    },
+    "three_d": "B",
+    "score": {
+      "genre": "ambient-wonder",
+      "band": {
+        "lead": "cellos",
+        "counter": "violas",
+        "pad": "violins",
+        "pulse": "kalimba",
+        "bass": "contrabass",
+        "sparkle": "celesta"
+      },
+      "space": "vintage-hall"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: solo cello over a hang-drum-like kalimba pattern, D Dorian, 5/4 at 80 bpm, tender."
+  }
+}

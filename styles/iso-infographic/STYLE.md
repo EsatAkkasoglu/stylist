@@ -1,140 +1,114 @@
-<!-- Stylist edition of lemo-opuscar `iso-infographic` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Isometric Infographic — Style Prompt
+# Isometric Infographic
 
-> A system diagram comes alive: an isometric diorama of flat three-tone blocks, thin ink labels and Isotype numbers, where things open up to show their insides and the numbers are drawn, not stated.
-> References (grammar only): *Monument Valley* (true-isometric architecture, flat colour blocks, three fixed tones per face, a camera that pans and zooms but never breaks the projection); *SimCity 2000*-style cutaway dioramas (a floating board with soil strata, the whole system visible at once); Kurzgesagt (a question, a steady push forward, one clear visual metaphor per step, a change of scale when a number is too big to feel); Isotype, Otto Neurath / Gerd Arntz (repeated identical icons stand for quantity); *Powers of Ten* (a continuous dive through nested scales). Use none of their characters, buildings, icons, palettes or music.
+> A whole process laid out on one isometric board, where a drawn route line leads the camera from station to station
+> and every number is counted out in little identical icons.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-- **Flat, true isometric.** No perspective, no outlines on solids; shapes are separated only by the three tones of each face. The projection never rotates or tilts.
-- **Infographic furniture is part of the picture**: leader lines, label pins, dashed cut lines, hatched section faces, tracking rings, a legend, a route line all live in the world.
-- **Numbers are built from icons** (Isotype), and they add up.
-- **A diorama**: the system sits on a floating board or plinth with a visible cross-section at its edges, on a pale ground.
+A clean isometric map of a system, seen from 30 degrees, where blocks have flat lit tops and two shaded sides. The
+story is a journey through the system: a route line draws ahead, the camera follows, buildings open in cutaways,
+and quantities appear as rows of identical icons. The feeling is orderly understanding: the whole and the part at
+once.
 
-Not low-poly 3D (no perspective, no lighting beyond three face tones), not a flat 2D explainer (everything has isometric depth), not a blueprint (colour blocks, not line drawings on blue).
+It is not a toy diorama (no soft clay, no tilt-shift blur, no cute characters) and not a technical CAD drawing (no
+dimension clutter, no wireframe). It is an editorial board: friendly, exact and readable.
 
-## 2. Materials & rendering
+## 2. Materials and rendering
 
-- **Projection**: axes at 30°. `sx = (x − y)·cos30°·k`, `sy = ((x + y)·½ − z)·k`; x runs down-right, y down-left, z up; painter depth = x + y + z. Everything is queued and depth-sorted, then flushed.
-- **Three tones per face** chosen from its normal: top light, left (+y) mid, right (+x) dark. Derive tones from one base colour: mix toward warm white ~20 % for the top and toward a cool dark (e.g. `#231A2C`) ~22 % for the dark side, so shadows are slightly cool.
-- **Ink lines** (2 px) only for infographic elements: leaders, pins, cut lines, rings, routes, labels.
-- **The board**: floats on a pale background with a faint isometric dot lattice and a soft blurred shadow; its front faces show strata (soil, water column, floors, pipes) where the section meets the edge.
-- **Composites** (a terraced hill with shrubs, a crane over a ship) are drawn as one ordered item or given a depth bias; generic painter sorting fails on them.
-- **People**: minimal billboards (round head, tapered two-tone body, a thick arm stroke, a hat or hair shape for identity, no faces), stepping at 12 fps.
-- **Close-ups** of hands or objects: flat faceted shapes in three tones, same logic as the blocks.
-- **Level of detail by zoom**: skip small world detail at high zoom, fade tall objects in by zoom so a pull-out never sweeps a giant shape through the frame.
+- True isometric projection: x axis at 30 degrees, y at 150 degrees, z vertical; no perspective. 2D canvas with an
+  iso transform, or three.js with an orthographic camera rotated (45, 35.264).
+- Blocks: top face base colour, left face 12 % darker, right face 24 % darker. No textures, no gradients.
+- Outlines: 1.5 px ink on silhouette edges only, 0.75 px on inner edges at 40 %.
+- Ground: one large pale plate with a 1 px grid at 6 %; water is a flat blue plate with 3 px white wave dashes.
+- Cutaways: a section cut leaves a hatched rim (45 degree lines, 4 px spacing) on every cut face.
+- Shadows: flat parallelogram shadows cast at 30 degrees, 10 % ink, no blur.
+- People and vehicles are tiny simple forms (capsule bodies, box vans), 8-24 px tall.
 
-## 3. Colour logic
+## 3. Colour
 
-- **A pale neutral ground** (cream, paper grey or pale blue) and **5–7 flat hues**, each with its three tones; one ink colour.
-- **Colour codes meaning**, the way a legend does: one hue per material or role (water is always the same blue, the subject always its hue). Never reuse a hue for two meanings.
-- **The subject's hue is reserved**: when the story needs "this one", everything else desaturates toward warm grey and only the subject keeps its colour (focus + context).
-- Stations that must be found in a wide shot get a pale plate with a dashed ink outline plus one accent hue.
-- Examples: a recycling chain — bottle green, kraft brown, can silver-blue, compost umber, mustard on cream; a hospital — teal, coral, lavender, steel grey on pale grey; a data centre — electric blue, amber, graphite, mint on off-white.
+| Role | Hex |
+|---|---|
+| Ground | `#EDEBE4` |
+| Ink (outlines, type) | `#2B2D42` |
+| Subject accent (honey, goods, the tracked thing) | `#F7C548` |
+| Nature green | `#7FB069` |
+| Water and infrastructure blue | `#4F7CAC` |
+| Built grey | `#C9C6BD` |
+| Alert red (problems, losses) | `#D1495B` |
 
-## 4. Type & subtitles
+Rules: the tracked subject is always the accent colour. Focus plus context: when one station is discussed,
+everything else desaturates to built grey over 10 frames. Side shading uses the same hue, never black.
 
-- One geometric sans (e.g. Jost): titles 600 all caps with ~0.12 em tracking, numbers 400 large (~44 px), units at half size. All text has a ~7 px halo in the ground colour so it reads over any block.
-- **Label pins**: dot (ink ring, pale fill) → vertical leader → horizontal rule → text. Pins point up or down, left or right, chosen per station so labels never cover the subject.
-- **Titles** can be isometric type on a world plane, extruded as blocks.
-- **The subtitle is a map label**: a pale card with a small radius and an ink border, a tiny iso cube as legend chip, sans ~42 px, bottom-centre; border draws first, text wipes in. Keep the bottom ~170 px clear for it. Hold ≥ max(1.8 s, speech + 0.6 s); lines never overlap titles or other lines.
-- **An end frame can be the legend**: title, totals, the Isotype key, credits, "NOT TO SCALE".
+## 4. Type and on-screen text
 
-## 5. Motion quality
+- Jost (OFL). Station titles 600 caps, 30 px, tracking +0.12 em. Big numbers 400, 44-64 px, units at half size.
+- All text has a 7 px halo in the ground colour so it reads over blocks.
+- Label pins: ink ring dot, vertical leader, horizontal rule, text; pins point away from the subject.
+- Titles may be set as isometric type lying on the ground plane, extruded 6 px.
+- Subtitles: a pale card with a 6 px radius and ink border, a tiny iso cube as a bullet, Jost 500 40 px, bottom
+  centre; the border draws first, then the text wipes in. Keep the bottom 170 px clear.
 
-- **Nothing moves without a line leading it**: a route line is drawn slightly ahead, a leader grows before an inset opens, a cut line draws before a skin slides away.
-- **Cutaway**: cut line (~0.3 s) → the near skin slides out along its normal and fades (~0.35 s, ease-out) → hatched section rims fade in over the last part.
-- **Isotype fill**: icons pop with a back-ease (overshoot), one per subdivision of the beat; count-up numbers run over the same span.
-- **Accumulation = acceleration**: arrivals on quarter notes, then eighths, then waves; the eye feels the system taking over. Solids arrive by motion, never by alpha (semi-transparent blocks look like ghosts).
-- **Objects perform**: squash on landing (~18 %) and small bounces; colour changes that show a process (raw → cooked, empty → full).
-- **Vehicles** follow polylines with ease-in-out and face their tangent.
+## 5. Motion
 
-## 6. Camera grammar
+- 24 fps on ones. Nothing moves without a line leading it: the route draws slightly ahead of the camera; a leader
+  grows before an inset opens; a cut line draws before a skin slides away.
+- Cutaway: cut line 0.3 s, near skin slides out along its normal 0.35 s (ease-out), hatched rims fade in last.
+- Icon fills: icons pop in with a back-ease overshoot, one per beat subdivision; counters run over the same span.
+- Accumulation equals acceleration: arrivals on quarters, then eighths, then waves.
+- Solids arrive by motion (rise from the ground, slide in), never by opacity.
+- Never moves: the ground plate, the projection angle.
 
-A vocabulary, not a route. The camera is a world centre plus a **log-interpolated zoom** k (px per unit); the projection never changes. Opening and ending come from the topic.
+## 6. Camera
 
-| Move | What it expresses | Can serve |
-|---|---|---|
-| Follow along a route | process; cause → effect | a supply chain; a journey; a signal |
-| Hold wide + circular inset | the system and the individual together | one worker in a factory; one cell in an organ |
-| Push through nested cutaways | a fall into scale; finding one thing among millions | a needle in a haystack; inside a machine |
-| Fast log pull-out | release; the big picture after a detail | scale reveal; a statistic made physical |
-| Locked frame while things accumulate | a system filling up; overload | a queue; traffic; data growing |
-| Lateral follow over emptiness | a breath; distance | an ocean; a wait; a quiet phase |
-| Top-to-bottom tilt through strata | layers; depth; history | geology; a city's underground; a software stack |
-| Switch boards (a second diorama) | before/after; here vs there | two cities; two eras; two designs |
+- Follow along the route: process, cause and effect.
+- Hold wide with a circular inset: the system and one worker at once.
+- Push through nested cutaways: falling into scale.
+- Fast logarithmic pull-out at the end: the finished infographic, every label on screen.
+- Locked frame while things accumulate: a system filling up.
 
-Framing: the subject ≥ 1/3 of frame height at key moments; labels never cover it; the subtitle zone stays clear. One continuous take is one option; a cut to a new board or an inset is another.
+## 7. Music
 
-## 7. Sound palette
+Narrated; light acoustic score. Kalimba lead in short motifs, marimba counter-line, nylon guitar strum as the pad,
+glockenspiel on each icon pop, pizzicato contrabass, woodblock ticks as the pulse. 96 bpm, D major, bright and
+unhurried. Arc: kalimba alone at the first station, add one instrument per station, all together at the pull-out,
+then a single glockenspiel note on the final number. A half-bar rest before each big number.
 
-- **Music**: acoustic and light: kalimba, marimba, nylon guitar, pizzicato, woodblock and hand percussion (shaker, bongo, cajon), upright or synth bass, glockenspiel, toy piano, or a clean electronic pulse for technical systems. A short motif can mark the subject each time it appears.
-- **Techniques (options)**: one sound per icon as numbers fill; instruments dropping out and a low-pass closing as the camera dives; J-cuts (the next station's sound 0.5 s before it appears); one note per station during a final pull-back.
-- **Ambience beds per station**, crossfaded (wind and birds, harbour, sea, city hum, machine room, crowd murmur).
-- **Foley by material**: fibre snap, fleshy thud, grains pouring, granular rattles, inharmonic steel partials for containers, paper tear, ceramic plink, liquid pour with rising pitch, servo whine, keyboard clicks.
-- **Silence**: digital zero or one faint sound; the first sound after it should be one of the most important in the film.
-- **Mix**: music ducked ~8 dB under voice, ambience ~7 dB; keep high-band beds (2.5–7 kHz) very low under speech or whisper mishears words. Final −14 LUFS.
-- **Voice**: clear, friendly explainer; short lines.
+## 8. Sound
 
-## 8. Native moves
+Paper-soft ticks for icon pops, a small wooden thud when a block lands, a quick paper slide for cutaway skins, a
+faint outdoor ambience under everything. Effects -10 dB under voice; ticks are pitched to the key.
 
-A menu: use the ones your story needs.
+## 9. Signature moves
 
-- **Cutaway.** Cut line, skin slides away, hatched rims remain. *Fits content like:* a heart's chambers; a server rack; a beehive.
-- **Isotype number.** Identical icons in a new arrangement each time (a calendar, a bar, a silhouette formed by the icons themselves). *Fits content like:* votes in an election; litres of water per product; users of an app.
-- **Focus + context.** Everything greys except the subject. *Fits content like:* one patient in a hospital; one packet in a network; one tree in a forest.
-- **Frame within the frame.** A leader grows into a circular inset with a close-up. *Fits content like:* a chip on a circuit board; a worker's hands; a crack in a bridge.
-- **Scale reveal.** Pull back until every label is on screen and the last frame is a finished infographic. *Fits content like:* how a city is powered; a school's day; a festival site.
-- **Tracked subject.** One object followed with a "you are here" ring. *Fits content like:* a letter through the post; a drop through a water plant; a vaccine dose.
-- **Strata cross-section.** The board's edge becomes the story (layers added or removed). *Fits content like:* a mine; an archaeological dig; a building's floors.
+- Cutaway: cut line, skin slides away, hatched section rims remain.
+- Pictogram count: identical icons regrouped into a new arrangement each time (a bar, a calendar, a shape).
+- Tracked subject: one object followed with a "you are here" ring through every station.
+- Frame within the frame: a leader grows into a circular close-up inset.
+- Scale reveal: the final pull-back where the whole board becomes the summary chart.
 
-## 9. Pitfalls of the medium
+## 10. Pitfalls
 
-- Newell normals depend on vertex order: faces get culled as back faces → give every face an outward hint and flip the normal to match before culling.
-- Painter sorting breaks on composites → draw them as one ordered item; add depth bias for overhangs.
-- Semi-transparent moving solids look like ghosts → motion only, no alpha.
-- A hull or wheel touching the wrong surface reads as an accident → leave visible clearance.
-- World geometry behind a close-up becomes giant discs → skip detail above a zoom threshold, paint a flat backdrop behind hero layers.
-- A pull-out through a tall object gives one ugly frame → fade tall objects in by zoom.
-- Hidden jumps (a time or place change during a dive) must be drawn in screen space anchored on the tracked subject, so the frame doesn't reveal the jump.
-- An object drawn with the wrong silhouette reads as something else (a white box with a red roof is a house) → give machines their tell-tale parts.
+- Mixing perspective into isometric (a vanishing point anywhere breaks it).
+- Fading solids in; they look like ghosts.
+- Labels that cover the subject or collide with each other.
+- Too many stations; four to six is the limit for 40 seconds.
+- Decorative trees and clouds that carry no information crowding the board.
 
-## 10. Engine
+## 11. Building it
 
-`demo/engine.js` is dependency-free Canvas 2D: `Iso` (projection, camera, depth-sorted queue: `box`, `prism`, `cyl`, `cone`, `roof`, `sphere`, `flat`, `line3`, `bill`, `text3`, `push/pop` local frames, `desat` + `keep` one-colour hook), `tri()` three-tone generator, `pin`, `inset`, `cutLine`, `hatch`, `ring`, `ICON.*` + `iconGrid`, `person`, and `shape()` which turns any 2D outline into a shaded isometric solid. API table and a minimal example (a shape the demo never uses): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/iso-infographic/DEMO.md) "Engine reference".
+three.js with an orthographic camera is easiest (blocks as boxes, faces coloured by normal), or 2D canvas with an
+iso transform and painter's-algorithm sorting. The route is a polyline on the ground plane revealed by
+dash offset. Icons are SVG paths instanced in iso space. Optional CC0 low-poly props can be flattened to the palette.
 
-## 11. Variation space
+Demo film, "One Jar of Honey" (34 s, narrated): on a fictional island, a route starts at a hillside of hives (a
+cutaway shows the frames), runs to a small extraction shed, through a filling line where jars pop in as icons, onto
+a ferry, into a corner shop; jar icons regroup to show one hive's summer filling a single crate; pull out to the
+whole island board.
 
-You decide the system, the board (or several), whether there is a tracked subject, the numbers, the camera path, the opening and the ending. All far from our demo:
+## 12. Range
 
-- Structures: **one building, floor by floor** (a tilt down through a cutaway tower, each floor a step); **two boards compared** (the same system in two places or eras, alternating, then side by side); **a cycle** (a loop route that returns to its start with one number changed each lap).
-- Openings: **the finished infographic**, which then comes apart into its moving parts; **one icon** that multiplies until it becomes the landscape; **a question written as an isometric title** on an empty board.
-- Endings: **an unanswered station** (the route stops at an empty plate with a question mark); **the legend alone**, the board faded out; **a close-up of a single icon**, the whole number behind it out of focus.
-
----
-
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/iso-infographic/DEMO.md). Read it after your treatment exists.
-
-
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `AMBIENCE` — search word "ambience"
-- `IMPACT/HIT` — search word "thud"
-- `FOLEY/PAPER` — search word "paper"
-- `UI/CLICK` — search word "keyboard"
-
-**Motion profile**: camera rig `calm` (kit `motion/motion_pro.js` `RIGS`); continuous camera over one sheet; typical move 10–14 frames; default curve `softLand`, never linear; text reveal `draw` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: acoustic and light: kalimba, marimba, nylon guitar, hand percussion. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead kalimba (GM 108), counter marimba (GM 12), pad pluck:nylon_guitar (GM 24), bass contrabass_pizz (GM 32), sparkle glockenspiel (GM 9). Drums: woodblock (GM 115). Groove reference `folk-acoustic`. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: A (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- Supply chains: coffee, cotton, recycling, parcels.
+- How a city works: water, power, transport.
+- Annual reports: operations as one board.
+- Science processes: the water cycle, a factory cell.
+- Onboarding films: a company's departments as stations.

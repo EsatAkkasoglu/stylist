@@ -1,138 +1,102 @@
-<!-- Stylist edition of lemo-opuscar `ascii-crt` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# CRT ASCII Terminal: Style Prompt
+# CRT ASCII Terminal
 
-> Everything on screen is a real character on a monospace grid, lit by the phosphor of an old monochrome CRT.
-> References (grammar only): 1970s–80s monochrome terminals and teletype logs (typed output, cursor, status lines); ASCII art and demoscene text-mode pictures (images from glyph density); analog-synth film scores of the early 1980s (cold pulse, patient drones). Copy no film's interface text, fonts or logos, and use no real agency names.
+> A curved glass tube glows green in a dark room, and every picture, face and word is built from typed characters that flicker, scroll and burn in.
 
-## 1. Essence, and what it is not
+## 1. Essence
+The whole film lives on one phosphor screen: an 80-column character grid where text is the only paint.
+Images are made of glyphs sorted by density, so a face is a cloud of `@#%*+=-:.` and a storm is a scrolling log.
+The feeling is patient machine time: a lone operator at night, a cursor that waits, a message that finally answers.
+It is not a modern hacker-movie overlay (no neon cyan HUD, no 3D code rain falling through space), and it is not
+a pixel-art game (no sprites, no colour palette swaps; the cell grid is fixed and every mark is a character).
 
-A single monochrome terminal screen: **P3 amber** (or P1 green) phosphor glowing on dark glass, curved at the edges, with scanlines. Every image, including title, landscape, face, room and subtitles, is made of **real glyphs placed on a character grid** and chosen by ink density. The film has one camera, the screen itself. It moves only by changing the **font size of the grid**: bigger characters push in, smaller characters pull out.
+## 2. Materials and rendering
+- Character grid: 80 x 25 cells at 16:9 (cell aspect 1:2); 40 x 25 for 9:16; 50 x 25 for 1:1. Never off-grid text.
+- Render glyphs to an offscreen canvas at native cell size, then post-process in one fragment shader pass:
+  - barrel distortion k = 0.08 to 0.12 with rounded-corner vignette (corner radius 6 percent of height);
+  - horizontal scanlines: multiply rows by 0.82 every other device line, 0.92 on 9:16 phones;
+  - phosphor bloom: two-pass Gaussian blur (radius 3 px and 9 px) added at 0.35 and 0.18;
+  - persistence: blend the previous frame at 0.55 so moving text leaves a green comet tail for about 4 frames;
+  - shadow mask: faint RGB triad at 3 px pitch, opacity 0.06; noise grain 0.03, re-rolled every frame;
+  - slow roll bar: a 12 percent tall band of +6 percent brightness drifting down once every 7 s.
+- Image-to-glyph: luminance to a 10-step ramp ` .:-=+*#%@`; edges optionally use `/ \ | _` by Sobel direction.
+- Beyond the glass (optional final shot): a dark bezel of warm grey plastic, flat-shaded, lit only by the screen.
 
-The mood is cold, patient and machine-calm: typed text, a blinking cursor as suspense, and one warm surprise.
-
-**Never** fake it with an image plus an "ASCII filter". Characters must be drawn as characters on a grid. Not a hacker-movie green rain, not a pixel-art game (no sprites, no free pixels), not a sci-fi HUD (no vector lines, no free-floating panels).
-
-## 2. Materials & rendering
-
-- **Font**: one monospace bitmap-style font (VT323, OFL); cell 0.4 em × 0.8 em (1:2). A large prerendered glyph atlas with a stroke for beam spread, scaled with `drawImage`, keeps zooms continuous and sharp.
-- **Grids**: column count per shot (title ~20, terminal 80, picture 200+); a push-in can go until one cell holds a sub-grid of its own.
-- **Density ramp**: each glyph's measured ink coverage × dim / normal / bold → about 20 levels, near-duplicates dropped; a small ordered-plus-hash dither per cell; cells below a threshold stay blank. **Negative space makes ASCII art readable.**
-- **Picture pipeline**: paint grayscale into an offscreen "negative" aligned exactly to the grid (several samples per cell; channels for phosphor, second colour, a flag), average per cell, pick a glyph. Interiors get local contrast (`m + 0.9·(m − mean)`) to keep outlines.
-- **Recognisable subjects**: silhouettes, not noise (real coastline polygons, a face from a few planes); dark = sparse dim glyphs, bright = dense bold, shadow sides sparse `.` only; an angle with a clear silhouette.
-- **Depth on a grid**: far = darker and sparser, near = brighter and denser; a thin bright rim separates planes.
-- **CRT post** (WebGL, adapted from `core/post/crt.js`):
-  - **Phosphor colour**: luminance maps along the phosphor's ramp (dim deep orange → amber → overexposed near-white for P3).
-  - **Glow**: multi-level bloom plus a faint halo.
-  - **Glass**: fine scanlines (narrower on bright areas), slight barrel curvature, rounded mask, warm near-black unlit glass, faint reflection, ~1 % flicker, fine noise. **No RGB grille: monochrome tubes have none.**
-- **Afterglow**: text that disappears decays with τ ≈ 0.1 s, computed analytically so every frame is deterministic. Moving glyphs get one faint trail sample.
-
-## 3. Colour logic
-
-- **One phosphor** carries everything: amber, green or white, in its own brightness ramp. No second hue for decoration.
-- **At most one soft second colour**, used for one thing only (the emotional object), switched on at a single moment, on a downbeat, and never taken back casually.
-- Examples: amber screen with an ice blue-white for something far away; green screen with a warm pink for a living thing; white P4 screen with a pale gold for a memory.
-- Brightness is the only other tool: dim / normal / bold and inverse video.
-
-## 4. Type & subtitles
-
-- **Subtitles are terminal output.** A reserved **LOG strip** at the bottom: a dim separator, an inverse-video tag, then a prompt and the line in uppercase at ~45 px. It is **typed word by word in sync with the voice** (whisper word timestamps) and holds ≥ max(1.8 s, speech + 0.6 s). It lives outside the zooming grid, like a status line, with the same scanlines and glow. When nobody speaks it can show system state (a progress bar, a waiting message).
-- **On-screen text that the story shows** is picture, not subtitle; in the `.srt` it appears as `[SCREEN] …`.
-- **Titles** are typed with key clicks, as a filename, a command or a header.
-
-## 5. Motion quality
-
-- **Characters never move off-grid, except in a declared transformation moment.** Typing, scrolling and counters jump from cell to cell. A roller flips digits discretely, fast then slowing.
-- **Only three things move continuously**: grid scale (the camera), CRT physics, and particles in a transformation.
-- **Typing speed is performance**: machine output is even and fast (~10–40 ms/char); dramatic lines slow to note values of the score; human typing is hand-timed, uneven, with pauses and bursts.
-- **Particles** spawn from random points inside source glyphs, start small, fade in, ease to their cell, and flash briefly on landing, so they never stack into bright bars.
-- **Push to a character**: hold where the whole glyph reads, then push until its inner text reads; inner text full brightness, outside text a few percent, neighbours dimmed, so the shape reads before the text.
-
-## 6. Camera grammar
-
-The only camera is the grid scale, plus CRT power states and one possible shot outside the screen.
-
-| Move | What it expresses | Can serve |
+## 3. Colour
+| Role | Hex | Use |
 |---|---|---|
-| Static 80-column terminal | Waiting, procedure, machine time | a countdown; a queue; a log being read |
-| Push in (cells grow) | Attention, intimacy | one line of dialogue; a name; a decision typed |
-| Pull out (cells shrink) | Context, scale | a title becoming line 1 of a list; one entry among thousands |
-| Push into a single glyph | Hidden depth; what a symbol is made of | a letter made of messages; a pixel made of people |
-| Scroll (the buffer moves) | Accumulation, time passing | years of records; a changelog; a feed |
-| Clear screen / hard redraw | A cut; a new state | a reboot; a new chapter; a crash |
-| Text becomes image (grid shrinks as glyphs fall) | Words turning into world | a letter becoming a face; data becoming a map |
-| Power on / off, degauss | Birth, death, sleep, shock | a machine waking; an ending; a jolt |
-| Pull back off the glass into a drawn room | The screen is an object in a world | who is reading; where the machine is |
+| Tube black | #0A0F0A | screen background, never pure black |
+| Phosphor | #33FF66 | main text |
+| Phosphor dim | #1F8F3E | older lines, low ramp steps |
+| Burn-in | #0F2A16 | ghost of the last static screen |
+| Hot white | #D9FFE3 | cursor, a highlighted word, bloom core |
+| Amber alt | #FFB000 | one alternate tube per film only (a second terminal) |
+| Bezel | #3A3A36 | the plastic casing in the pull-back |
+Rules: one phosphor colour per screen. Brightness, not hue, carries emphasis. Amber appears only as a second machine.
 
-Opening and ending come from the topic. Framing: text stays in the safe area inside the curvature; keep the LOG strip clear. Transitions happen on the screen (clear, redraw, scroll, power), never a crossfade between two screens.
+## 4. Type and on-screen text
+- Screen text: VT323 (OFL) at exactly one cell size; Source Code Pro for crisp 1:1 thumbnails.
+- All on-screen story text is typed into the grid at 28 to 40 characters per second, with a block cursor `_`
+  blinking at 530 ms on, 530 ms off.
+- Subtitles for any voice sit inside the grid on rows 23 to 24, prefixed `> `, in phosphor dim, never a separate overlay.
+- Prompts and timestamps use a fixed log format: `2026-11-30 03:12:07  LINE 7  OK`.
+- Upper case for system lines, sentence case for human lines: that difference alone tells the viewer who speaks.
 
-## 7. Sound palette
+## 5. Motion
+- Motion is stepped to the grid: text moves one row or one column at a time, never sub-cell.
+- Scroll speed: 6 to 12 rows per second for a feed, 1 row per beat for a solemn list.
+- Typing has human jitter (each character 20 to 45 ms) unless the machine types: then a steady 25 ms.
+- Hard redraw: clear in 2 frames, a 4 frame black with burn-in ghost, then the new screen in one frame.
+- Glyph images "develop" by ramp steps: every cell climbs from space to its final character over 10 to 14 frames.
+- What never moves: the bezel, the cell grid, the scanlines. The world feels like 30 fps with persistence blur.
 
-- **Music**: an original analog-synth score, rendered in code (numpy / numba): PolyBLEP saw and square oscillators, a resonant 4-pole ladder filter with moving cutoff, filter envelopes, square-wave sequencers, slow tape wow (± a few cents), long reverb on pads, gated reverb on hits; options also a sub-bass drone, sample-and-hold noise, a detuned unison lead. **Never chiptune.**
-- **Technique options**: grow a single arpeggio as an image forms; hold the only major chord for one moment; drop everything, reverb tails included, to digital zero on a shock; open a chord on the colour change.
-- **Silence is the main instrument**: room tone alone under typing and blinking cursors; a short near-silence before a transformation.
-- **Foley** (all synthesised): relay click and degauss hum (mains hum plus harmonics with a thump); buckling-spring keys (plastic click, spring ping, key-cap thock; duller space bar, heavier Enter); teletype ticks for remote text; modem and phone-line tones (answer tone, FSK, band-limited noise); square-wave error beeps and BEL; clusters of tiny high ticks for particles; a dot-matrix printer or tape drive as options; room tone (fan, low hum, a **very quiet** flyback whine).
-- **Mix**: music ducked about −8 dB under the voice; master −14 LUFS with no grain in the mux (the noise lives in the picture).
-- **Voice**: when a machine speaks, process it (light ring modulation, a short comb, a telephone-ish band-pass, soft saturation) and check that whisper still reads every line. Few short lines.
+## 6. Camera
+- Static 80-column frame: procedure, waiting, a queue or countdown.
+- Push in (cells grow, grid crop tightens): one line of dialogue, a name, a decision.
+- Pull out (cells shrink, 80 becomes 240 columns): a title becomes line 1 of a long list.
+- Push into a single glyph until it fills the frame and reveals it is made of smaller glyphs: hidden depth.
+- Scroll of the buffer: accumulation, years passing.
+- Power off: the image collapses to a horizontal line, then a dot, over 9 frames; degauss wobble on power on.
+- Final pull back off the glass into the dark room, so the screen becomes an object.
+Camera moves take 8 to 12 frames with an accelerating exit; holds do the emotional work.
 
-## 8. Native moves
+## 7. Music
+Music-led or narrated; the score is analog synth and leaves room. Tempo 84 to 96 BPM, minor key (A minor or D minor).
+- Lead: square wave melody, short and rare. Pad: soft string-machine chords with slow attack (1.2 s).
+- Pulse: detuned saw arpeggio in sixteenths, filtered low, opening as the story turns. Bass: round synth bass.
+- No piano, no orchestral strings. No drums, or at most a muted kick on the turn.
+- Silence is an instrument: drop to room tone and the tube hum for the line that matters.
 
-A menu: use the ones your story needs.
+## 8. Sound
+- Constant bed: a 15.7 kHz tube whine at very low level (-42 LUFS, high-passed) and a room tone.
+- Keyboard: individual mechanical key clicks for human typing; none for machine output, which is silent.
+- Thump: a low relay thump on power on and on hard redraws (-18 dB peak). A rising drone under the reveal.
+- Sit sound effects under the music by 6 dB; the voice, if any, on top at -16 LUFS.
 
-- **The picture is made of words.** A sentence breaks apart and its letters, sorted by ink density, become an image containing only those letters. *Fits content like:* a manifesto becoming a crowd; a recipe becoming the dish; a poem becoming a landscape.
-- **Font size = camera.** Push until one character fills the screen and is itself made of smaller text. *Fits content like:* a company name made of employee names; a year made of its headlines; a heart glyph made of messages.
-- **Typing rhythm = editing rhythm.** Even machine typing against uneven human typing; a blinking cursor is a performance. *Fits content like:* a job application; an apology; a password remembered.
-- **CRT physics.** Power on as dot → line → frame, off to a dot; afterglow, bloom, curved glass. *Fits content like:* a hospital monitor; a night shift ending; an old archive reopened.
-- **A single colour change.** One soft second colour appears once. *Fits content like:* a first green leaf in a data log; a blood-orange sunset in a weather report; a child's drawing in a server room.
-- **The log file.** Timestamps, error codes, progress bars tell the story. *Fits content like:* a product launch day; a rescue; a migration.
+## 9. Signature moves
+1. A photograph or face assembles from density characters, cell by cell, like it is being printed by light.
+2. The push into one glyph that turns out to be made of a thousand log lines.
+3. A long scroll where decades pass as timestamps, then the scroll stops on one line.
+4. Burn-in: the ghost of the last screen stays visible under the next, like memory.
+5. Power-off collapse to a single bright dot that lingers for a full second.
 
-## 9. Pitfalls of the medium
+## 10. Pitfalls
+- Text that slides smoothly between rows: it must snap to the grid.
+- Rainbow or cyan colours, or many colours at once.
+- Glow so strong the characters become unreadable mush; keep the core glyph sharp under the bloom.
+- Fonts with proportional spacing or anti-aliased "modern" UI look.
+- Fake technobabble walls of text; every visible line should be readable and mean something.
 
-- **Inverse video**: `destination-out` only changes alpha, which the upload ignores → opaque black canvas, cut letters with a *black* atlas.
-- **Negative not aligned to the grid** drifts across hundreds of columns → map with cell width / samples exactly.
-- **Wrong cell centre**: cells are 2·cw tall, so the centre is `(j + .5)·2cw`, not `(j + 1)·cw`.
-- **Every dark pixel becomes a character** (`-+-+` walls) → threshold, gamma ≈ 1.25, local contrast.
-- **Noise-textured subjects read as textured blobs** → silhouettes, a dark sparse background, a dot-only shadow side.
-- **Particles from letter centres stack into bars** → random points inside the glyph, small, faded in.
-- **Stroked atlas glyphs close their counters** (`M`, `B`) → sample a thin fill-only glyph bitmap for masks.
-- **Lazily built data never reaches the exporter** → build particle schedules and their sound events before `window.EV` is exported.
-- **A power-on parameter at 0 still draws the centre dot** → exposure 0 before power-on, multiply the dot term by exposure.
+## 11. Building it
+- 2D canvas for the glyph buffer (a 2D array of `{char, brightness, age}`) plus a WebGL quad for the CRT shader.
+- Scene structure: a timeline of screen states (type, scroll, redraw, develop-image, zoom) applied to the buffer.
+- Image to ASCII: draw the source (procedural shape or a user image) to a tiny canvas at grid size, read luminance,
+  map to the ramp. Faces and objects can be drawn procedurally with signed-distance shapes.
+- Zoom into a glyph: render that cell's character as a mask, then fill the mask with a second, finer buffer.
+- No external assets needed; VT323 (OFL), self-hosted.
 
-## 10. Engine
-
-In `demo/`: `term.js` (glyph atlas, grid drawing, density ramps, image → cells), `art.js` (procedural grayscale scenes for the negative), `crt.js` (monochrome phosphor CRT post, WebGL2), `main.js` (timeline, events `EV`, subtitles `SUBS`), `voice_fx.py` (machine-voice processing), `mix.py` (synthesised foley + ducking), `music/score.py` (analog-synth score), `tools/subs.mjs` (export `window.SUBS`). File map and commands: [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/ascii-crt/DEMO.md#build-notes).
-
-## 11. Variation space
-
-You decide who types, what the screen is for, the grids, the opening, the ending, the camera (grid) path, the pacing and whether the second colour appears at all. All far from our demo:
-
-- Structures: **a chat log** (two users typing to each other across one night, timestamps as scene headers); **a system manual** (chapter headers, diagrams in ASCII, one page going wrong); **a boot-to-shutdown day** (one machine's day as a sequence of scheduled jobs, each drawing a picture of what it does).
-- Openings: **mid-scroll** (a buffer already racing past; it stops on one line); **a printout** (a dot-matrix sheet feeding up, then the screen takes over); **an error first** (a crash dump, then we rewind to what caused it).
-- Endings: **the buffer fills** (the story's text scrolls up and away until only the prompt remains); **the screen saver** (after the last line, a slow drifting pattern takes over the idle screen); **the cursor stops blinking** (no power-off, just a final state held).
-
----
-
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/ascii-crt/DEMO.md). Read it after your treatment exists.
-
-
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `DESIGNED/RISER` — search word "drone"
-- `AMBIENCE` — search word "room"
-- `UI/CLICK` — search word "typing"
-- `IMPACT/HIT` — search word "thump"
-
-**Motion profile**: camera rig `editorial` (kit `motion/motion_pro.js` `RIGS`); slide / whip pan, period grammar; typical move 8–12 frames; default curve `accelExit`, never linear; text reveal `focus` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves off: this look stays crisp. Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: analog synth score, square sequencers, silence as an instrument. Write it as notes and play it with kit `audio/synth.py` (Surge XT patches in DawDreamer), space `dry`. Band: lead square (`Leads/Square`), pad pad (`Polysynths/Juno-60 Strings`), pulse saw (`Leads/Moogy Saw`), bass synthbass (`Basses/Bass 1`). Drums: none: the comping instruments keep time. Groove reference `synthwave`; never piano, violins. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: none (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+## 12. Range
+- Developer tool launch: a command typed, a build log scrolling, the result as an ASCII logo.
+- Sci-fi short: a message from a derelict station decoded line by line.
+- Changelog or year-in-review: commits scroll as a timeline of a team's year.
+- Data story: a census as a list that pulls out to thousands of rows.
+- Music visual: a song's lyrics typed in time, the waveform drawn in characters.

@@ -1,4 +1,4 @@
-// Warm the router before any test: the preview server imports api/mcp.mjs (SDK + 100 styles) on the first /mcp
+// Warm the router before any test: the preview server imports api/mcp.mjs (SDK + the style catalogue) on the first /mcp
 // request, which can take >20 s on a busy machine and would trip the app's own 20 s timeout into the mock fallback.
 export default async function globalSetup() {
   const url = "http://localhost:4179/mcp";

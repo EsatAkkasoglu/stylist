@@ -1,141 +1,118 @@
-<!-- Stylist edition of lemo-opuscar `lidar-survey` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# LiDAR Survey — Style Prompt
+# LiDAR Survey
 
-> Real airborne laser points of a real place, floating in the dark as a measured cloud; a scan line or a cutting plane passes through them and the points condense into a solid, raking-lit surface, which is then measured with hairline instruments. One designed camera move carries the whole film: the cloud is something you fly through, not a picture you look at.
-> References (grammar only): survey and archaeology lidar visualisations (colour as height, the canopy removed); architectural section drawings (a cut, dimensioned); museum film cadence (one held reading per screen). Copy none of their layouts, ramps, typefaces or music, and never name them in the film.
+> A laser sweep paints a forest in millions of coloured points, then strips the trees away to show the shape of the ground beneath.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-- **The cloud is the data**: every point is a real return at its measured position; points appear, glow, lift away or give way to a surface, but are never moved into a shape.
-- **Points become a surface**: a front (scan line, cutting plane) behind which the cloud condenses into a solid model of the same place.
-- **Classification is a lever**: ground, vegetation, buildings, water are layers to peel, isolate and recolour.
-- **Measurement in hairlines**: one reading at a time, in the accent, attached to what it measures; numbers from the points or an official source.
-- **Dark, quiet, exact**: near-black ground, restrained colour, no glow except at the front.
+The working view of an airborne or terrestrial laser scan: a world made only of points, coloured by height or return
+intensity, with scan lines, cross-section slices and classification passes. The power is in revelation: a dense canopy
+is peeled away by filtering until the bare earth shows something people could not see standing on it. The single
+feeling: quiet discovery through measurement.
 
-Not Sci-fi Hologram HUD (no invented interface: the points are real, sparse where the survey was), not Satellite Briefing (photographs from above; here a 3D cloud flown through), not Blueprint, not Low-poly Isometric, not Glass Product Render.
+It is not a sci-fi hologram (glowing blue wireframes, scanlines over faces) and not a photogrammetry flythrough (solid
+textured meshes). Points stay points; measurement overlays stay sparse and exact.
 
-## 2. Materials & rendering
+## 2. Materials and rendering
 
-- **Points**: GL points sized in world units (0.12–0.3 m), floor of one output pixel, soft discs, opaque and depth-tested (additive only for a ghost layer); colour from height or class, value from intensity; distance fog.
-- **Quantise for the browser**: uint16 positions (2 cm / 1 cm) plus a byte each for height above ground, class, intensity, seed.
-- **Height above ground** for every return (minus a ground model triangulated from class-2 returns) drives the colour ramp, the cutting plane and the ruler.
-- **The solid surface**: a 0.5–1 m mesh of the ground or surface model, smooth normals, baked short-radius AO, a low raking sun (20–35°), faint contours, crests lightened. Display exaggeration of micro relief (×2–3) only with an on-screen note; measure on undistorted data.
-- **The front**: one world-space plane (one uniform) shared by the point and surface shaders; points ahead of it brighten, a thin seam glows behind it and the surface fills in over tens of metres.
-- **The cutting plane** (by height above ground): returns above it lift away and fade, a ring glows where it meets the trees, a ruler on the frame edge tracks it.
-- **Marks on the surface** (traced features, section lines) are a distance field in the surface shader, kept hairline with `fwidth`; readings, leaders and charts are a 2D overlay through the same world → screen function.
-- **A survey window**: outside the measured area the cloud stays as dim points instead of ending in black.
-- **Post**: 2× render, high-threshold bloom (only fronts and seams), vignette; no grain (points are already fine detail; encode at a higher CRF).
+- Point cloud: 300k-2M points rendered as round screen-space sprites 1.5-3 px, size attenuated by distance, additive
+  blending off (opaque points with depth test) so structure reads.
+- Eye-dome lighting: an edge-darkening post pass on depth (strength 0.8, radius 1.5 px) so surfaces read without
+  meshes; this is the key to the look.
+- Colour modes: height ramp (low to high), intensity greyscale, or classification (ground, low vegetation, high
+  vegetation, buildings) with flat class colours.
+- Scan sweep: a moving plane or fan whose leading edge is bright; points appear only after it passes.
+- Cross-section: a thin slab (0.5-1 m equivalent) isolated and shown flat as a profile with an elevation scale.
+- Measurement overlays: thin 1 px lines, small square handles, and values in a mono face; a north arrow and a scale bar.
+- Background: near-black with a faint radial lift; no sky, no ground plane beyond the points.
 
-## 3. Colour logic
+## 3. Colour
 
-- Background near-black with a cold tint; never pure black, never a gradient sky.
-- Points: one ramp by height or class, desaturated (deep green-teal → pale; or grey → white); intensity modulates value, not hue. No rainbow elevation ramps.
-- The front and seams: one cool near-white; it is light, not a colour.
-- The solid surface: warm neutral (stone, clay, plaster), lit; its colour never competes with the accent.
-- One accent (amber) reserved for what was found and measured: traced features, the reading, the section line. A second, cooler hue only in a comparison chart.
-
-Example (our demo): background #05080A, canopy #1F3F35 → #5C9A7A → #E2F3DC, ground returns #C8B38C, surface #BDB5A6, front #D4FFF0, accent #FFB347, chart green #83C495.
-
-## 4. Type & subtitles
-
-- **Roles**: light condensed numerals for readings (110–130 px, e.g. Barlow Condensed 300); a monospace for instruments, coordinates, counts and source lines (19–22 px, e.g. IBM Plex Mono); a sans for labels in the film's language (24–36 px, e.g. Noto Sans SC 500). OFL, self-hosted, CJK subset to the characters used.
-- **Instruments** in one corner: place, coordinates, area, data source, point count, any exaggeration; they change only when the medium does.
-- **Readings** in the right third beside what they measure: label, number, source/method line; a leader when the feature is in frame; a rolling counter reports its landing value.
-- **Subtitles**: a transcript strip bottom-left (2 px rule, plate fading right), one line per language measured with the real font, split rather than wrapped; if bilingual, the film's language on top.
-- Nothing below 19 px at 1080p. Hold subtitles ≥ max(1.8 s, speech + 0.6 s); labels ≥ characters ÷ 4.5 + 1.5 s (CJK), letters ÷ 15 + 1.5 s (Latin).
-
-## 5. Motion quality
-
-- On ones, 24 fps; the camera never stops; keys as a C1 spline in target / distance / heading / pitch (no `lookAt` from nadir).
-- The front moves on an ease, slowest where the subject is; a cutting plane steps on the beat (eased steps, short holds) so the layers read.
-- Points appear behind a front or by height, never by random fade-in across the whole frame.
-- Readings land with a small pop; traced features light up along their length in order.
-- Never moves: the points relative to each other (no wobble, no noise displacement), the instruments' positions.
-
-## 6. Camera grammar
-
-| Move | What it expresses | Can serve |
+| Role | Hex | Use |
 |---|---|---|
-| Locked nadir with slow push | "this is what a photo shows" | a claim to test; a before; an ending that returns to the map |
-| Crane down with tilt to oblique | entering the data; the place has height | the switch from picture to cloud |
-| Low oblique close to the cloud (10–20° pitch, 90–150 m) | volume; things standing up | canopy, buildings, a facade, a cliff |
-| Slow orbit | studying, the plane doing the work | a peel; a scan; a held reading |
-| Rising pull-back | scale reveal of what was found | a network, a site plan, a corridor |
-| Lateral track | travelling a feature | a wall, a road, a pipeline, a coast |
-| Push to a section | the detail that proves it | a cross-section, a clearance, a height |
+| Void | #07090C | background |
+| Ramp low | #1E3A8A | lowest ground, water |
+| Ramp mid | #22A39F | mid elevations |
+| Ramp high | #E8D44D | ridges, treetops |
+| Ramp peak | #E2553B | highest points only |
+| Canopy class | #3E7D4C | vegetation classification |
+| Ground class | #B08A5E | bare-earth classification |
+| Overlay | #E9EEF2 | measurement lines and text |
 
-Subject ≥ a third of the frame height at key moments; readings right third; instruments in a corner; nothing in the subtitle strip. Transitions are fronts and planes, never crossfades or hard cuts inside the cloud.
+Rules: one colour mode on screen at a time, except during a deliberate transition; overlays are always neutral white;
+the "find" may be highlighted with a single thin #E2553B contour, nothing more.
 
-## 7. Sound palette
+## 4. Type and on-screen text
 
-- **Instrument sounds**: FM pings, fine crackle as points arrive, noise sweeps tied to a front, ticks that divide (8ths → 16ths → 32nds) to accelerate, a descending pitched blip per peeled layer, a ratchet while a counter rolls, a ping when a reading lands.
-- **Weight and synthesis**: timpani, bass drum, gran cassa for condensations and cuts, a reversed swell into the main impact; low-passed detuned-saw pads; a pulse bass with audible 2nd/3rd harmonics.
-- **Dry and wet**: one option is electronics while the subject is still points, and a single organic, wooden or bowed timbre (marimba, bowed vibraphone) for the found features once the surface exists.
-- **Beds**: the place's own ambience (wind in leaves, water, traffic) at the start and the end as J- and L-cuts.
-- **Silence**: a near silence (air only) before the main reveal; the first sound after it is the impact.
-- **Mix**: voice ~10 dB over the music and ducking it; impacts outside the bus compressor; −14 LUFS, true peak ≤ −1 dBTP. Voice: a calm, plain narrator, short declarative lines.
+- Overlay values and labels: Space Mono Regular 20-24 px, white at 90%, with units (m, deg, pts/m2).
+- Section titles: Inter SemiBold 36 px caps with 0.06 em tracking, top-left, appearing with a 1 px rule.
+- A small data panel bottom-left: point count, density, colour mode, updating live.
+- Subtitles: Inter Medium 32 px, centred, bottom 10%, on a 70% black band.
 
-## 8. Native moves
+## 5. Motion
 
-- **Photo to points.** A scan line crosses an aerial photo; behind it the place is points. *Fits content like:* a site visit before a design; what the satellite misses; a quarry's real volume.
-- **The canopy peel.** A plane descends by height above ground, returns above it lift away layer by layer, a ruler tracks it. *Fits content like:* archaeology under forest; a hidden trail; flood channels; landslide scars.
-- **Points condense.** A front turns the remaining points into a solid surface; found features light up in order. *Fits content like:* a building scan to a BIM shell; a cliff to a hazard model; a street to a vehicle clearance model.
-- **The section.** A plane crosses one feature; the profile glows and a dimensioned chart of the real returns hangs beside it. *Fits content like:* a levee's height; a bridge's clearance; a road cut.
-- **The window.** The measured area is a stage inside the unmeasured cloud. *Fits content like:* a parcel; a corridor; a site boundary.
-- **The regrowth.** The removed layer returns as a ghost over what was found. *Fits content like:* an ending; a clearing before/after; a buried pipe under a street.
+- Sweeps travel at a steady rate; a full scene sweep takes 3-4 s, with points fading in over 6 frames behind the edge.
+- Classification passes: points of one class fall away (drop 2-3 m and fade over 16 frames) in a sweep, never all at
+  once.
+- Colour mode changes wipe across the cloud along the height axis in 10-16 frames with softLand easing.
+- Cross-section slab: the slab plane slides in, the rest of the cloud dims to 15%, then the slab rotates to face camera.
+- Numbers count up only while the measuring line is drawing.
+- Never moves: the ground itself; the cloud never wobbles, breathes or glitches.
 
-## 9. Pitfalls of the medium
+## 6. Camera
 
-- **Finding data for a new place**: USGS 3DEP (US) as Entwine Point Tiles per project at `https://s3-us-west-2.amazonaws.com/usgs-lidar-public/<project>/ept.json`, projects and footprints in `boundaries/resources.geojson` of github.com/hobuinc/usgs-lidar; bare-earth scouting through the 3DEP elevation ImageServer. OpenTopography (catalogue of many collections, licence per dataset). AHN (Netherlands, CC0). National portals, e.g. England's Environment Agency LiDAR (OGL), France IGN LiDAR HD (Licence Ouverte), Spain PNOA-LiDAR (CC BY 4.0), Finland NLS (CC BY 4.0), New Zealand LINZ (CC BY 4.0); read each portal's terms. Fetch a subset by box and depth, not whole tiles.
-- **Licences**: public domain, CC0, CC BY and attribution-only government licences are fine, with credit in `CREDITS`. ODbL, CC BY-SA, "no known restrictions" (not CC0) or non-commercial terms: name them to the user and ask first. Never commercial scans or Google 3D tiles. Ask the user for their own scans (a site survey, a drone or terrestrial scan, their BIM) when the film is about their asset. Never stand in a generated or invented cloud for real evidence.
-- **Facts**: keep a FACTS.md in the project folder (claim, source URL, quoted wording, or the measurement method) and deliver it with the film.
-- **Coordinates**: EPT copies are often Web Mercator: convert to a local east/north/up frame first; check the vertical datum against known ground.
-- **Leaf-off vs leaf-on**: leaf-off lidar reaches the ground but its canopy is sparse; say which season each layer is.
-- **Classification is the provider's**: class 1 mixes vegetation, buildings and noise; drop 7 and 18; finish a cut below 0 m or low vegetation stays as stripes.
-- **A dense cloud reads as a flat carpet** from afar: go close and low for volume; let the distance fog out.
-- **Scan striping** is real texture; don't frame a reveal on it at grazing angles.
-- **Traced features are interpretation**: say "traced", keep the tracing in a data file, snap it to the data, leave faint candidates out.
-- **Privacy**: crop out houses and yards; keep the survey window on public or uninhabited land.
+- Slow orbit at 15-25 degrees elevation around the area of interest, about 6-8 degrees per second.
+- Top-down orthographic for plans and measurements, cross-fading from perspective.
+- Low glide just above the canopy points, then descending through them as they are removed.
+- Lock to a side view for cross-sections; the profile reads left to right.
+- Final pull-up to show the find in its full landscape context.
 
-## 10. Engine
+## 7. Music
 
-- `demo/film.js`: point shader (front, cutting plane, lift, ghost, window), surface shader (light, AO, contours, feature field, section), photo shader, camera spline (`camAt`), overlay (`reading`, `drawSection`, `subtitles`, readcheck registry).
-- `demo/tools/`: `fetch_ept.py` (EPT subset), `terrain.py` (local frame, DTM), `walls.py` (relief model), `trace.py` (snap a tracing, measure), `profile.py` (section from raw returns), `build_data.py` (binaries + facts).
-- **Extra packages and packs** (beyond `setup.sh deps voice music`): Python `laspy`, `lazrs` (LAZ decoding), `scikit-image` (relief and ridge tools), `fonttools` + `brotli` (CJK subset). They are not in the library's `.venv`: the agent installs them itself into a private venv in the project folder (the demo uses `demo/assets/raw/.venv`), never into `$LIB/.venv`. Fonts come from github.com/google/fonts (ofl/), fetched by script.
-- Minimal example, not in the demo: a building scan. Points coloured by class, a vertical front sweeping the street; behind it a 1 m surface model; one reading (roof height above the street).
+Narrated; the score is drone-sparse at 70 bpm, mostly texture. A detuned pad holds an open fifth on D, a bell-like sine
+voice pings at irregular intervals like returning pulses, a soft marimba enters as the one wooden, earthly timbre when
+the bare ground appears, a low synth bass pulses quietly, glockenspiel sparkles for counts, and a single timpani stroke
+marks the reveal. Harmony stays suspended until the find, then resolves to D major. Silence: the pad drops out while
+the last canopy falls away.
 
-## 11. Variation space
+## 8. Sound
 
-The agent decides the place and dataset, which classes to peel or keep, the fronts and their directions, the camera route, the readings, the accent within the colour logic, and whether a photo or a map opens the film.
+- Laser ticks: very fine rapid ticks during sweeps, -32 dB.
+- A ratchet click for each classification pass or tool change.
+- A slow swell under the reveal, ending in a soft low impact.
+- No wind, birds or forest ambience: the scan is silent data.
 
-- **Structures**: a corridor flown end to end with three readings; two surveys of one place (erosion, construction) swapped by a front; one object scanned, cut and dimensioned.
-- **Openings**: a black frame the scan paints in line by line; a street-level photograph that dissolves into its own returns; a top-down map that tilts up into the cloud.
-- **Endings**: the cloud pulls back to show the whole survey tile; the removed layer returns as a ghost; the last reading holds while the points fade to the instruments.
+## 9. Signature moves
 
----
+- The canopy dissolving class by class until the bare earth remains.
+- Eye-dome-lit points that read as surfaces without ever becoming meshes.
+- A cross-section slab that turns a landscape into one readable profile line.
+- Height-ramp colour that makes subtle earthworks pop.
+- A measuring line that draws while its value counts up.
 
-How our demo was made (story, shots, score, title card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/lidar-survey/DEMO.md). Read it after your treatment exists.
+## 10. Pitfalls
 
+- Glow, bloom and cyan hologram colouring, which turns survey into sci-fi.
+- Too few points; sparse clouds read as noise. Keep density visibly high.
+- Random camera shakes or glitch effects.
+- Claiming a real site's discovery; invent sites or use openly licensed data with credit.
+- Too many overlays at once.
 
----
+## 11. Building it
 
-## Stylist layer
+- three.js Points with a custom ShaderMaterial (round sprites, per-point attributes: class, intensity, height, reveal
+  time); eye-dome lighting as a post pass reading the depth buffer.
+- Generate terrain procedurally: a height field (layered noise) with an invented earthwork stamped in (a ring ditch,
+  field banks), trees as clusters of points above it, buildings as point-sampled boxes.
+- Open national LiDAR datasets under open licences can replace procedural terrain; credit the source.
+- Animate reveal and classification through uniforms (sweep position, class visibility) so the GPU does the work.
 
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
+## 12. Range
 
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `UI/CLICK` — search word "ticks"
-- `FOLEY/MECHANICAL` — search word "ratchet"
-- `DESIGNED/RISER` — search word "swell"
-- `IMPACT/HIT` — search word "impact"
-
-**Motion profile**: camera rig `editorial` (kit `motion/motion_pro.js` `RIGS`); instrument sweeps, slide between readings; typical move 10–16 frames; default curve `softLand`, never linear; text reveal `wipe` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: FM pings, detuned-saw pads, pulse bass; one wooden timbre when the surface appears. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead sinebell (GM 88), pad pad (GM 89), pulse marimba (GM 12), bass synthbass (GM 38), sparkle glockenspiel (GM 9). Drums: timpani (GM 47). Groove reference `drone-sparse`. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: A (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- Sample film: "Under the Beech Wood" (32 s, narrated). A scan sweep paints a dense invented beech forest in green
+  points; the camera glides over it. The narrator explains that each pulse that reaches the ground is kept. Treetops
+  fall away in a sweep, then the undergrowth; the colour wipes to a height ramp, and a perfect ring bank and ditch,
+  "the Harrow Ring", emerges from the forest floor. A section slab cuts through it and the profile shows a 1.8 m bank.
+- Heritage: hidden field systems, old roads and earthworks.
+- Environment: river channel change, landslide scars, canopy height.
+- Site surveys: a building or quarry measured for a plan.
+- Infrastructure: power line clearance shown as distances to vegetation.

@@ -1,0 +1,68 @@
+{
+  "slug": "pastoral-gouache",
+  "name": "Pastoral Gouache Anime",
+  "category": "Cartoons",
+  "pitch": "Summer wind runs over a gouache-painted hillside under towering cumulus as a girl races a cloud's shadow to her grandmother's kitchen.",
+  "uses": [
+    "Tribute and family stories",
+    "Slow-living brands",
+    "Calm loops",
+    "Music interludes"
+  ],
+  "format": "art",
+  "needs_images": false,
+  "film": {
+    "title": "Racing the Cloud",
+    "logline": "A girl on a bicycle races a cloud's shadow down a hill lane, reaches her grandmother's wooden house as the rain begins, and two steaming bowls wait while a rainbow fills the window."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "AMBIENCE",
+        "query": "wind grass"
+      },
+      {
+        "role": "MISC",
+        "query": "rain"
+      },
+      {
+        "role": "FOLEY/DOOR",
+        "query": "wooden door"
+      },
+      {
+        "role": "DESIGNED/CHIME",
+        "query": "bell"
+      }
+    ],
+    "motion": {
+      "cuts": "long painted pans and gentle cuts on the bar",
+      "rig": "calm",
+      "move_frames": [
+        16,
+        24
+      ],
+      "ease": "softLand",
+      "reveal": "rise",
+      "mblur": false
+    },
+    "three_d": "none",
+    "score": {
+      "genre": "ambient-wonder",
+      "band": {
+        "lead": "piano",
+        "counter": "flute",
+        "pad": "violins",
+        "pulse": "harp",
+        "bass": "cellos",
+        "sparkle": "celesta"
+      },
+      "space": "vintage-hall"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": ""
+  }
+}

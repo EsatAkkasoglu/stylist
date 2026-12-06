@@ -1,147 +1,119 @@
-<!-- Stylist edition of lemo-opuscar `spreadsheet` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Spreadsheet Film — Style Prompt
+# Spreadsheet Film
 
-> A whole film inside one spreadsheet window. Cells are the pixels, conditional formatting paints the pictures, the formula bar speaks the lines, and the camera is the sheet's own zoom and scroll. Every picture is made of numbers, and the picture turns out to be the answer.
-> References (grammar only): music videos and campaigns built inside a real spreadsheet file (rectangular cell pixels, conditional-format colour bands, a selected cell as the hero), and the plain grey office-software look of the 1990s–2000s. Take the grammar of cells, never a product's interface, name, logo or brand colours.
+> The camera flies through a living grid where a typed number ripples through formulas, fills down a column and rises into a chart.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-What makes a frame read as this style in one glance:
+The everyday spreadsheet turned into a stage: cells, column letters, a formula bar and a fill handle, but filmed with
+swooping camera moves and bouncy reactions. The story is always a chain of cause and effect: change one cell and watch
+every dependent cell recalculate. The single feeling: the satisfying "click" of numbers adding up.
 
-1. **Cells are the pixels, and they are wide.** A cell at 100 % is about 2.9 : 1 (the demo uses 64 × 22 px). Every diagonal and curve becomes horizontal stair-steps.
-2. **The picture is computed.** Every painted cell holds a small, faint value (1/0, a code letter, a colour-scale step) and the value chooses its fill. Close up it is a data table; far away it is an image.
-3. **The software shell never leaves the frame**: title bar, toolbar, name box, formula bar, column letters, row numbers, sheet tabs, status bar. The shell never zooms; only the sheet does.
-4. **The formula bar is the dialogue.** A beat starts with a formula typed letter by letter; Enter drops the result into a cell and the sheet reacts.
-5. **One hero: the selected cell**: thick ink border, marching ants, a fill handle. It hops cell by cell and leads the eye.
+It is not a generic dashboard (cards, donuts, KPIs floating in space) and not a screen recording of a real app (logos,
+menus, ribbons). It is a clean invented grid with only the parts the story needs.
 
-Not a data-storytelling chart on paper (there is no paper, no pencil: the sheet is the medium), not a dashboard (one idea per beat, no widgets), not a screencast of real software (the shell is generic and drawn, every action is staged), not pixel art (cells are wide, carry values and sit in a live grid).
+## 2. Materials and rendering
 
-## 2. Materials & rendering
+- Grid: white cells 160x44 px at 1080p, 1 px #D9DEE3 gridlines, column headers (A, B, C...) and row numbers in a pale
+  grey header band, frozen at the top and left.
+- Selection: a 2 px accent border with a small square fill handle at the bottom-right corner.
+- Formula bar: a single strip above the grid showing "fx" and the active formula in mono.
+- Dependency arrows: thin curved arrows from precedent cells to the formula cell, 2 px, accent colour, arrowhead 8 px.
+- Conditional formatting: cell fills blooming from the cell centre outward; data bars as flat fills inside cells.
+- Charts: flat bars and lines rising out of the grid plane; in 3D mode A the grid tilts into perspective and bars
+  extrude upward as simple boxes with flat shading (top face 8% lighter).
+- No skeuomorphic chrome: no window frame, no menus, no app name.
 
-- **Canvas 2D, one world → screen function.** The sheet is a grid in world units (column widths × row height); the camera is a centre and a zoom. Everything that belongs to the sheet (fills, values, merged cells, reference boxes, the selection) goes through that function; the shell is drawn in screen space on top.
-- **Variable column widths** are part of the model: a hidden column has width 0 and every x position is a prefix sum of widths, so opening or closing columns reflows the whole sheet and the camera rides along.
-- **Grid lines**: white cells get light grey lines (≈ `#dad9d3`); painted cells get thin dark lines (≈ rgba(6,4,18,0.42)), as if "all borders" were applied.
-- **Cell values** at 11 px × zoom; below about 6.5 px they are not drawn, so the far view becomes pure colour instead of grey noise.
-- **A painted cell flashes white** for ~0.12 s when its rule fires. That flash is the style's only "light".
-- **Merged cells are the layout**: labels, results, titles and the end card are merged ranges with a cell border, never floating text.
-- Nothing outside what a sheet can make: no gradients, glows, shadows, blur, depth of field or translucent panels. Text has no outline or drop shadow.
-- **The sheet cannot scroll above row 1 or left of column A**: clamp the camera, and compose around that edge.
+## 3. Colour
 
-## 3. Colour logic
-
-- **The sheet is white; colour means a rule fired.** Every fill on a cell is a conditional format with a meaning the viewer can learn in one look (success / failure, a category, a scale step).
-- **At most five working hues** plus the shell's warm greys: two for the main binary or categories, one for a second variable, one for the hero (the selected cell, a winning result), and ink. Office-style conditional-format colours (lime, red, indigo, amber, sky) read as "spreadsheet" at once.
-- **A colour scale is a payoff, not wallpaper.** A banded scale (6–8 steps radiating from one cell, neighbouring bands alternating light and dark) can paint the empty background once the argument is made; until then the background stays white.
-- Reference boxes take their colour from the formula: each referenced name in the formula bar and the box around its range share one hue.
-- Example palette (the demo): lime `#b8f25a`, red `#e8382d`, indigo `#2a2f6c`, amber `#ffb21f`, ink `#17120a`, shell `#dcdbd5` / `#f1f0eb`.
-
-## 4. Type & subtitles
-
-- **One grotesque for the whole interface** (Inter, OFL) and a matching CJK sans (Noto Sans SC, OFL), self-hosted as subsets.
-- Roles: cell values 11 px × zoom (texture), merged-cell labels 14–26 px × zoom, results 26–32 px × zoom (they pop 30 % on Enter), formula bar 26 px fixed (the line of the film), shell 12–13 px fixed. On-screen Chinese ≥ 34 px at the zoom it is read at.
-- **Subtitles are a cell comment**: a pale yellow note with an ink border and a red corner triangle, docked at the lower left, one Chinese line over one English line, never wrapped. Frame the subject above it (the camera's centre sits about 48 px above the viewport's centre).
-- Formulas use the real syntax of a spreadsheet (`=AVERAGE(range)`, `=COUNTIF(range, "L")`), names for ranges, and colour the referenced names.
-- Hold every subtitle ≥ max(1.8 s, speech + 0.6 s); a result that a sentence depends on stays in frame until the sentence has used it.
-
-## 5. Motion quality
-
-- 24 fps; the camera (zoom, scroll) is smooth every frame. Cells themselves move **on the grid**: positions snap to whole cells, so a moving cell hops.
-- Paint happens in **rings or sweeps from one cell**, a few tens of milliseconds per cell, with the status bar counting cells.
-- Typing is even within a line, about 14–30 characters per second: the longer the formula, the faster, so that one formula is typed in about 0.8–1.4 s; the caret blinks at 4 Hz. Enter is a hard cut of state: the edit box closes, the value pops.
-- Column-width changes ease in and out (~0.5 s per column) and ripple across neighbouring columns.
-- The shell never moves; only its state changes (pressed buttons, the name box, the zoom slider, status messages).
-- **Frame rate and grain**: no film grain (mux grain 0).
-
-## 6. Camera grammar
-
-The camera is the sheet's zoom and scroll. The column header grows a little with zoom (26 → ~38 px), as real software does.
-
-| Move | What it expresses | Can serve |
+| Role | Hex | Use |
 |---|---|---|
-| Pull out from one cell | the part becomes the whole; data becomes a picture | a reveal of scale; "each cell is one…"; a summary |
-| Push into a cell or range | this one number matters | a verdict; a definition; an outlier |
-| Follow the selected cell | the eye is led step by step | a calculation path; a comparison A → B; a list |
-| Whip to the headers | look at the structure, not the data | a clue (hidden columns, a sort, a filter) |
-| Track along a row or column | reading a series | a timeline; a ranking; a sequence of groups |
-| Follow cells that move | the data reorganises | a sort; a pivot; a filter; a merge |
-| Locked wide frame | let the viewer compare | a paradox; before/after; any judgement |
+| Canvas | #FFFFFF | cells |
+| Header | #F1F3F5 | column and row headers |
+| Grid | #D9DEE3 | gridlines |
+| Ink | #1F2933 | values and text |
+| Accent | #1F8A5B | selection, arrows, active formula |
+| Warm | #F59E0B | highlighted result, warnings |
+| Bad | #D64545 | negative or costly values |
+| Good | #3BA776 | positive or saved values |
 
-Framing: a judged comparison is wholly in frame and held ≥ 2.5 s; at key moments the subject fills ≥ 1/3 of the viewport height; keep key text above the subtitle note. Transitions are made by the sheet (a hop, a zoom, a column opening, cells flying, a colour scale spreading, a merged cell expanding); no cross-fades, wipes or page turns.
+Rules: one accent green for interaction; result cells turn warm only once, at the payoff; red and green strictly for
+meaning, paired with a sign (+/-) for colour-blind viewers.
 
-## 7. Sound palette
+## 4. Type and on-screen text
 
-- **The sheet's foley**: key clicks for every typed character, a clack + low thump on Enter, a short tick per hop of the selected cell, one tiny sine blip per painted cell (pitch rising with progress), a ratchet click per opened column, a soft blip per landing cell (pitch by height), mouse clicks, a small pop for menus and results, a ding for a winning value. Drive all of it from the page's event list so each sound sits on its frame.
-- **Music**: office-pop instruments (kit, electric bass, piano stabs, marimba, xylophone, glockenspiel). Accelerate by thickening the pattern (half-time → four on the floor, sixteenth mallets), not by changing tempo.
-- **Silence** is a real cut of the music (foley may stay) right before a clue or a turn; the first sound after it should be a key moment.
-- Mix: voice compressed and about 10 dB over the music by RMS, music carved 300 Hz–4 kHz under speech, −14 LUFS, true peak ≤ −1 dB. Voice: a calm explainer.
+- Cell values: Inter Regular 24 px, numbers right-aligned with tabular figures, text left-aligned.
+- Formulas: DM Mono Regular 24 px in the formula bar and while typing in a cell, with cell references coloured to
+  match their precedent highlights.
+- Callouts: Inter SemiBold 40 px in a rounded label floating above the grid, pointing to a cell.
+- Subtitles: Inter Medium 32 px, bottom centre, on a white pill with a soft shadow.
 
-## 8. Native moves
+## 5. Motion
 
-- **Pull out from a formula cell.** Type in one cell, then zoom out until the sheet is a picture made of values. *Fits content like:* a budget that becomes a portrait of a city; survey answers that become a map; one sale among a year of sales.
-- **Conditional format sweep.** A rule fires and paints outward from one cell; the status bar counts. *Fits content like:* turning raw numbers into a heat map; flagging outliers; a season of temperatures.
-- **Hidden columns.** Letters skip in the header and a double line marks the fold; "Unhide" opens the columns, which show `#`, `##`, then values while they widen. *Fits content like:* a confounder; a missing cost; the fine print of a contract.
-- **Cells that move.** Cells lift and hop to new positions (rows first, then columns) to sort, filter or pivot; bars of cells grow as they land. *Fits content like:* a ranking that reshuffles; a cohort split by age; votes regrouped by region.
-- **A count drawn as cells.** A COUNTIF or SUM shown as a row of cells filled in proportion, not just a number. *Fits content like:* market share; a quota; "3 of 10 households".
-- **Reference boxes as pointers.** A formula's names colour boxes around ranges anywhere in the sheet. *Fits content like:* a weighted average; a dependency between two tables; where a total comes from.
-- **Merged cell as stage.** A range merges and expands into a title or end card; typing fills it. *Fits content like:* chapter titles; a verdict; a credit.
-- **`####` gag.** A column too narrow for its number shows hashes; widening it reveals the value. *Fits content like:* a number too big to believe; a surprise price; a hidden score.
+- Typing: characters appear at 18-24 per second with a caret; Enter commits with a 6-frame snapSettle pop (scale 1.0 to
+  1.06 to 1.0).
+- Recalculation ripple: dependent cells update in dependency order, 2-3 frames apart, each with a brief flash of the
+  accent at 30% that fades over 10 frames.
+- Fill handle drag: the selection border stretches down the column at constant speed; values appear cell by cell.
+- Chart rise: bars grow from zero in 8-12 frames each, staggered by 3 frames, overshoot 4% and settle.
+- Number count-ups only for the payoff cell.
+- Never moves: the gridlines and headers stay rigid; cells never wobble or rotate on their own.
 
-Our demo opens on a *pull out from a formula cell* into a *conditional format sweep*, uses *hidden columns* as its turn and *cells that move* as its climax, and ends on a colour scale flooding the sheet and a *merged cell as stage*. A new film opens and ends another way: an error value (`#DIV/0!`) filling the screen, an extreme far zoom on a finished picture pushing into one cell, a *`####` gag* as the turn, an ending where the sheet is filtered down to one row, or ctrl-Z rewinding the whole film to a blank sheet.
+## 6. Camera
 
-## 9. Pitfalls of the medium
+- One-take flythrough: the camera glides from cell to cell at a low angle above the grid plane, as if flying over a
+  city of cells.
+- Snap zoom into a single cell (8 frames) to read a formula, then pull back.
+- Tilt from top-down to a 35-degree perspective as a chart rises out of the range.
+- Long pull-back to show the whole sheet at the end, with the key cell highlighted.
 
-- **Grey mush when zoomed out**: values drawn at 3–5 px turn the picture to noise. Stop drawing values below ~6.5 px.
-- **Text unreadable at the zoom it is shown**: size merged-cell text for the zoom of its shot; a number the voice uses must be ≥ 26 px on screen.
-- **Wide-and-short compositions**: a sheet that is wider than tall forces a low zoom; add a meaningful row of cells (a count, a total) below, or crop to the part being discussed.
-- **Selection box drawn over the value**: a thick border on a small cell hides its content; select merged ranges for results, single cells only when zoomed in.
-- **Brand look-alike**: a green ribbon, a familiar grid font, a product name; keep the shell generic and drawn by hand.
-- **Moving cells smearing**: interpolated sub-cell positions read as sliding stickers; snap to whole cells.
-- **Too many formulas**: one formula per beat; a formula bar that changes every second is noise.
+## 7. Music
 
-## 10. Engine
+Narrated; the score is office pop at 118 bpm, bright and light under the voice. Marimba plays the main hook, xylophone
+answers in a counter-line, piano stabs on the offbeats, electric bass in syncopated eighths, a tight drum kit with
+closed hi-hats, and glockenspiel on each recalculation ripple. C major with a lift to D major for the payoff. Arc:
+small and plucky while typing, fuller on the fill-down, a drum fill and full chorus as the chart rises. Silence: one
+beat of nothing before the payoff number lands.
 
-All in `demo/index.html` (Canvas 2D, no dependencies):
+## 8. Sound
 
-- `layout(t)` builds column widths (hidden columns ease from 0) and prefix sums; `colX(i)`, `colXf(c)` map columns to world x.
-- `camera(t)` interpolates keys `{t, at: [col, row], z, e}` (log zoom, easing), keyed in column units so it follows a column reflow; `setup(t)` adds the scroll clamp. `XC(i)`, `YR(j)` are the world → screen functions.
-- `drawSheet` paints visible cells (data, conditional fills, background scale, flashes) and batches grid lines into two paths; `drawMerged` draws merged ranges via `mrect(key)`; `drawFlying` / `drawPivot` move and place data cells; `drawSelection`, `refBox` draw the hero and reference boxes; `drawHeaders`, `drawChrome` the shell; `drawSubs` the comment note.
-- `typedParts(key, t, a, b)` types a coloured formula; `addKeys` writes a key event per character into `window.EV` for the mix.
-- `demo/mix.py` reads `events.json` and places one sound per event; `demo/timeline.py` turns phrase durations into line starts, subtitle cues and the `.srt`.
+- Soft keyboard clicks while typing, -28 dB.
+- A tiny ratchet for the fill-handle drag, one tick per cell.
+- A light thump when the chart bars land.
+- A single bright ding on the payoff cell.
 
-Minimal example not in the demo: a monthly sales table; type `=MAX(B2:B13)` into a cell, Enter, then a banded colour scale from that cell outward (the demo's `bloomAt`) and pull out to a 12 × 31 calendar of daily sales.
+## 9. Signature moves
 
-## 11. Variation space
+- One typed number rippling through every dependent cell in order.
+- The fill handle dragging a formula down a column at speed.
+- Dependency arrows that show where a number comes from.
+- A chart rising physically out of the cells it is built from.
+- A low flythrough over the grid as if it were a landscape.
 
-The agent decides the structure, the data and its source, what one cell stands for, the shell's file and sheet names, the camera path, the pacing and the palette within the colour logic.
+## 10. Pitfalls
 
-- **Three structures**: a running total that builds a picture cell by cell (a household budget across a year); a sort that turns noise into a pattern (a hundred cities ordered by rainfall); two sheets compared side by side that disagree until one formula is fixed.
-- **Three openings**: a blinking caret in an empty sheet; an error value (`#DIV/0!`) filling the screen; extreme far zoom on a finished picture, pushing into one cell.
-- **Three endings**: the last Enter fills the last empty cell and the picture is complete; the sheet is filtered down to one row; ctrl-Z rewinds the whole film to a blank sheet in one second.
+- Copying the look of a real spreadsheet product (its green, its ribbon, its icons).
+- Too many cells filled with meaningless numbers; keep the sheet sparse.
+- Math that does not add up; the viewer will check.
+- Over-bouncy cells that make data feel silly.
+- Tiny text that cannot be read on a phone in 9:16.
 
----
+## 11. Building it
 
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/spreadsheet/DEMO.md). Read it after your treatment exists.
+- three.js with the grid as a plane textured by a canvas (redrawn when cells change), so the camera can fly and tilt;
+  bars as BoxGeometry with flat materials.
+- Keep a small dependency graph in code (cell -> formula -> dependents) and drive ripple timing from a topological
+  order.
+- Text sharpness: draw the canvas texture at 2x and update only dirty regions.
+- No external assets needed.
 
+## 12. Range
 
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `UI/CLICK` — search word "clicks"
-- `IMPACT/HIT` — search word "thump"
-- `FOLEY/MECHANICAL` — search word "ratchet"
-- `DESIGNED/CHIME` — search word "ding"
-
-**Motion profile**: camera rig `punchy` (kit `motion/motion_pro.js` `RIGS`); one-take UI flythrough or snap zoom; typical move 8–12 frames; default curve `snapSettle`, never linear; text reveal `rise` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: office pop: kit, electric bass, piano stabs, marimba, xylophone. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead marimba (GM 12), counter xylophone (GM 13), pad piano (GM 0), bass electric_bass (GM 33), sparkle glockenspiel (GM 9). Drums: none: the comping instruments keep time. Groove reference `future-pop`. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: A (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- Sample film: "What a Dripping Tap Costs" (30 s, narrated). In cell B2 someone types "12" drips per minute. The ripple
+  runs at 0.25 ml per drip: 4.32 litres per day, 1,577 litres per year, each cell flashing in turn as arrows draw
+  between them. The fill handle drags the formula down for ten flats in an invented building with different drip
+  rates, and the totals column fills. The grid tilts, a bar chart rises, one beat of silence, and the building total
+  lands in warm orange.
+- Data literacy lessons: how a formula chain works.
+- Finance and costs: budgets, savings, price changes rippling through.
+- Analytics explainers: from raw rows to a chart.
+- Planning films: what-if scenarios by changing one input.

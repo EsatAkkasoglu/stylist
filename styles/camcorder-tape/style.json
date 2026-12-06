@@ -1,0 +1,69 @@
+{
+  "slug": "camcorder-tape",
+  "name": "Camcorder Home Tape",
+  "category": "Film & Tape",
+  "pitch": "A family's 1990s birthday tape, date stamp and tracking errors intact, turns into a 70th-birthday tribute.",
+  "uses": [
+    "Birthdays and tributes",
+    "Memorials and family archives",
+    "Retro ads",
+    "Analog-horror teasers"
+  ],
+  "format": "narrated",
+  "needs_images": true,
+  "film": {
+    "title": "Every Birthday But His Own",
+    "logline": "A wobbly 1994 home tape of a young father filming his child's birthday rolls into the same garden today, where the grandchild films him blowing out 70 candles."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "FOLEY/MECHANICAL",
+        "query": "tape deck"
+      },
+      {
+        "role": "UI/CLICK",
+        "query": "button click"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "garden birds"
+      },
+      {
+        "role": "MISC",
+        "query": "tape hiss"
+      }
+    ],
+    "motion": {
+      "cuts": "handheld takes joined by tracking rolls",
+      "rig": "handheld",
+      "move_frames": [
+        6,
+        12
+      ],
+      "ease": "softLand",
+      "reveal": "wipe",
+      "mblur": false
+    },
+    "three_d": "none",
+    "score": {
+      "genre": "lofi-chill",
+      "band": {
+        "lead": "upright",
+        "counter": "guitar_nylon",
+        "pad": "cellos",
+        "bass": "contrabass_pizz",
+        "sparkle": "celesta"
+      },
+      "space": "small-room",
+      "key": "C",
+      "mode": "major"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: soft upright piano with slow pitch wobble (0.3 Hz, +-12 cents), felt-muted; no drums. About 76 BPM."
+  }
+}

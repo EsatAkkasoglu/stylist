@@ -1,145 +1,119 @@
-<!-- Stylist edition of lemo-opuscar `engraving` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Copperplate Engraving — Style Prompt
+# Copperplate Engraving
 
-> An intaglio plate that engraves itself: a burin cuts swelling lines into copper, a proof is pulled, and the figure builds up — outline, hatching, cross-hatching — until engraved lettering, magnified details and a hand-laid wash make a finished plate.
-> References (grammar only): 19th-century natural-history plates — Haeckel, Audubon, Westwood, the *Britannica* copperplates (centred subject, numbered roundels, roman title over an italic name, "del." / "sculp." credits, the plate mark); Hogarth and Doré for the burin line (hatching that follows the form, crossing only in half-tones); hand-coloured plates for washes laid after printing. Never copy a plate, pose, border or title.
+> A plate cut in swelling black lines prints onto cream paper, every shadow built from hatching, every part named by a letter in the margin.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-An **intaglio print**: the line is ink held in a groove a burin cut into copper. Three rules:
+The look of an intaglio print from an old natural-history atlas or technical encyclopaedia: lines cut into metal, inked,
+wiped and pressed into thick paper. Form comes only from line direction and spacing: parallel hatching follows the
+curve of a surface, cross-hatching darkens it, stipple models soft flesh. The single feeling: patient, authoritative
+wonder, as if the subject were being recorded for the first time.
 
-1. **Tone is made of lines, never of fills.** Light is bare paper; half-tone is one family of parallel lines; shadow a second family crossing it; the deepest dark a third, lozenge-making family. No grey fill anywhere in the ink.
-2. **Every line swells and tapers.** The burin enters fine, bites deeper mid-run and lifts out to a point. Lines thicken where the form turns from the light and vanish where it faces it; contours are cut in several runs and thin where runs hand over. A uniform-width line reads as a pen or vector drawing — never.
-3. **Colour comes afterwards, by hand**: transparent watercolour laid flat region by region over the finished black print, spilling past the lines, pooling at its edges, ink always on top. A film may stay monochrome long; colour arriving is an event.
+It is not woodcut (bold, chunky, white-line relief with big black areas) and not a pen-and-ink sketch (loose, uneven,
+hand-wobbled lines). Engraved lines are disciplined: they taper at both ends, swell in the middle and never scribble.
 
-Not a woodcut (black block, white gouges — `woodcut`), not a pen sketch (loose broken lines — `urban-sketch`), not an engineering drawing (`blueprint`), not a sepia filter.
+## 2. Materials and rendering
 
-## 2. Materials & rendering
+- Paper: cream laid paper with a faint chain-line pattern (vertical lines every 24 px, 2% darker) and fibre noise.
+- Plate mark: a rectangle pressed into the paper 40-60 px inside the frame edge, a slight bevel shading (1 px light on
+  top-left, 1 px dark on bottom-right) and a faint plate tone inside it (2% warmer).
+- Burin line: a stroke whose width follows a sine-like profile, 0.3 px at the ends to 2.2 px at the middle at 1080p.
+  Lines are long and smooth (cubic curves), never jittered.
+- Shading recipe: zone 1 parallel lines following the form contour, 6 px spacing; zone 2 a second set crossing at 30-45
+  degrees; zone 3 a third set or dot-and-lozenge fill; highlights left as bare paper.
+- Stipple: dots 0.8-1.6 px for soft surfaces, density mapped to tone.
+- Ink: slight plate-wipe tone and a 1 px ink spread (blur 0.4 px plus threshold) so lines look pressed, not vector-crisp.
+- Section cuts: a cut face shown with dense uniform 45-degree hatching, as on old technical plates.
 
-- **The sheet is the world**: 1920×1080 world units of laid paper (cream, ~`#f1e8d2`) with world-space texture (fibres, laid lines, sparse foxing) that zooms with the camera; a pressed, bevelled **plate mark** and a ruled border (rule + hairline) frame it.
-- **Ink** is one warm near-black (~`#1c1510`). Width ratios: outlines heaviest (swelling ×0.45–1.35), first hatching from a hair (~0.18 px) to ~2 px, crossing ~0.8×, third family ~0.6×, hair and stipple finest. Spacing is **relative to the figure** (~1/180 of its height, a little wider per later family) so small figures never go grey.
-- **Swell law** for every hatch line: width × (0.2 + 0.8·sin(πu)^0.7), tapered over its first and last ~22 %. Families switch on by tone thresholds (~0.14, ~0.5, ~0.75 on a 0–1 tone).
-- **One light direction** for the whole film (upper left by convention); heavier outlines away from it; tone fields come from the shape (pillow lighting, analytic spheres and cylinders), never from texture. **Occlusion** is geometric: lines stop at the shapes in front.
-- **Roundels**: double-ruled circle, ruled-machine ground with a white halo round the subject, content authored at a large radius and scaled in. **Leaders**: hairlines from a dot on the part to the rim, routed with clearance, a small italic figure number at the root.
-- **Hand colouring** multiplies over paper and under ink: a few px of spill, slight misregister, tide-line at the wet edge, low-frequency density lift, occasional backruns, granulation; each region blooms from where the brush touched.
-- **Copper** (when shown): polished warm metal, polishing hairlines, a soft reflected window; grooves = dark trough + bright burr toward the light. The **burin** (lozenge steel shaft, bevelled face, mushroom handle) is held low and turned ≤ 15° off the line so the fresh groove shows; **swarf** is a narrowing ribbon curling ahead of the point, one edge lit.
+## 3. Colour
 
-## 3. Colour logic
-
-- The print is two values, paper and ink; all tone is line density.
-- Colour is **transparent wash only**, in muted earth and mineral pigments, one stronger pigment at most. Never opaque, never on lettering, rules or paper outside the figure.
-- Reserve it: the whole subject at one moment, or only the part that matters — or none.
-- Example wash sets: an amber insect with blue-grey wings; a map with a sea-green coastal band on buff land; one madder-rose organ on an otherwise black anatomy plate.
-
-## 4. Type & subtitles
-
-- Lettering belongs to the plate: **roman capitals** (Bodoni Moda; title ~44–56 px, wide tracking; labels ~15–19 px), **italics** for scientific names (~20–24 px), **script** (Pinyon Script) for notes, fixed size, balanced over two lines, never shrunk.
-- Roman letters are **cut glyph by glyph**; script is **written** in one left-to-right stroke. Nothing fades in.
-- Subtitles: script on a deckled paper slip, bottom centre, ≤ 2 lines, never over a label. Hold ≥ max(1.8 s, speech + 0.6 s). An engraved note stays in frame chars ÷ 12 + 1 s from when it starts writing.
-
-## 5. Motion quality
-
-- **Cutting order is the animation**: outline → first hatching sweeping across each form → crossing → darks, hair, stipple. Strokes run at constant burin speed, many at once (a few for outlines, dozens for hatching).
-- A long single stroke may be followed by the camera; start it partly cut so no frame is empty. Keep a full build to a few seconds.
-- Roundels fly on an eased arc with a small lift, growing log-linearly to size. Colour blooms from one point with a ragged front and a wet rim that dries; regions staggered.
-- Nothing fades or slides like UI: lines are cut, text cut or written, colour blooms, sheets are pressed, peeled or laid down.
-
-## 6. Camera grammar
-
-The camera is a **loupe over a sheet**. A vocabulary, not a route. Opening and ending come from the topic.
-
-| Move | Expresses | Can serve |
+| Role | Hex | Use |
 |---|---|---|
-| Loupe following the burin tip | One point of attention; making | a first mark; a signature |
-| Log-zoom pull-out | The line was part of something larger | scale reveal; context |
-| Push to a part, ride with its roundel | Where → what, in one take | an invisible detail; a mechanism |
-| Tilt/pan along the sheet at reading zoom | Labels in order | a parts list; a coastline |
-| Pull back while something flies | Everything placed in relation | acceleration; summary |
-| Locked frame, or a ≤ 2 % breathing push | The plate as document | reading time; colour moving |
-| Raking view across the copper | The groove as depth | the cost of craft |
-| Cut from mirrored copper to true proof | Reversal | a hidden truth; before/after |
+| Paper | #EFE6D2 | the sheet |
+| Plate tone | #E6DBC2 | inside the plate mark |
+| Ink | #1C1A17 | all lines |
+| Sepia ink | #4A3624 | alternate printing, older plates |
+| Hand colour wash | #8FA3A0 | optional watercolour tint, verdigris |
+| Hand colour warm | #C28A5A | optional tint, ochre |
+| Foxing | #C9A97A | small age spots, sparse |
 
-Framing: subject inside the plate mark, labels and roundels in the margins; order details so push-ins never crop a note early. Transitions from printmaking only (proof pulled, tissue guard laid over, region burnished out and re-cut, new sheet on the bed); no dissolves or wipes.
+Rules: line work is always monochrome; hand-colouring is a flat translucent wash laid after the print, slightly out of
+register with the lines (2-4 px), and never more than two wash colours in a plate.
 
-## 7. Sound palette
+## 4. Type and on-screen text
 
-- **Foley by material**: paper (peel crackle, slip tapped down, tissue rustle); press (roller rumble, thump); copper and steel (high band-passed burin hiss with chatter and faint plate ring, swarf pings, a tick on lift, circular scribe, burnishing rub); ink and water (pen scratch, ticks for cut letters, a water plip and wet brush swish). Hatching = micro-scratches denser each pass.
-- **Room**: a quiet workroom (faint clock), paper room once the print exists.
-- **Instruments** (choose): harpsichord, string quartet, solo cello or viola da gamba, lute, chamber organ, glass harmonica for a cold subject. Plucked and dry while lines are cut; bowed or sustained only when something soft arrives; tiny tings for a scribed ring, a low pluck on landing.
-- **Silence** is real: cut room tone too, keep at most one small sound.
-- **Mix**: melody an octave above the voice, music ~half under speech, −14 LUFS. Voice: a quiet curator or naturalist.
+- Plate title above the image: IM Fell English small caps, 40 px, centred, letter-spaced 0.1 em ("PLATE XII.").
+- Caption below the plate mark: IM Fell English italic, 30 px, centred.
+- Key letters on the image (A, B, C...) in IM Fell English roman 26 px, placed beside thin leader lines.
+- A key table in the margin lists letters and names in two columns; it builds one row per narration line.
+- Subtitles: IM Fell English 32 px in ink colour on the paper margin below the caption, never over the image.
 
-## 8. Native moves
+## 5. Motion
 
-A menu: use the ones your story needs.
+- The plate is cut on screen: lines appear one at a time along their length, contour first, then hatching zones from
+  light to dark, at 400-700 px/s, each line easing in at its thin end and out at its thin end.
+- A hatching zone fills as a sweep of parallel lines, 2-3 frames apart, like a burin working across.
+- The print moment: an ink roll darkens the whole plate in a 10-frame pass, then the paper "lifts" (a 12-frame slide
+  up with snapSettle) revealing the clean print beneath.
+- Registration jumps: between plates the sheet slides 10-14 frames and the next plate lands with a 2-frame settle.
+- Labels and leaders rise into place 8 frames after their part is finished.
+- Never moves: the plate mark and the paper grain; the printed image itself never deforms or animates organically.
 
-- **The cut.** Burin mid-stroke, swarf rising, nothing else. *Fits:* the first line of a treaty; a watchmaker's scribe; a coast being charted.
-- **The three passes.** Form gains volume pass by pass. *Fits:* a building from its plan; a portrait emerging; a skill improving.
-- **Magnification roundel.** Ring scribed, burnished, re-cut larger, flown to a margin with a leader, label cut on landing. *Fits:* a gear in a clock; a pollen grain; a harbour inset on a chart.
-- **The proof.** Sheet peels off; mirrored copper becomes true paper. *Fits:* a secret out; a draft made final; a coin's die and strike.
-- **States of the plate.** A region burnished out and re-cut. *Fits:* a border redrawn; before/after; a design revision.
-- **Hand colouring.** Washes bloom after the print. *Fits:* one organ lit; a flag on a historical map; a ripening fruit.
-- **Natural size.** A tiny true-scale figure beside the engraving. *Fits:* a seed by its tree; a chip by its circuit; a stamp by its enlargement.
-- **The finished plate.** Every label and credit, locked. *Fits:* a museum label; a frontispiece; a certificate.
+## 6. Camera
 
-## 9. Pitfalls of the medium
+- A flat, frontal, locked view of the whole sheet as the establishing shot.
+- Slow slide across the plate (no rotation) to follow the order of cutting, 20-30% zoom.
+- Magnifier move: a circular loupe region at 3x drifts over hatching to show the line craft.
+- Pull back from a key letter to the full plate when a part is named.
+- Cut on a registration jump from one plate to the next, never a dissolve.
 
-- Uniform width reads as pen → swell hatches, pinch contours between runs (`hatch({swell})`, `outline({run, pinch})`), keep wMin hair-fine.
-- Overlaps without occlusion → pass occluders as `excl` (subtracted ring by ring; even-odd would cancel overlaps).
-- Outline-only parts beside a hatched body → hatch along each part's axis, a dark at every joint.
-- Burin along the cut hides the groove; big skew looks like poking → ≤ 15°. Regular swarf helix reads as a spring → vary winding, twist, light one edge.
-- Reflections over grooves wash them out → copper light first. Roundels authored small freeze sub-pixel → author large, scale in. Leaders hugging the subject read as crossing it → clearance.
-- A long early stroke never draws → the ink's early exit must look ahead by the longest stroke.
-- A push-in cropping a fresh note breaks the reading rule → put consecutive details on one side.
-- Scientific names: TTS may manage, ASR won't → give the checker a plain spelling.
+## 7. Music
 
-## 10. Engine
+Narrated; the score is a baroque motor at 96-104 bpm in G minor, low under the voice. Harpsichord carries steady
+sixteenth-note figures, a solo cello sings the theme, a single violin answers in imitation, pizzicato contrabass walks
+the bass line, and a glass harmonic tone marks each finished plate. Dry and plucked while lines are being cut; the
+cello sustains only when the print is revealed. Silence: the harpsichord stops on the ink roll, and the cello enters on
+the lift.
 
-`demo/engine/`: `burin.js` (`B.Ink` ordered stroke store + `schedule`, `B.hatch`, `B.engraveTone`, `B.contourHatch`, `B.outline`/`B.stroke`, `B.stipple`, `B.fur`, tone fields), `plate.js` (`drawSheet`, `engraveText`, `writeScript`, `roundelFrame`), `wash.js` (`Wash`), `copper.js` (copper, burin, swarf), `index.js` (`engraveShape(svgPath, {at, light, spacing, style})`: any SVG shape → engraved figure). `demo/example/index.html` engraves and colours a four-pointed spark in ~20 lines; code and function table in DEMO.md "Engine reference".
+## 8. Sound
 
-## 11. Variation space
+- Burin: a fine metallic scrape per line, very quiet (-34 dB), pitch varying with line length.
+- Ink roller: a soft tacky roll across the plate.
+- Press and paper: a low creak, then a paper peel on the lift, -24 dB.
+- Plate change: a light paper slide and a small tick as the sheet registers.
 
-You decide subject, details, order, opening, ending, camera path, colour, pacing and music. Use cases are **grammar for the order and duration of information**; build your own timeline from the user's facts.
+## 9. Signature moves
 
-| Use case | Information order | Hold per layer | Length |
-|---|---|---|---|
-| **Museum label / case screen** | title + scientific name → detail + term + note (×N) → where to see it | title ≥ 2.2 s; note ≥ chars/12 + 1 s; final ≥ 4 s | 30–40 s |
-| **"One minute on …"** | question → name → 2–3 facts → one number → follow prompt | number ≥ 2.5 s alone | 35–60 s |
-| **Textbook figure** | figure → parts labelled one by one → caption | label ≥ chars/12 + 1 s | 20–45 s |
-| **Craft heritage** | object → 2–3 craft details → maker / edition | as above | 30–45 s |
-| **Map / site plan** | place → insets → legend → visiting info | inset ≥ 3 s; legend ≥ 4 s | 30–45 s |
+- A surface turning round as hatching lines curve around its form.
+- The ink-and-lift reveal, where the cut plate becomes a print.
+- A section cut that opens an object to show its inside in dense hatching.
+- Lettered parts and a margin key that build with the narration.
+- A loupe pass showing the swell and taper of single engraved lines.
 
-All far from our demo:
+## 10. Pitfalls
 
-- Structures: **states of one plate** (one view re-cut three times as a place changes); **a book of plates** (four small plates turned like pages, one fact each, no roundels); **a dissection** (parts labelled in teaching order, colour only on the part taught).
-- Openings: **the finished proof burnished back** to its first line; **on paper at 1×** (title cut first, figure grows below); **raking light over blank copper** as the design is traced.
-- Endings: **plate beside its proof**; **the natural-size figure** held alone; **a blank new sheet** laid on the stack.
+- Uniform-width vector strokes; without the swell it reads as clip art.
+- Grey fills or soft gradients instead of line tone.
+- Scribbly or jittered lines that make it look like a sketch.
+- Too much ageing (heavy foxing, torn edges) that turns it into a fake antique.
+- Hand-colour washes that sit exactly inside the lines like a colouring book.
 
-Swapping `demo/content.json` and rebuilding is a technical check that the engine re-flows, not a way to make a film.
+## 11. Building it
 
----
+- 2D canvas: generate hatching procedurally by sampling a tone map and a direction field (curvature or a hand-authored
+  flow field) and tracing streamlines; draw each as a polygon with the swelling width profile.
+- Store each line with a start time so the cutting order can be animated; batch into Path2D objects per zone.
+- Paper and plate mark are procedural; foxing is a few low-alpha noise blobs.
+- For complex subjects, model a simple shape in three.js only to bake a normal and depth map, then hatch from it in 2D.
+- Public-domain plate scans may be used as reference for line rhythm only, never traced.
 
-How our demo was made (story, shots, score, end card, build, content fields): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/engraving/DEMO.md). Read it after your treatment exists.
+## 12. Range
 
-
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `FOLEY/PAPER` — search word "paper"
-- `IMPACT/HIT` — search word "thump"
-- `UI/CLICK` — search word "tick"
-
-**Motion profile**: camera rig `editorial` (kit `motion/motion_pro.js` `RIGS`); print-registration jumps with a slide; typical move 10–14 frames; default curve `snapSettle`, never linear; text reveal `rise` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: harpsichord, string quartet, solo cello; plucked and dry while lines are cut. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead cellos (GM 42), counter violin (GM 40), pad harpsichord (GM 6), bass contrabass_pizz (GM 32), sparkle glass (GM 92). Drums: none: the comping instruments keep time. Groove reference `baroque-motor`. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: none (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- Sample film: "Plate XII: The Lantern Squid" (32 s, narrated). On a bare cream sheet the burin cuts the outline of an
+  invented deep-sea squid, then its mantle turns round under curving hatch lines and its eye fills with stipple. The ink
+  roll and the lift reveal the print. A section cut opens the light organ in dense hatching; letters A, B, C appear with
+  leaders as the narrator names lens, reflector and ink sac, and the margin key builds row by row.
+- Museum labels: one object per plate, lettered and keyed.
+- Science explainers: anatomy, botany, geology cross-sections.
+- Brand heritage: the founding workshop or first product engraved as a plate.
+- Instruments and machines: cutaway plates of how a mechanism works.

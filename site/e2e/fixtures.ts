@@ -1,5 +1,6 @@
 // Shared e2e fixture: every test fails if the page logged a console error or threw, unless the test allows that
 // message (only the /mcp failure tests do). Plus small helpers that read the UI the way a user does.
+import { readFileSync } from "node:fs";
 import { test as base, expect, type Page } from "@playwright/test";
 
 type Fixtures = { allowConsole: RegExp | null; consoleGuard: void };
@@ -25,6 +26,12 @@ export const VIEWS = [
   { name: /^Kit/, hash: "#kit" },
   { name: /^Bağlan/, hash: "#connect" },
 ] as const;
+
+/** the catalogue size, from the recorded list_styles answer (re-recorded by scripts/snapshot.mjs with the server) */
+const recorded = JSON.parse(readFileSync(new URL("../src/mcp/fixtures.json", import.meta.url), "utf8")) as { calls: { name: string; args: object; result: { content: { text: string }[] } }[] };
+export const STYLE_COUNT: number = JSON.parse(recorded.calls.find(c => c.name === "list_styles" && !Object.keys(c.args).length)!.result.content[0]!.text).length;
+/** the catalogue toolbar's live count with nothing filtered */
+export const ALL_STYLES = `${STYLE_COUNT} / ${STYLE_COUNT} stil`;
 
 export const rail = (page: Page) => page.getByRole("navigation", { name: "Çalışma alanı görünümleri" });
 

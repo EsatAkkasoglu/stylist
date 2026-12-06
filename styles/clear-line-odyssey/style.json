@@ -1,0 +1,68 @@
+{
+  "slug": "clear-line-odyssey",
+  "name": "Clear-Line Desert Odyssey",
+  "category": "Cartoons",
+  "pitch": "Two travellers ride a six-legged walking machine across a pastel desert of giant fossils, all drawn in one even ink line.",
+  "uses": [
+    "World-building films",
+    "Travel and adventure brands",
+    "Game art reveals",
+    "Album visuals"
+  ],
+  "format": "art",
+  "needs_images": false,
+  "film": {
+    "title": "The Rib Dunes",
+    "logline": "A long pan follows two coated travellers on their six-legged walker over dunes shaped like rib cages, a flat wall of sand rises and they shelter under a giant fossil skull, and the storm clears to reveal pale towers beneath a flat pink sky with two moons."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "AMBIENCE",
+        "query": "wind"
+      },
+      {
+        "role": "FOLEY/MECHANICAL",
+        "query": "mechanical"
+      },
+      {
+        "role": "DESIGNED/RISER",
+        "query": "drone"
+      },
+      {
+        "role": "IMPACT/HIT",
+        "query": "thud"
+      }
+    ],
+    "motion": {
+      "cuts": "long parallax pans, slow builds",
+      "rig": "calm",
+      "move_frames": [
+        16,
+        24
+      ],
+      "ease": "softLand",
+      "reveal": "track",
+      "mblur": false
+    },
+    "three_d": "none",
+    "score": {
+      "genre": "ambient-wonder",
+      "band": {
+        "lead": "electric_guitar",
+        "counter": "vibraphone",
+        "pad": "organ",
+        "pulse": "piano",
+        "bass": "electric_bass",
+        "sparkle": "glockenspiel"
+      },
+      "space": "vintage-hall"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: slide guitar, soft electric-piano-like chords and wind pads, D Mixolydian, 7/8 (2+2+3) at 88 bpm, wonder."
+  }
+}

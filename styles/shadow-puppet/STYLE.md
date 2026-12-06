@@ -1,146 +1,128 @@
-<!-- Stylist edition of lemo-opuscar `shadow-puppet` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Shadow Puppetry — Style Prompt
+# Shadow Puppetry
 
-> Chinese shadow theatre: translucent dyed-hide puppets, carved like lace, pressed against a cotton screen and lit from behind by oil lamps.
-> References (grammar only): Lotte Reiniger's *The Adventures of Prince Achmed* (1926) for profile acting and lace-like scenery; Shaanxi / Huayin shadow theatre for carving, colour and gong-and-drum rhythm. Never reproduce a specific historical puppet, melody or recording, and never name them in the film.
+> Carved, dyed-hide figures on rods glow through a lamp-lit cloth screen, trembling with the hands that hold them as
+> drums and a bowed string tell an old tale.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-A white cloth screen; behind it, flat puppets cut from **translucent dyed hide**, lit by an **oil lamp**. Colour arrives *by transmitted light*: dyes glow like stained glass, carved holes shine brightest, overlaps go darker. Puppets are jointed with **visible thread rivets** and moved by **thin rods** (neck and hands) that show as soft grey lines just off the screen. It is live theatre, not stop-motion: the screen **flickers with the lamp**, puppets **tremble in the hand**, loose parts **swing on their rivets**.
+A live performance in a dark room: a translucent cloth lit from behind by oil lamps, and figures cut from thin
+dyed hide pressed against it, so their colours glow and their carved holes shine. The puppeteers' hands are felt in
+every tremor. The feeling is warm, intimate and old: a story told for a gathered audience at night. It is not a flat
+black silhouette animation (these figures are coloured, translucent and lace-carved) and not a paper-cut window
+picture (the pieces move on rods, swing at joints and are lit by flickering flame). Respect the craft: show its
+techniques, never caricature any people.
 
-Not a black silhouette film (colour is the second protagonist), not paper-cut (the light comes *through*), not stained glass (no lead lines; pieces move and overlap), not flat vector cut-out animation.
+## 2. Materials and rendering
 
-## 2. Materials & rendering
+- The screen: a cloth plane lit from behind by 2-6 point lamps; brightness falls off toward the edges (radial, warm),
+  with a faint weave texture (fine crosshatch at 4 %).
+- Figures: thin hide, translucent. Render each piece as a colour layer (dyed areas at 70-85 % opacity) with carved
+  holes (alpha 0, so the lamp shows through bright) and a dark outline where the hide is thick.
+- Overlapping pieces darken (multiply); pieces pressed flat are sharp; a piece pulled toward the lamp grows and blurs
+  (scale 1 -> 1.6, blur 0 -> 18 px).
+- Lace carving: patterns of small repeated cuts (dots, crescents, petals) along robes, clouds and borders.
+- Joints: limbs are separate pieces pinned at shoulders, elbows, hips and knees; rods are thin dark lines reaching
+  down out of frame.
+- Lamp flicker: each lamp's intensity = 1 + 0.06*noise(t*3), coloured warm.
+- Mode B: the theatre in 3D (screen, frame, front pillars, audience heads) for the opening and closing shots.
 
-**Rendering model.** Per pixel: `image = tonemap( lampLight × hideTransmission × clothTexture )`.
-- `hideTransmission`: a 2D canvas that starts **white**; every piece is drawn with `multiply`. Holes stay white, overlaps darken by themselves.
-- `lampLight`: per lamp a broad lobe plus a tight hotspot (~6 : 1), each flickering independently (a few % of ~7 Hz value noise plus a faster sine). Warm light, never white.
-- `tonemap = 1 − exp(−hdr)`, exposure ∝ `1/√(lamps lit)`: more lamps bleach the frame but keep it readable. Lamp count is a dial the story can turn.
-- **Cloth**: procedural weave (sin × sin, noise-warped), fibre speckle, low-frequency density blotches, darker edges at the frame. **Post**: warm-tinted bloom, a **warm vignette** (toward brown, never grey), slight saturation, soft S-curve, light grain; heat haze only when the story burns.
+## 3. Colour
 
-**Hide and carving.** Multiply a tileable hide texture (mottling, fibres, specks) into each piece and restore its alpha with `destination-in` so holes survive. **Carving is density**: leave thin strips, cut out most of the area. Cut vocabulary: crescent rows (scales, tiles), diamond lattice, coin holes (round hole, square of hide inside), cloud collars and scrolls, tapered slits (cracks, rain, fur), strata along a ridge, leaf holes in a canopy. A dark carved outline (1.5–2.4 px) on every region. With `destination-out`, set `fillStyle = '#000'` first: fill alpha decides how much is cut.
+| Role | Hex |
+|---|---|
+| Room dark | `#120A06` |
+| Lit cloth centre | `#F3C77A` |
+| Cloth edge falloff | `#B8742E` |
+| Hide red | `#B3261E` |
+| Hide green | `#2F7A4E` |
+| Hide indigo | `#2B4A8C` |
+| Hide amber | `#D98C2B` |
+| Thick outline | `#1A0F08` |
 
-**Figures are jointed puppets**: 8–12 pieces, head ~1.2× natural with large headwear, sleeves in a different dye from the torso, round joint lobes with a rivet (dark ring + pale knot), arms by 2-bone IK from hand targets, held objects as separate pieces on the hand line. Sympathetic figures have *open-cut faces* (features as thin strips around a hole); antagonists solid faces.
+Rules: all colour is transmitted light, so it is warm-shifted. More lamps = brighter, whiter cloth; fewer = deeper
+orange. Pure white only in carved holes over the hottest lamp.
 
-**Scenery** is carved set pieces on mostly empty lit cloth: one lace piece per element, a narrow carved ground strip, separate liftable strips for water or sky. Fire, smoke and moving water are carved pieces on rods, swapped and shaken, never particles.
+## 4. Type and on-screen text
 
-**Stage and backstage.** A lacquered frame (lintel, pillars, warm spill on its inner edges), optional blurred audience heads. Backstage = the same transmission canvas with the camera mirrored (`x → −x`), dark wood around, hanging lamps (additive flame glow; snuffed ones trailing dark smoke), hands and sleeves as **silhouettes with a warm rim** (mask minus mask shifted away from the light), rods sharp.
+- Subtitles belong to the theatre: a storyteller's placard (a narrow dark-lacquer board with a thin gold line), cream
+  Cormorant Garamond 600, 40-50 px, sliding in from the side. Hold at least 1.8 s.
+- Titles are puppets: dark hide plaques with letters cut out so the words glow, carried on rods, pressed on to enter
+  and lifted off to exit.
 
-## 3. Colour logic
+## 5. Motion
 
-- All colour is **transmitted**: a dye filters warm lamplight, so nothing is brighter than the lamp and every hue leans warm.
-- 3–5 saturated dyes + **raw hide** (the neutral) + **ink** (outlines, hair, boots). Holes are the brightest value.
-- Overlap is darkness: plan which pieces cross.
-- Brightness comes from the number of lamps, not grading. Night is fewer lamps, never added blue.
-- Thin things that must read (strings, shafts, text) are dark: pale pieces vanish on a bright cloth.
-- Example sets: *court* (vermilion, ochre, malachite); *river* (indigo, jade, one ochre); *harvest* (flame orange, gold, one green).
+- 24 fps continuous for puppets and camera; swapped effect pieces (fire, water) step at 12 fps.
+- Hand tremor on every puppet: a few px and ~0.02 rad of low-frequency noise, stronger under tension.
+- The body glides with the main rod; limbs, plumes and tassels are damped pendulums driven by body acceleration
+  (pre-simulated at a fixed rate for determinism).
+- Performance phrasing: shuffling run, hop, crouch, freeze pose on a percussion accent (~1 s, only loose parts
+  quiver), then a head turn.
+- Pieces enter by pressing onto the cloth (blurred and large to sharp) and exit by lifting off.
 
-## 4. Type & subtitles
+## 6. Camera
 
-- Subtitles belong to the theatre: a **storyteller's placard** (narrow dark-lacquer board, thin gold line, small carved seal), a label on a rod, or letters carved into hide. Classical OFL serif (e.g. Cormorant Garamond 600), 40–50 px, cream on dark, short slide in. Hold ≥ max(1.8 s, speech + 0.6 s).
-- **Titles are puppets**: dark hide plaques with letters cut out (`fillText` + `destination-out`, so words glow), a carved border, carried on rods, pressed on to enter, lifted off to exit.
+- Audience seat (whole stage, heads below): "this is a show".
+- Push through the frame onto the cloth: entering the tale.
+- Lateral pan across a wide cloth: a journey.
+- Follow a puppet with a slight zoom.
+- Crash zoom of a few frames on a drum hit: the drum becomes the camera.
+- Tilt from ground strip to the top of the cloth: height, heaven and earth.
+- Truck round to the back: lamp, hands and rods revealed.
+- Pull back from the cloth into the dark room: the tale ends for the night.
+- Transitions: lamps dimming, a blurred pillar wiping the foreground, a piece lifting off in light, a flash to warm
+  white; never a generic crossfade.
 
-## 5. Motion quality
+## 7. Music
 
-- **24 fps continuous** for puppets and camera; only swapped effect pieces (fire, water) step at 12 fps.
-- **Hand tremor** on every puppet (a few px, ~0.02 rad, low-frequency), stronger under tension.
-- Body glides with the main rod; **legs, plumes, tassels are simulated** (damped pendulums / spring chains driven by body acceleration, pre-simulated at a fixed rate for determinism).
-- Operatic phrasing: shuffling run → hop → crouch → **freeze pose on a percussion accent** (~1 s, only loose parts quiver) → head turn.
-- Faces never change; attitude = head angle + body tilt (up = resolve, down = sorrow).
-- **Press on / lift off**: arrivals come large and blurred onto the cloth and snap sharp (~0.5 s); exits grow, blur and fade (~1 s).
-- A new lamp flares with overshoot; a snuffed lamp gutters with fast flicker.
-- Never moves: the cloth, the frame. Nothing morphs: pieces rotate on rivets, slide on rods, or are swapped.
+Narrated folk tale with an East Asian theatre ensemble, percussion first. A barrel drum and wooden clapper set entrances
+and freezes; small gongs mark scene changes; a bowed two-string fiddle (erhu voice) carries the melody in a pentatonic
+mode on D; a plucked lute (pipa voice) tremolos under tension. Free tempo in recitative passages, 72 bpm when the
+figures travel, doubling to 144 in the climb. Silence under the most important line. No piano, no orchestral strings.
 
-## 6. Camera grammar
+## 8. Sound
 
-A vocabulary, not a route. Opening and ending come from the topic.
+Soft hide rustle when pieces move, a hit for freezes and landings, a low room tone with lamp crackle. The narrator is
+close and warm; effects sit at -24 LUFS beneath the voice.
 
-| Move | Expresses | Can serve |
-|---|---|---|
-| Audience seat (whole stage, heads below) | "This is a show" | a legend; a lesson; a framed memory |
-| Push through the frame onto the cloth | Entering the tale | a story within a story; focus |
-| Lateral pan across a wide cloth | Extent, a place laid out | a journey; a disaster's reach; a procession |
-| Follow a puppet, slight zoom | Being with one figure | a pursuit; a working day |
-| **Crash zoom** of a few frames on a percussion hit | The drum becomes the camera | an entrance; a pose; a reveal |
-| Whip pan along a moving piece | Cause to effect | a message sent; a strike |
-| **Locked wide** | Every step of a change is seen | counting; repetition; stages |
-| Medium-close, empty cloth between two pieces | Distance, hesitation | a choice; a parting |
-| Close on a carved detail | Craft as meaning | a vow; a tool; a clue |
-| Tilt from ground strip to top of cloth | Height, hierarchy | a tower; heaven and earth |
-| Truck round to the back (mirror view) | The trick revealed | behind the scenes; who pulls the strings |
-| Pull back from cloth into the dark room | The tale becomes an object | aftermath; a story ending for the night |
+## 9. Signature moves
 
-Puppets in profile; most of the cloth stays empty. When zoomed in, clamp the camera to the screen rectangle (no black bars); push on frame centre unless diving into a lamp. Transitions: lamps dimming, a blurred foreground pillar wipe, a piece lifting off in light, a flash to warm white; never a generic crossfade or digital wipe.
+- The light is the world: lamp count drives heat and colour of the whole screen.
+- Off the screen is big and blurry: a piece pulled toward the lamp grows and blurs, then snaps sharp.
+- Carved and translucent: holes glow, overlaps darken.
+- Piece swap: one carved piece on a rod replaced by another (seasons, states).
+- Strip lift-off: a band of scenery lifted to reveal another.
+- Go behind the screen: lamp, hands and rods.
 
-## 7. Sound palette
+## 10. Pitfalls
 
-- **Percussion first, not piano and strings** (gong-and-drum pattern thinking, 锣鼓经): low barrel drum, hard high clapper drum (woodblock), cymbals, small gong with rising pitch ("tai"), big gong with falling pitch ("kuang"); also a bamboo clapper board, pellet drum, sanxian pluck, a bamboo flute for quiet.
-- **Bowed and reed voices**: a bright nasal fiddle (erhu-like: pitched up, nasal formant, pitch-curve resampling for slides and vibrato), plain pentatonic (**huan-yin**) or sorrowful microtonal (**ku-yin**: raised 4th, lowered 7th); a shrill suona-like reed (oboe + 1.2–3 kHz formant + saturation) at most once.
-- **Techniques, as options**: a single tap inside a silence; one big gong per decisive hit; a heartbeat drum under dread; accelerating rolls into an entrance; one hit per visual step; a gong scrape to change space; a hard stop (≤ 30 ms, tails included).
-- **Silence**: hard-cut the whole bed; at most one sound inside (a breath, a tap, a sizzle).
-- **Foley follows the materials**: wooden clapper (醒木), match strike, lamp "fwoomp" and "pfft" + sizzle, rod taps on cloth, dry leather flaps on lift-off, leather steps, creaks of hide and wood props, leather thwacks, cloth rustle, backstage room tone.
-- **Voice**: a storyteller, few short lines, small-theatre reverb; music ducked ~12 dB, foley ~4 dB, voice ≥ 12 dB above the bed; −14 LUFS; check each line with whisper alone and on the final mix.
+- Pure black silhouettes; the hide is coloured and translucent.
+- Smooth, weightless motion; there must be tremor and swing.
+- Even, flat lighting; the lamps flicker and fall off.
+- Borrowed characters from a known epic, or stereotyped faces; invent the tale and design figures with dignity.
+- Digital wipes and crossfades.
 
-## 8. Native moves
+## 11. Building it
 
-A menu: use the ones your story needs; put the strongest at the peak.
+three.js for the theatre (mode B) and a 2D canvas or shader for the cloth. Each puppet is a hierarchy of textured
+quads (procedurally generated hide shapes with carved-hole masks) on pivots. The cloth shader sums lamp contributions,
+applies falloff and weave, and multiplies translucent layers. Depth from cloth drives blur and scale. Secondary motion
+is a fixed-step pendulum simulation precomputed per frame. No external assets.
 
-- **The light is the world.** Lamp count drives heat and colour. *Fits content like:* city lights spreading at night; a fever rising and falling; servers switching on one by one.
-- **Off the screen = big and blurry.** A piece pulled toward the lamp grows and blurs. *Fits content like:* a rumour growing; a memory fading; a deadline pressing onto the cloth and snapping sharp.
-- **Go behind the screen.** Lamp, hands, rods. *Fits content like:* how a product is really made; who controls a market; a teacher revealing the method.
-- **Carved and translucent.** Holes glow, overlaps darken, open faces vs solid. *Fits content like:* an x-ray of a system; good and bad actors in a fable; layers of a city.
-- **Hand-held.** Tremor and swinging parts. *Fits content like:* a nervous interview; a tightrope; a toddler's first steps.
-- **Piece swap.** One carved piece on a rod replaced by another. *Fits content like:* seasons; a machine's states; weather over a harvest.
-- **Strip lift-off.** A band of scenery lifted to reveal another. *Fits content like:* geological layers; before/after a flood; an old town under a new one.
+Demo shot list, The Girl Who Borrowed the Rain (36 s, narrated, original tale):
+0-5 s: audience seat; heads below; two lamps light the cloth orange; push through onto the screen.
+5-11 s: a dry village strip: cracked-field pieces, a wilting tree; a girl figure with a lantern shuffles in, freezes on
+a drum hit. Placard: "No rain had come for a hundred days."
+11-18 s: tilt up the cloth as she climbs a carved cloud ladder; tempo doubles; lute tremolo.
+18-25 s: the cloud palace: a lace-carved gate; the Keeper of Clouds, tall and indigo; she offers her lantern; he hands
+her a jar, which is pressed onto the cloth from the blur.
+25-31 s: strip lift-off: the dry village lifts away to reveal the same village green; rain pieces step at 12 fps.
+31-36 s: lamps multiply from two to six, the cloth turns gold; truck round to the back: hands, rods, lamps; pull back
+into the dark room.
 
-## 9. Pitfalls of the medium
+## 12. Range
 
-- Flat clip-art look → hide texture, denser openwork, deeper dyes, carved outlines everywhere.
-- Figures unreadable in profile → bigger head, fuller lower body, collar piece, contrasting sleeves.
-- Radiating shapes read as saw blades or petals → flame tongues with a fat base, belly and hooked tip, alternating curl.
-- Grey corners when overexposed → warm vignette.
-- Thin pale pieces vanish → make them dark.
-- Mirror view flips pieces when rotation uses the x scale for both axes → x scale for x, y scale for y.
-- Smoke with `lighter` is invisible on bright cloth → dark wisps, warm additive only near a lamp.
-- Push-in centred on an edge lamp shoves figures out → push on frame centre.
-- Beds leaking into a silence → hard-cut them.
-- Headless screenshots time out under GPU load → retry.
-
-## 10. Engine
-
-In `demo/`: `carve.js` (piece sprites, `cut` / `cutLine` / `cutTaper`, pattern library, hide texture, rivets), `gl.js` (WebGL2 compositor: lamp field × transmission × cloth, mirror, bloom, haze, warm fade), `stage.js` (frame, audience, pillar wipe, cut-letter plaques), `backstage.js` (rim-lit silhouettes, flame, smoke), `hud.js` (placard), `scenery.js` (landscape pieces, ground strip, fire), plus the jointed rig with IK and pendulum parts; `?test=model|frame|hands` draws sheets from the real engine. A first test unlike the demo: carve a lantern-seller with a lattice basket, press it onto one lamp, light three more and watch the frame bleach.
-
-## 11. Variation space
-
-You decide the story, the figures (or none), what the lamp means, what leaves the screen, the opening, the ending, the camera path, the dyes and the pacing. All far from our demo:
-
-- Structures: **a procession** (one long pan; each figure adds a dye until the cloth is a full street); **two puppeteers** (rival hands argue through their puppets; backstage shows who is winning); **a workshop** (a puppet is carved, dyed and riveted on the cloth, then performs its own making).
-- Openings: **backstage first** (rim-lit hands and rods before the front); **one hole of light** (the screen all dark hide; one carved hole glows and widens); **mid-show** (the camera finds a performance already in full percussion).
-- Endings: **the lamp is carried away** (the cloth darkens from one side); **the puppets rest** (lifted off one by one, laid flat on a dim table); **the audience leaves** (the heads stand and go, the cloth still glowing).
-
----
-
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/shadow-puppet/DEMO.md). Read it after your treatment exists.
-
-
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `IMPACT/HIT` — search word "hit"
-- `FOLEY/PAPER` — search word "rustle"
-- `AMBIENCE` — search word "room"
-
-**Motion profile**: camera rig `calm` (kit `motion/motion_pro.js` `RIGS`); slow, staged, push-through; typical move 16–24 frames; default curve `softLand`, never linear; text reveal `focus` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: percussion first: barrel drum, clapper, gongs; erhu line. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead erhu (GM 110), pulse pluck:pipa (GM 107). Drums: taiko (GM 116). Groove reference `east-asian`; never piano, violins, cellos. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: B (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- Myth and folklore: any origin tale told by a storyteller.
+- Heritage: how the craft itself is made, shown behind the screen.
+- Festival: a lantern night opening.
+- Lesson: seasons as piece swaps.
+- Fable for adults: who pulls the strings, revealed from behind.

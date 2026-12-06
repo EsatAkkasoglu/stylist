@@ -1,147 +1,125 @@
-<!-- Stylist edition of lemo-opuscar `hardcore-info` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Line-Art Cutaway — Style Prompt
+# Line-Art Cutaway
 
-> A real-sized object, modelled in 3D and traced live into a black-line technical drawing on warm white paper: it turns, comes apart, is cut open and is flown into, while numbered leaders, dimension lines and section hatching stay attached to its parts. One single accent colour belongs to the one path the film explains (a signal, a current, an airflow).
-> References (grammar only): textbook and patent drawings (line hierarchy, hatching, leaders), engineering title blocks, Chinese knowledge-channel hardware explainers (dense, exact, fast-cut information), product manuals (the clean diagrammatic hand). Never copy their characters, layouts, typefaces or music, and never name them in the film.
+> A machine drawn in fine grey line on white is sliced open by a moving section plane, and one accent colour travels its real path from source to work.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-A frame reads as this style when:
+The technical cutaway illustration brought to life: precise hidden-line renders of a 3D model, thin and even
+strokes, hatched cut faces, and a single saturated accent that shows the one thing flowing through the
+machine (current, air, fuel, a signal). The camera turns the object like an engineer turning a part in hand.
+The feeling is clarity: nothing is decorative, every line is a real edge. It is not a blueprint (no blue
+paper, no white-on-blue, no hand-lettered notes) and not a comic teardown (no heavy ink, no paper tone,
+no caricature); it is cool, exact and quiet.
 
-- **everything is line on paper**: warm white paper with a faint grid, black ink outlines, light grey value only to give volume. No lighting drama, no shadows, no reflections, no depth of field;
-- **the lines have a hierarchy**: the silhouette is thickest, edges where one part hides another are medium, creases and small parts are thinnest and greyer;
-- **one accent, one meaning**: a single saturated colour marks the path the film is about, and nothing else (no accent decoration, no accent buttons, no accent backgrounds);
-- **the words are attached to the object**: every label hangs from a dot on a part, dimension lines measure the model in its own perspective, numbers come with units;
-- **the object is a real, sized model**: built in millimetres from published dimensions, so any view (section, top-down, close-up) is the same model cut or seen differently.
+## 2. Materials and rendering
 
-It is not an exploded teardown (dark studio, physically based light, a photographed product), not a blueprint (white on blue, flat orthographic sheets), not an isometric infographic (flat vector shapes, no 3D camera), not a whiteboard (a hand drawing in real time).
+- three.js model with an edge pass: visible edges 1.6 px (#3A3F45), crease edges 1.0 px, hidden edges as
+  dashed 0.8 px lines at 30 percent opacity when a part is "ghosted". No shading on surfaces: faces are white
+  (#FFFFFF) with at most a 4 percent cool tint on the side away from the light, so depth is read from lines.
+- Section cuts: a clipping plane; the cut face is filled with 45 degree hatching (spacing 5 px, 0.9 px lines)
+  bounded by a 2 px outline. Different materials get different hatch angles or spacings (metal 45 degrees
+  tight, plastic 45 degrees wide, rubber crossed).
+- The accent path: a tube or ribbon following the real route, rendered flat in the accent colour with a
+  slightly lighter head; when it reaches the end part, the accent floods that part's faces outward from the
+  feed point (a distance field from the entry).
+- Assembly guides: dashed grey lines (#9AA1A8, 1 px, 6/4 dash) that grow between separated parts.
+- Magnifier inset: a circle (2 px outline) that re-renders the model from a second camera with its own cut.
+- No textures, no grain, no shadows except a faint 6 percent contact shadow under the base.
 
-## 2. Materials & rendering
+## 3. Colour
 
-- **Live line drawing from 3D.** Each frame renders the scene twice into float targets: a grey value pass and a normal + linear depth pass. A full-screen shader traces edges, at 2× resolution, downsampled:
-  1. **silhouette** (foreground against paper): the distance to the nearest pixel of the other class, a centred line about 2.7 px wide, ink #141414;
-  2. **occlusion** (large relative depth jump between parts): Laplacian of 1/z, about 1.7 px;
-  3. **creases and small parts** (small depth jump or normal angle): about 1 px, a lighter graphite.
-  Line widths are in screen pixels and never scale with the camera, so a far object naturally reads denser.
-- **Stable lines in motion.** 8 rotated-grid sub-pixel jitters per frame, accumulated, inside a very short shutter (about 0.12 frame). This removes crawling and flicker on hundreds of small parts without visible motion blur; a long shutter would draw ghost copies of each line.
-- **Values**: surfaces are light greys (#FBFBF9 to #DCDCD8), dense parts (battery, chips) a dark grey, all lit by one soft directional term only to separate planes.
-- **Sections**: a clipping plane cuts the model; back faces show 45° screen-space hatching. A part made of a different material (plastic between metal) carries its own lighter hatch, so a cross-section reads as "metal | plastic | metal".
-- **Diagrammatic people**: a hand or tool that is not the subject is drawn one tier lighter: nearly paper-white flat fill, thinner grey outline, few inner lines, knuckles as fine segment lines, and it fades out of frame at the wrist (alpha falls off along the screen direction away from the object).
-- **World-anchored 2D**: leaders, dimension lines, signal arcs and magnifier connectors are drawn in 2D but projected from 3D anchors every frame. Only subtitles and the end card sit in screen space.
-
-## 3. Colour logic
-
-- Ground: warm white paper with a 40 px grid at about 4 % ink and small crosses every 200 px.
-- Ink: one near-black for outlines and titles, one graphite for secondary text and inner lines.
-- **One accent only**, reserved for the explained path: the traces, cable and clip that carry it, the part it ends in, the leaders and badges that point at it, the waves it sends out, and one key word in a title. If the film has two paths, they are the same path at two moments (one goes dark, the other lights), never two accents.
-- Never colour the background, panels or decoration. Large flat dark areas are avoided except where a real part is dark (a battery, a chip).
-- Example (our demo): paper #F6F5F0, ink #141414, graphite #5A5955, part greys #FBFBF9 / #EDEDEA / #DCDCD8 / #BCBCB8 / #4A4A49, accent #FF4D1A.
-
-## 4. Type & subtitles
-
-- Two families, both licence-free: a technical grotesque for names and titles (IBM Plex Sans SemiBold in our demo, uppercase names with +1.4 px tracking) and its monospaced sibling for specs, units and footnotes (IBM Plex Mono). Chinese in a matching sans (Noto Sans SC), on screen at ≥ 34 px.
-- Roles: titles 54–64 px with one accent word; part names 21 px; spec lines 15 px mono; footnotes 12 px mono with wide tracking; data labels on rulers 20–26 px mono.
-- **Label anatomy**: anchor dot on the part → a straight leader → the name → at most one spec line in mono (drop the spec when the label cannot stay long enough to read it). A label appears only when its part is the subject and wipes out before the camera leaves it.
-- **Appearance**: text only ever writes on left to right and wipes off left to right, like a plotter. No fades, no bounces, no shadows or outlines on type.
-- **Subtitles**: bottom-left, one Chinese line and one English line, on a paper-coloured plate with a thin ink rule on the left; the subject is composed above the subtitle band. Hold each cue ≥ max(1.8 s, speech + 0.6 s).
-- Big statements (a question, an answer, the last line) sit in one column on the left while the object stays right, so the start and the end of a film rhyme.
-
-## 5. Motion quality
-
-- 24 fps on ones, everything deterministic. The camera and parts move smoothly; nothing boils.
-- Explosion: layers lift one by one on the beat, fast start and a long settle with a tiny overshoot (about 2.5 %); assembly guides (dashed grey lines) grow while they lift. Closing reverses it, bottom first, each layer landing with a small click.
-- The accent travels along the path at a steady speed, with a slightly lighter head, then floods the end part outward from its feed point; turning it off drains it back the same way.
-- Labels and dimension lines draw in over 0.3–0.6 s; dimension lines grow from their middle, then arrowheads land, then the number.
-- Never moves: the paper grid, the subtitle plate, a label column's x position.
-- **Frame rate and grain**: no film grain (mux grain 0).
-
-## 6. Camera grammar
-
-| Move | What it expresses | Can serve |
+| Role | Hex | Use |
 |---|---|---|
-| Section sweep reveal | the object built from a cut | an opening; introducing a new part |
-| Slow push to a detail | attention, a symptom | where something goes wrong; the one part that matters |
-| Orbit under or around | the hidden side | revealing what the path ends in |
-| Tip-over plus crane up while layers lift | the whole, its order | explaining an inside; a structure overview |
-| Tracking the accent's head | following a process | a signal, a current, a flow |
-| Dive into a gap until a material fills the frame | scale change, "inside" | a slit, a vent, a seam, a channel |
-| Locked top-down with a magnifier inset | measuring, comparing | dimensions, counts, a cross-section |
-| Pull back with a slow orbit | the conclusion | a last statement; an end card |
+| Sheet white | #FFFFFF | background and faces |
+| Cool tint | #F1F4F7 | the far side of faces, panels |
+| Line | #3A3F45 | visible edges, type |
+| Guide grey | #9AA1A8 | dashed guides, hidden lines, rulers |
+| Hatch | #6B737B | cut-face hatching |
+| Accent | #FF5A1F | the one flowing thing; one accent word in titles |
+| Accent light | #FF9A6B | head of the moving path, flood front |
 
-- Long takes are the default: push, orbit, tip-over and tracking are one continuous move. When a cut is needed, it happens **through a shape**: push into a part until its material fills the frame, then open a circle at the same point in the next shot; the circle can shrink into a magnifier.
-- At key moments the subject fills at least a third of the frame height; the subject is composed above the subtitle band (y < 900 at 1080p).
-- Cuts and transitions fall between narration sentences or on a natural pause, never in the middle of a word.
-- No fades, no wipes from outside the medium, no hard cuts between unrelated angles.
+Rules: the accent is never decoration. It appears only on the travelling path, the part it feeds, and one
+word of a title. Everything else stays in the four greys.
 
-## 7. Sound palette
+## 4. Type and on-screen text
 
-- Score: tuned mallets and plucks — vibraphone (hard mallets for pulses, bowed for pads), glockenspiel, harp sweeps, pizzicato or jazz bass — plus a very quiet sixteenth-note "plotter tick". Clean, precise, never orchestral swells or drums.
-- Foley is generated from picture events and sounds like drafting and small mechanics: a narrow noise band sweeping with the section plane, light ticks when text writes, a ratchet when a ruler extends, a metallic click plus a low knock when they seat, a rising thin tone following the accent, a short swell when it floods, a falling tone when it drains.
-- Two near-silences per film (only a bowed pad or room tone) before the turn and before the solution; the first sound after each is one of the most important in the film.
-- Mix: narration compressed, then about 10 dB above music + foley by RMS; music yields 300 Hz–4 kHz; foley that would sit in the speech band (high hiss, sweeps) stays under the voice and swells only between sentences. Master at −14 LUFS, true peak ≤ −1 dB.
-- Voice: a calm, low documentary narrator, about 2.5 words per second, at least 0.6 s between sentences.
+- Source Sans 3 SemiBold for names and titles (part names uppercase, +1.4 px tracking); Source Code Pro for
+  specs, units, footnotes and ruler labels.
+- Sizes at 1080p: titles 54-64 px with one accent word; part names 22 px; spec lines 16 px mono; footnotes
+  13 px mono, wide tracking; ruler labels 20-26 px mono.
+- Label anatomy: an anchor dot on the part, a straight leader, the name, at most one mono spec line. A label
+  appears only when its part is the subject and wipes out before the camera leaves it.
+- Text writes on left to right and wipes off left to right, like a plotter; no fades, bounces, shadows or
+  outlines. Subtitles in Source Sans 3 36 px on a white strip with a 1 px top rule.
 
-## 8. Native moves
+## 5. Motion
 
-- **Section sweep.** A clipping plane travels along the object, the cut face hatched, while the camera turns it in. *Fits content like:* revealing an engine block; showing the layers of a road; opening a heart valve model.
-- **Lift on the beat.** Layers separate one per eighth note with growing dashed guides, labels landing as each settles. *Fits content like:* a laptop's internals; the strata of a glacier core; a building's floors.
-- **The one-colour path.** A pulse at the source, the accent travels along the real route and floods its end; later it can drain and relight elsewhere. *Fits content like:* power from a socket to a motor; air through a heat pump; a nerve signal to a muscle.
-- **Dive through a gap.** The camera pushes into a slit or vent until the hatched material fills the frame, then a circle opens into the next view. *Fits content like:* the grille of a speaker; a crack in a dam; the gap of a disk brake.
-- **Magnifier cross-section.** A circle inset re-renders the same model from a new camera with a cut through it, linked to its spot by a dashed line. *Fits content like:* a weld seam; the layers of a solar cell; the gasket in a tap.
-- **Ruler at model scale.** A measurement (a wavelength, a tolerance, a speed per second) is drawn as a ruler projected in the model's own millimetres beside the part, so the comparison is literal. *Fits content like:* a raindrop against a sensor pixel; tyre tread against a legal minimum; a cable bend radius.
-- **Title block.** An engineering drawing's title block, ruled cell by cell, carries the title and credits. *Fits content like:* an end card; a chapter card; a spec summary.
+- 24 fps on ones, fully deterministic; nothing boils.
+- Explosion: layers lift one per eighth note, fast start and a long settle with a tiny overshoot (about 2.5
+  percent); dashed guides grow as they lift. Closing reverses it, bottom first, each layer landing with a click.
+- The accent travels at a steady speed (no easing on the path itself); turning it off drains it back.
+- Labels and dimension lines draw in over 0.3-0.6 s: a dimension line grows from its middle, arrowheads land,
+  then the number types on.
+- Camera moves 10-14 frames for short reframes, longer (2-4 s) for orbits; ease softLand.
 
-Our demo opens on a *section sweep* of the closed object, uses *dive through a gap* into a *magnifier cross-section* as its turn and ends on a pull back with a slow orbit to the *title block*. A new film opens and ends another way: a macro on the one failing part, then a pull back; a *ruler at model scale* drawn first, then the object that must fit it; or an ending on a locked top-down with every measured number still on screen.
+## 6. Camera
 
-## 9. Pitfalls of the medium
+- Section sweep reveal: a clipping plane travels along the object while the camera turns it in; an opening.
+- Slow push to a detail: attention on the part where something happens or fails.
+- Orbit under or around: the hidden side, where the path ends.
+- Tip-over plus crane up while layers lift: the whole and its order.
+- Track the accent's head: following a process.
+- Dive into a gap until the hatched material fills the frame, then open a circle into the next view.
+- Locked top-down with a magnifier inset: measuring, comparing.
+- Pull back with a slow orbit: the conclusion and title block.
+Cuts happen only through a shape (the gap dive) and between sentences, never mid-word.
 
-- **Uniform line width** makes the drawing look like a mesh preview. Keep the three tiers, and the lighter fourth tier for hands and tools.
-- **Crawling and flickering small parts.** Without sub-pixel accumulation, passives and holes shimmer. Use the jitter accumulation; with a long shutter it turns into ghost lines.
-- **Coplanar touching parts draw no line** (a plastic insert flush with metal). Recess one by a fraction of a millimetre or give it its own hatch.
-- **A 2D anchor on a hidden part.** A dot drawn on an occluded component floats on top of the part in front. Place the anchor on a visible face, or move the part.
-- **Render targets cached at one size.** An inset that grows (a magnifier opening) must use targets keyed by size, or it is upscaled from its first, tiny size and comes out blurred.
-- **Accent creep.** A second use of the accent (a title bar, a button) makes the path unreadable. Check every frame for accent outside the path.
-- **Label pile-up.** Labels that outlive their part's moment crowd the frame. A label leaves before the camera does.
-- **Hands that read as dolls.** Round capsules and a cylinder wrist look like toys. Taper the phalanges, mark the knuckles with fine lines, add nails, fade the wrist out.
+## 7. Music
 
-## 10. Engine
+Narrated; the score is minimal-pulse and stays out of the voice's way. Vibraphone lead (short three-note
+cells), harp arpeggios as the pad, glockenspiel ticks on layer lifts, a walking jazz bass in half notes.
+No drums, no violins, no orchestral swells. 100 bpm, E major with a lydian raised fourth for the moment the
+accent floods the end part. The bass drops out while the section sweep happens; everything stops for one beat
+when the path reaches its destination, then the harp resolves.
 
-- `demo/main.js`: model building helpers (`slab`, `rr`, `box`, `cyl`, `setS` writes the path parameter `aS`, `withR` the ring parameter `aR`), the line shader (`edgeMat`: tiers `rS`, `rO`, `rC`; thresholds `thD`, `thO`, `thN`; hand tier via the 0.5 alpha flag), `renderView(key, rect, setup, opt)` (jitter accumulation; `opt.circle` for a magnifier, `opt.handFade` for the wrist fade), `buildHand(curl, slide)`, `tag()` for world-anchored labels, `dimLine()`, `arcs()`, `hatchFill()`, `titleBlock()`, `subtitles()`.
-- The accent is driven by two uniforms per path (`uPath` for the route, `uUmax` for flooding the end part) and `uTrace` for a light running around a ring.
-- `demo/mix.py`: score as sampler events, foley from `events.json`, narration balance and ducking.
-- Minimal example of something not in the demo: build a kettle from `cyl` and `slab`, give its heating element `setS` along its coil, animate `uPath` 0 → 1, and hang one `tag()` from the thermostat.
+## 8. Sound
 
-## 11. Variation space
+- A soft tick for each label or dimension landing, a slightly deeper click for each layer seating on close.
+- Mechanical foley only when a part really moves (a gear turning, a spring compressing), small and dry.
+- A gentle swell (2 s) under the first section sweep only.
+- Levels: foley 10-12 dB below the voice; nothing hits.
 
-The agent decides for each film: the object and its true dimensions, the path the accent follows, the story's question, the order of reveals, the camera route, which native moves to spend, narration or none, the end card.
+## 9. Signature moves
 
-- **Three structures:** a mystery solved backwards from a symptom; a journey along the path from source to end; a before / after where the same object is cut twice to compare.
-- **Three openings:** a section sweep reveal of the closed object; a macro on the one failing part, then pull back; a ruler drawn first, then the object that must fit it.
-- **Three endings:** the object closes and the accent lights its whole route once; the camera pulls back to the title block; a final top-down with every measured number still on screen.
+- Section sweep: a plane slices the object, the cut face hatched, while the camera turns it.
+- Lift on the beat: layers separate one per eighth with growing dashed guides, labels landing as each settles.
+- The one-colour path: a pulse at the source travels the real route and floods its end part.
+- Dive through a gap: push into a slit until the material fills the frame, open a circle into the next view.
+- Magnifier cross-section: a circle inset re-renders the part with its own cut, linked by a dashed line.
+- Ruler at model scale: a measurement drawn as a ruler in the model's own millimetres beside the part.
 
----
+## 10. Pitfalls
 
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/hardcore-info/DEMO.md). Read it after your treatment exists.
+- Shaded or textured surfaces: it stops being line art and becomes a weak render.
+- Lines of uneven weight or aliased edges; hatch lines that crawl when the camera moves (lock hatch to the cut
+  plane, not the screen, during orbits).
+- Using the accent for highlights, arrows or decoration; two accents.
+- Labels that stay after their part stops being the subject; fades and bounces on type.
+- Drums or big swells under a calm technical voice.
 
+## 11. Building it
 
----
+- three.js: MeshBasicMaterial white faces, EdgesGeometry plus a screen-space normal/depth edge pass,
+  renderer.clippingPlanes for section cuts, stencil to cap the cut face and a hatch shader on the cap.
+- Accent path: a TubeGeometry along a CatmullRom curve, revealed with a drawRange driven by t; flood via a
+  per-vertex distance attribute compared to a moving threshold.
+- Parts as nodes with rest and exploded transforms; a timeline keyed to narration word times.
+- No external assets needed.
 
-## Stylist layer
+## 12. Range
 
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `UI/CLICK` — search word "tick"
-- `DESIGNED/RISER` — search word "swells"
-- `FOLEY/MECHANICAL` — search word "mechanics"
-
-**Motion profile**: camera rig `calm` (kit `motion/motion_pro.js` `RIGS`); continuous camera over one sheet; typical move 10–14 frames; default curve `softLand`, never linear; text reveal `draw` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: tuned mallets and plucks, never orchestral swells or drums. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead vibraphone (GM 11), pad harp (GM 46), pulse glockenspiel (GM 9), bass jazz_bass (GM 32), sparkle glockenspiel (GM 9). Drums: none: the comping instruments keep time. Groove reference `minimal-pulse`; never drum_kit, violins. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: A (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- Hardware explainer: how a heat pump moves heat, the accent as refrigerant.
+- Product engineering: inside a cordless drill, from battery cell to chuck.
+- Science lesson: a human ear, sound travelling from canal to cochlea.
+- Infrastructure: a water tower and the pipe to one kitchen tap.
+- Spec sheet film: a title block ruled cell by cell carries the specs and credits.

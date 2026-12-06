@@ -1,5 +1,7 @@
-// Catalog logic for the Styles view: Turkish-aware search, filters, sort. Pure, so it is tested without React.
+// Catalog logic for the Styles view: Turkish-aware search (English style text plus the Turkish category and format
+// labels), filters, sort. Pure, so it is tested without React.
 import type { StyleSummary } from "../../mcp/types";
+import { categoryLabel, formatLabel } from "../../data/categories";
 
 /** lowercase (Turkish rules), strip accents, dotless ı -> i: "Işık" and "isik" match, so do "Ink" and "ink" */
 export const fold = (s: string) =>
@@ -11,26 +13,26 @@ export const EMPTY_FILTERS: Filters = { q: "", category: null, noImages: false, 
 
 export interface Indexed { s: StyleSummary; hay: string }
 export const indexStyles = (rows: StyleSummary[]): Indexed[] =>
-  rows.map(s => ({ s, hay: fold([s.name_tr, s.name_en, s.slug, s.pitch, ...s.uses].join(" ")) }));
+  rows.map(s => ({ s, hay: fold([s.name, s.slug, s.pitch, ...s.uses, s.category, categoryLabel(s.category), formatLabel(s.format)].join(" ")) }));
 
 const collator = new Intl.Collator("tr", { sensitivity: "base" });
 
 export function applyFilters(rows: Indexed[], f: Filters): StyleSummary[] {
   const words = fold(f.q).split(/\s+/).filter(Boolean);
   const out = rows
-    .filter(r => (!f.category || r.s.category_tr === f.category)
+    .filter(r => (!f.category || r.s.category === f.category)
       && (!f.noImages || !r.s.needs_images)
       && (!f.threeD || r.s.three_d === f.threeD)
       && words.every(w => r.hay.includes(w)))
     .map(r => r.s);
-  return out.sort((a, b) => (f.sort === "category" ? collator.compare(a.category_tr, b.category_tr) : 0) || collator.compare(a.name_tr, b.name_tr));
+  return out.sort((a, b) => (f.sort === "category" ? collator.compare(categoryLabel(a.category), categoryLabel(b.category)) : 0) || collator.compare(a.name, b.name));
 }
 
-/** category_tr -> count, in Turkish alphabetical order */
+/** category (English key) -> count, in Turkish alphabetical order of its label */
 export function categoryCounts(rows: StyleSummary[]): [string, number][] {
   const m = new Map<string, number>();
-  for (const s of rows) m.set(s.category_tr, (m.get(s.category_tr) ?? 0) + 1);
-  return [...m].sort((a, b) => collator.compare(a[0], b[0]));
+  for (const s of rows) m.set(s.category, (m.get(s.category) ?? 0) + 1);
+  return [...m].sort((a, b) => collator.compare(categoryLabel(a[0]), categoryLabel(b[0])));
 }
 
 /** 3D modes present in the data, with the meaning from guide "3d" */

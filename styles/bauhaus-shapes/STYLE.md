@@ -1,128 +1,112 @@
-<!-- Stylist edition of lemo-opuscar `bauhaus-shapes` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Bauhaus Shapes — Style Prompt
+# Bauhaus Shapes
 
-> An explainer told only with circles, squares, triangles, arcs and straight lines, set in opaque colour on a light, matte paper. Every shape is a quantity drawn to scale (area is the amount), the shapes are the characters, and type only names them. A thin construction grid lays out each scene before anything lands, and folds away when it is done.
-> References (grammar only): the Bauhaus preliminary course (Itten, Albers, Kandinsky's point–line–plane), Bayer's and Moholy-Nagy's typography, Swiss and mid-century information graphics. Copy no poster, logo or typeface of the period; the look is today's: a light ground and a modern palette, never the aged-paper red–yellow–blue–black.
+> Circles, squares and triangles in three primaries roll, stack and lock on a visible grid, so an abstract idea
+> becomes a small machine you can watch working.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-- **Shapes are amounts.** A disc that doubles doubles its *area* (radius × √2); a weight three times heavier is a square of three times the area; a share of a whole is a ring of that share of the area. If the numbers would make a shape unreadably small, change the framing, never the proportions.
-- **Shapes have roles.** Circle = what grows or moves; square = what stays or weighs; triangle = slope, time, pivot. One shape keeps one meaning through a film.
-- **Point → line → plane.** The protagonist starts as a dot, draws a line by moving (its path stays on screen), and becomes a plane (a field, a disc that runs out of frame). Use this progression as the spine of an explanation.
-- **The grid is visible.** Construction lines draw first, shapes and letters land on them, then the lines retract. The grid does more each time it returns: a layout, a ruler, a tangent, a scale on a slope, the baseline of a formula.
-- **Few words, large.** One key number, one short English line, at most one short Chinese line per scene.
+A modernist teaching board brought to life. Every idea is built from three primitive shapes, three primary colours
+and black on warm paper, and every move obeys simple physics: shapes roll, slide, drop and lock. The feeling is
+clarity with a little wit, the pleasure of seeing a principle snap together.
 
-Not Swiss Motion Graphics (there type is the material; here type is a label and the shapes carry the meaning), not Mid-century Cartoon (no characters, no faces), not Data Storytelling (no axes, ticks and legends as chrome: a ruler appears only when it measures something), not a slide deck (no headers, no centred stacks, no page turns).
+It is not flat corporate vector illustration (no characters, no gradients, no rounded "friendly" icons), and it is
+not a loose collage poster (no torn edges, no photo cut-outs, no random angles). Every placement is measured.
 
-## 2. Materials & rendering
+## 2. Materials and rendering
 
-- **Canvas 2D, flat fills, hard edges.** No gradients, shadows, glows, transparency between shapes, outlines on filled shapes or rounded rectangles.
-- **Opaque ink on matte card.** One full-frame finish pass: fine paper tooth and fibre (about ±7 levels, a touch more in dark inks) and a very slow, barely visible ink-density drift inside colour fields. Edges stay sharp; no misregistration, no ageing, no halftone. The finish is static (it is the paper), the shapes move over it.
-- **Lines**: one weight for paths (5 px), one for construction and leaders (2–3 px), butt caps. Lines only draw a path, a tangent, a leader or the grid; never a decorative frame.
-- **Compass marks**: a small cross at the centre a circle was drawn from may stay visible; it is the Vorkurs construction layer, not decoration.
-- **Cropping is tension**: big discs and slopes run out of frame. Anything being compared is fully in frame.
+- 2D canvas or SVG. Pure fills, no gradients, no textures except a 3-4 % paper grain overlay (static noise tile,
+  multiply) and a soft offset shadow under lifted shapes (4 px down-right, 15 % black, no blur).
+- Shapes: perfect circles, squares, equilateral and right triangles, half-discs, quarter-discs, bars. Corners are
+  sharp; no stroke on filled shapes.
+- Construction lines: 1.5 px ink at 35 % opacity on a 12-column grid with an 8 px baseline. They are drawn first
+  (stroke-dashoffset, 0.4 s) and stay as the scaffold; arcs are drawn by a visible compass radius line.
+- Black bars 12-24 px thick act as rules, axes and levers. Dots are 18-28 px discs.
+- Depth is overlap only: a later shape sits on top, multiply blending is forbidden (colours stay opaque).
 
-## 3. Colour logic
+## 3. Colour
 
-Six colours per palette, assigned by role, never by hue:
-
-| Role | Use |
+| Role | Hex |
 |---|---|
-| paper | the ground, at least 40% of the frame; also type reversed on fields |
-| protagonist | the dot, the smallest amount, the thing the story follows |
-| field | the one large area (a slope, a total, a heavy block); at most one per frame |
-| pivot | bases, pivots, middle amounts, the square that holds the title |
-| secondary | swept areas, outer rings, a pale band |
-| ink | type, paths and thin bars only; never a large area |
+| Paper background | `#EFE8D8` |
+| Ink (bars, type, outlines) | `#1B1B1B` |
+| Red (the protagonist, the thing that changes) | `#D7372B` |
+| Yellow (fields, areas, gains) | `#F2C230` |
+| Blue (structure, the base amount, slopes) | `#1F4FA3` |
+| Warm grey (ghosts, past states) | `#8C8A84` |
 
-- No pure black, no dark ground. Ink is a deep blue-black used only for line and type.
-- Reversed type on a field uses the paper colour, so protagonist and field must be dark enough to carry it.
-- A palette swap changes nothing but these six values.
-- Example palettes (our demo): **Klein** paper #F8F7F3, protagonist #0E9F7A, field #2138C8, pivot #F4E04D, secondary #D5DCEE, ink #161C3A; **Sorbet** paper #F5E8E1, protagonist #E9476B, field #3552E8, pivot #F6B12F, secondary #94D3BF, ink #1F3340.
+Rules: one red thing per scene, it is the subject. Yellow is area, blue is structure. Never more than four colours
+in a frame including paper. Ghost states drop to warm grey outlines at 2 px.
 
-## 4. Type & subtitles
+## 4. Type and on-screen text
 
-- **Latin and numbers**: a geometric sans (e.g. Jost, OFL, variable). Key word or number 800 with tight tracking (−2 to −6); the light companion line 300 with wide tracking (+12 to +18); reading lines 500; small labels 600–700 caps with +3 to +6 tracking.
-- **Chinese**: a sans (e.g. Noto Sans SC, OFL, subset to the characters used), 700, tracking +2 to +4, **≥ 34 px on screen** (after camera scale). One Chinese line per scene at most.
-- **Type joins the shapes**: a letter can be a shape (the O of a word is the protagonist dot); a number sits on the line it measures or in the field it names.
-- **How type arrives**: letters rise out of a slot on their baseline, one block at a time; labels slide out from under an edge (clipped by it); reading lines reveal left to right. Never fades, never typewriter.
-- **Hierarchy**: the number is largest; its caption is small caps under it; the Chinese line sits under both.
-- **Subtitles**: a paper-coloured block fixed to the screen's bottom-right corner, a protagonist-colour bar on its left edge, Chinese (sans 700, 36 px) over English (sans 500, 30 px), one line each. The block never moves with the camera; compose every scene so this corner stays free.
-- **Holds**: a comparison is whole in frame and still for ≥ 2.5 s before it is read out; labels ≥ characters ÷ 4.5 + 1.5 s.
+- Jost (OFL, variable). Key numbers and words 800, tracking -4; companion line 300, tracking +15; small caps labels
+  600 at 22-28 px, tracking +5. Key numbers 120-220 px on a 1920 frame.
+- Type sits on construction lines: a number stands on the bar it measures, a label slides out from under the edge
+  of its shape (clipped by it).
+- Letters rise out of a slot on the baseline in 6 frames, one word block at a time. Never typewriter, never fade.
+- Subtitles: Jost 500, 40 px, ink on paper, left-aligned on the grid's bottom baseline, max two lines, a 4 px red
+  square bullet before each new line.
 
-## 5. Motion quality
+## 5. Motion
 
-- **Roll**: pure rolling, angular speed = distance ÷ radius, so the path is a true cycloid. A growing ball's phase is integrated along the path.
-- **Grow**: at each step a ring lands on the outside ("thunk"), newest outermost, all rings tangent at the protagonist's core.
-- **Land**: squares slide along the grid and lock with a small overshoot; slopes swing up about one corner; dots drop and squash once.
-- **Sweep**: a turning thing leaves a secondary-colour wedge; the same angle sweeps more area at a larger radius.
-- **Cut**: a shape is circled with a compass stroke, then lifted out, leaving a paper hole; tangents connect the hole to the piece.
-- **Retract**: construction lines shrink from one end to the other; nothing fades out.
-- Easing is firm (cubic in-out, out-back for landings). Big things move slowly, small things snap.
-- **Frame rate and grain**: 30 fps; mux grain 1, a light film grain.
+- 24 fps on ones. Moves last 4-8 frames, settle with one overshoot (snapSettle: 110 % then 100 % over 3 frames).
+- Rolling is true rolling: rotation = distance / radius. Drops squash once (95 % height for 2 frames).
+- Squares slide along the grid and lock with a 2 px overshoot and a thud; slopes swing up about one corner.
+- Holds of 12-24 frames after each lock so the eye can read the result.
+- Never moves: the grid, the paper, a finished shape that is not part of the current point.
 
-## 6. Camera grammar
+## 6. Camera
 
-- Build on a locked frame; push in slowly once a composition is complete.
-- Move the whole group, not the camera, when the meaning changes: a slope swings flat about its corner and becomes a ruler.
-- **Through a shape**: push into a colour band until it fills the frame, cut, pull out of the same colour in the next scene.
-- **Whip**: a fast lateral move to a scene beside this one, long construction lines passing to carry the speed.
-- **Grid match cut**: the pieces of a scene fall out of frame, its construction lines stay and re-form as the next scene's grid.
-- Every scene uses a different entry; a whole film never sits on one fixed frame.
+- Locked frame while a composition builds; a slow 5 % push once it is complete (24 frames, ease-in-out).
+- Through a shape: push into a colour field until it fills the frame, cut, pull out of the same colour elsewhere.
+- Whip: a fast lateral move (6 frames) to the adjacent scene with construction lines streaking past.
+- Grid match cut: the pieces fall out of frame, the lines stay and re-form as the next scene's grid.
+- Each scene enters differently; a film never sits on one fixed frame.
 
-## 7. Sound palette
+## 7. Music
 
-- Score: light tuned percussion and plucked strings (marimba, vibraphone, kalimba, harp, pizzicato) on a steady grid; chords land with each completed shape.
-- Effects follow the geometry: a ruling-pen hiss for each grid line, wooden clacks for squares locking, low thuds for slopes and drops (lower as a ball gets bigger), a kalimba note per ring climbing the scale.
-- With a voice: compress it, sit the bed about 10 dB under it by RMS, dip the music in 300 Hz–4 kHz while a line plays.
+Narrated format; the score is a light minimal pulse under the voice. Vibraphone lead, marimba ostinato, harp pulse
+in eighths, kalimba sparkles on locks, pizzicato contrabass on roots. 120 bpm (12 frames per beat at 24 fps),
+C major with a Lydian raised fourth for the reveal. Arc: sparse pulse, add one voice per new idea, full band at the
+answer, then drop to a single vibraphone note for the last card. Silence for one beat before the key number lands.
 
-## 8. Pitfalls
+## 8. Sound
 
-- A dark ground or large dark areas: the style turns heavy; ink is for line and type only.
-- More than one field per frame, more than six colours, any gradient or drop shadow.
-- Proportions bent for looks: the areas must match the numbers, or the film says something false.
-- Text crossing construction lines or tangents: move the label, or end the line where the label begins.
-- Labels and the subtitle block in the same corner; anything sliding with the camera that should be fixed to the screen.
-- Concrete objects (parts, screens, faces): the style explains relations; detail turns to mush.
-- Two paths drawn over each other: when an old path stays as reference, set it in the secondary colour.
+Soft wooden thuds on every lock (-18 LUFS short-term under voice), a dry click when a compass closes, a felt tap
+when a dot drops. No whooshes; the whip is carried by the music. Effects sit 6 dB under the narration.
 
-## 9. Native moves
+## 9. Signature moves
 
-1. **The snowball**: a protagonist dot rolls up a field-colour slope, gains a ring at each step of growth, draws its arcs, and ends as a disc that breaks the frame.
-2. **The ruler**: the slope swings flat; ticks rise from it, each to the height the growing thing had reached, so the grid draws the curve.
-3. **Cut and tangent**: a compass circles part of a shape, it slides out leaving a hole, two tangents tie the hole to the piece, an equals sign drops between them.
-4. **The ghost**: a finished shape drains to its outline; a second run grows inside it, and the outline is the comparison.
-5. **The grid sets the type**: lines left by the last scene become baselines and cap lines; numbers rise into them; operators are built from shapes (+ is two crossed bars, = is two bars, a point is a ball).
-6. **Swept area**: a lever or a hand turns and leaves a wedge.
+- The snowball: a red dot rolls up a blue slope, gains a ring at each step, and ends as a disc that breaks the frame.
+- The ruler: a slope swings flat and ticks rise from it to the heights reached, so the grid draws the curve.
+- The ghost: a finished shape drains to a grey outline and a second run grows inside it as the comparison.
+- Operators built from shapes: plus is two crossed bars, equals is two bars, a decimal point is a dot.
+- Swept area: a turning lever leaves a yellow wedge, and a longer lever sweeps a larger one.
 
-Our demo opens on *the snowball* with the title built on the grid, turns on *the ruler* and *cut and tangent*, and ends on *the grid sets the type*. A new film opens and ends another way: a *swept area* as the first move, an entry through a shape or on a *whip*, *the ghost* as the closing comparison, or an ending on a plane that runs out of frame.
+## 10. Pitfalls
 
-## 10. Range
+- Gradients, drop shadows with blur or rounded corners make it look like a template.
+- Too many shapes at once; if the eye cannot find the red thing in half a second the scene has failed.
+- Fades and typewriter text break the mechanical logic.
+- Rotating shapes that slide (fake rolling) look wrong immediately.
+- Sticking to one composition for the whole film; vary entries and scales.
 
-- Topics: mechanisms that reduce to geometry (levers, gears, pulleys, supply and demand, orbits), shares and growth, titles and chapter cards.
-- Palettes: any six-colour set that keeps the roles and a light ground.
-- Length: from a 10-second title to a 50-second explainer; a voice is optional, the shapes must read without it.
-- Still layouts work as well (title, mechanism, data): `demo/index.html?frame=1|2|3`.
+## 11. Building it
 
-Our demo, its story and build: [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/bauhaus-shapes/DEMO.md)
+2D canvas with a small scene graph: each shape has position, angle, scale and a `lockAt` frame. Grid and
+construction lines are their own layer, drawn first. Physics is scripted, not simulated: rolling angle derived from
+path length, drops with a fixed squash curve. Type uses canvas `measureText` with clip rectangles for slot reveals.
+No external assets; fonts self-hosted.
 
+Demo film, "Interest on Interest" (30 s, narrated): a blue square of savings drops onto a bar; each beat-year a red
+triangle of interest lands on top; from year three the triangles grow their own small triangles; a ghost outline of
+simple interest shows the gap; the stack becomes a red disc that rolls off the edge of the frame on "and it keeps
+going".
 
----
+## 12. Range
 
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `IMPACT/HIT` — search word "thuds"
-
-**Motion profile**: camera rig `punchy` (kit `motion/motion_pro.js` `RIGS`); snap zoom on the beat; typical move 4–8 frames; default curve `snapSettle`, never linear; text reveal `track` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: tuned percussion and plucks on a steady grid. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead vibraphone (GM 11), pad marimba (GM 12), pulse harp (GM 46), bass contrabass_pizz (GM 32), sparkle kalimba (GM 108). Drums: none: the comping instruments keep time. Groove reference `minimal-pulse`. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: none (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- Finance lessons: compounding, inflation, budgets as areas.
+- Physics principles: levers, gears, pendulums drawn as shapes.
+- Chapter cards and titles for longer documentaries.
+- Product principles: three promises as three shapes that lock into one logo-free mark.
+- School maths: fractions, ratios and probability on the grid.

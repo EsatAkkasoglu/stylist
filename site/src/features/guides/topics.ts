@@ -14,6 +14,7 @@ export const TOPIC_META: Record<string, { tr: string; blurb: string }> = {
   operator: { tr: "Operatör", blurb: "Bir kısa filmi brif'ten finale ücretsiz araçlarla yönetmek: önce ölçülen müzik, inceleme kapıları, görevlere dönüşen notlar." },
   "cartoon-short": { tr: "Çizgi film kısası", blurb: "20–60 sn dikey çizgi film: 10 fikir, senaryo, seslendirmeye zamanlanmış karakter kartları ve mürekkep çizgili bir three.js dünyası." },
   "longform-2d": { tr: "Uzun 2D anlatım", blurb: "3–15 dakikalık 2D açıklayıcı videolar: kuruluysa üçüncü taraf reachmora-2d-longform skill'i ile, Stylist kurallarıyla." },
+  draw: { tr: "Kodla çizim", blurb: "SVG/CSS/canvas ile illüstrasyon zanaatı: stilden çıkarılan çizim tarifi, değer planı, ton rampaları, ayrı gölge ve ışık şekilleri, incelen çizgi, karakter ve saç, animasyona hazır gruplar, öz eleştiri döngüsü." },
 };
 
 export const topicMeta = (topic: string) => TOPIC_META[topic] ?? { tr: topic, blurb: "" };

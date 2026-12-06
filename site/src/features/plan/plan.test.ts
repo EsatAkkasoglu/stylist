@@ -8,7 +8,7 @@ const F = fixtures as unknown as { tools: { name: string; inputSchema: JsonSchem
 const schema = (n: string) => F.tools.find(t => t.name === n)!.inputSchema;
 const call = (n: string) => F.calls.find(c => c.name === n)!;
 
-const brief: BriefValues = { request: "  Bir çay fincanının fabrikadan masaya yolculuğu ", style: "blueprint", duration_s: "30", aspect: "16:9", language: "", music: "auto", mood: "auto", skill: "lemo-opuscar" };
+const brief: BriefValues = { request: "  Bir çay fincanının fabrikadan masaya yolculuğu ", style: "blueprint", duration_s: "30", aspect: "16:9", language: "", music: "auto", mood: "auto", skill: "stylist-operator" };
 
 describe("hash", () => {
   it("reads #plan/<slug>", () => {
@@ -30,13 +30,13 @@ describe("build_brief args", () => {
     expect(buildBriefArgs(schema("build_brief"), { ...brief, music: "synthwave", aspect: "" })).toMatchObject({ music: "synthwave" });
     expect(buildBriefArgs(schema("build_brief"), { ...brief, aspect: "" })).not.toHaveProperty("aspect");
   });
-  it("sends a non-default skill", () => {
-    expect(buildBriefArgs(schema("build_brief"), { ...brief, skill: "stylist-operator" })).toMatchObject({ skill: "stylist-operator" });
+  it("leaves out the default skill (the server applies it)", () => {
+    expect(buildBriefArgs(schema("build_brief"), brief)).not.toHaveProperty("skill");
   });
   it("skill options: Turkish copy for known values, raw value for unknown ones", () => {
     const o = skillOptions((schema("build_brief").properties!.skill!.enum ?? []).map(String));
-    expect(o.map(x => x.value)).toEqual(["lemo-opuscar", "stylist-operator"]);
-    expect(o[1]!.title).toBe("Operatör (stylist-operator)");
+    expect(o.map(x => x.value)).toEqual(["stylist-operator"]);
+    expect(o[0]!.title).toBe("Operatör (stylist-operator)");
     expect(o.every(x => x.desc)).toBe(true);
     expect(skillOptions(["future-skill"])).toEqual([{ value: "future-skill", title: "future-skill", desc: "" }]);
     expect(skillOptions([])).toEqual([]);
@@ -84,9 +84,9 @@ describe("results", () => {
     expect(p.shots).toHaveLength(4);
     expect(p.total_s).toBe(14.5);
     expect(p.shots.map(s => s.role)).toEqual(["hook", "step", "step", "payoff"]);
-    expect(planSummary(p.shots, p.total_s)).toEqual({ total: 14.5, shots: 4, cameras: 3 });
+    expect(planSummary(p.shots, p.total_s)).toEqual({ total: 14.5, shots: 4, cameras: 4 });
     expect(planSummary(p.shots, null).total).toBe(14.5);
-    expect(planHeader(p.markdown).title).toBe("Kurgu planı — Mühendislik Planı / Blueprint");
+    expect(planHeader(p.markdown).title).toBe("Kurgu planı — Blueprint (blueprint)");
     expect(planHeader(p.markdown).note).toMatch(/^Toplam ≈ 14\.5 s · 4 çekim/);
   });
   it("outlines ## headings, skipping fenced code", () => {

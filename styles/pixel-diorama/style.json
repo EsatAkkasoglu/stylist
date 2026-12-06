@@ -1,0 +1,64 @@
+{
+  "slug": "pixel-diorama",
+  "name": "2.5D Pixel Art",
+  "category": "Games",
+  "pitch": "Crisp pixel sprites walk through a deep diorama of pixel-textured layers, lit by warm lamps, soft bloom and a tilt-shift blur that makes the world feel tiny and precious.",
+  "uses": [
+    "Game trailers",
+    "Fantasy",
+    "Story films"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "film": {
+    "title": "The Lamplighter of Fen Hollow",
+    "logline": "A pixel lamplighter crosses a misty marsh bridge at dusk lighting lamp after lamp, until the last tower lamp blooms and the camera cranes up over a glowing village."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "DESIGNED/CHIME",
+        "query": "chime"
+      },
+      {
+        "role": "IMPACT/HIT",
+        "query": "boom"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "ambience"
+      }
+    ],
+    "motion": {
+      "cuts": "snap zoom, stepped motion",
+      "rig": "lively",
+      "move_frames": [
+        4,
+        8
+      ],
+      "ease": "snapSettle",
+      "reveal": "draw",
+      "mblur": false
+    },
+    "three_d": "none",
+    "score": {
+      "genre": "ambient-wonder",
+      "band": {
+        "lead": "flute",
+        "counter": "horn",
+        "pad": "violins",
+        "pulse": "harp",
+        "sparkle": "glockenspiel"
+      },
+      "space": "vintage-hall",
+      "drums": "orch"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: chamber fantasy: harp, strings, horns, timpani.",
+    "hidden": false
+  }
+}

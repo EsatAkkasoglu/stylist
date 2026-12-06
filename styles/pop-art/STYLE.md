@@ -1,151 +1,119 @@
-<!-- Stylist edition of lemo-opuscar `pop-art` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Pop Art — Style Prompt
+# Pop Art
 
-> Sixties screen-print and pop-art poster language used to tell something: Ben-Day dots fixed to the paper, heavy black key lines, flat red, yellow and blue, plates that never quite register. Every frame is one whole printed poster; the camera pushes into the dots, pulls back to the wall of prints, and moves through the shapes of the print itself.
-> References (grammar only): 1960s silkscreen editions (the same image repeated across a sheet, each pull a little different, one image in several colourways); Ben-Day enlargements of print (the dot as the measure of distance); 1960s advertising and film-title posters (big condensed type locked into the image, type that is printed, not flown in). Copy no artwork, layout, product, logo or typeface from them, and never name them in the film.
+> Everyday objects printed as loud screen prints with coin-sized halftone dots, off-register colour plates and walls
+> of stamped copies.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-- **A printed object, not an illustration.** Four plates (red, yellow, blue, black key) on paper. Every middle tone is a dot screen; there are no gradients, no soft shadows, no transparency.
-- **Dots live on the paper.** The screen is fixed in page space at 45°: the closer the camera, the bigger the dots, until one dot is the size of a coin. Distance and emphasis are told by dot size.
-- **Repetition is meaning.** The same print pulled again and again, edge to edge, with small differences in register and ink: mass production, copies, sameness. Changing one tile's colourway against the wall is the strongest gesture the style has.
-- **Whole-frame posters.** Each shot is a full composition (a poster, a sheet of prints, a wall), not a scene with a poster in it.
-- **Telling, not a comic.** No panels or gutters as a reading order, no speech balloons, no onomatopoeia, no acting characters. Information arrives as printed labels and headlines; a voice tells the story.
+The ordinary made iconic by printing it big, flat and many times. A can, a toaster, a banana becomes a poster: bold
+black key line, flat process colours that sit slightly off register, halftone dots you can count, and repetition as
+the message. The feeling is cheeky and confident, mass production as celebration. It is not a comic-book action page
+(no panels, no speech balloons, no heroes) and not a glossy product ad (no gradients, no reflections). Every image
+must look like it came off a press.
 
-Not Halftone Dossier (cream archive paper, soft colours, characters), not Risograph Print (pink/blue/yellow soy inks overprinting into new colours), not Silkscreen Travel Poster (scenic places in flat layered colour, no dot screen), not Swiss Motion Graphics (grid type with no printed image), and not a comic book.
+## 2. Materials and rendering
 
-## 2. Materials & rendering
+- Paper ground with a slight warm tint and 2 % fibre noise.
+- Each print is built from plates: yellow, red, blue, pink or mint, then a black key line on top.
+- Plates are flat fills, offset 3-8 px from the key in a fixed direction per print (misregistration is the charm).
+- Halftone: a dot screen at 45 deg, dot size proportional to tone; cell 10-24 px normally, up to 120 px in close-ups.
+- Key line: 6-10 px black with slightly ragged edges (displace the stroke with low-frequency noise of 0.6 px).
+- Ink overprint: where plates overlap, multiply blend.
+- Wall of copies: a grid of prints with 12-20 px gutters, each with its own colourway.
+- No shading other than halftone; no gradients; no blur except camera motion blur.
 
-- **Three layers, one print pass** (`demo/engine/pop.js`): a plates canvas whose R, G, B channels hold the density of the red, yellow and blue plates (1 = solid, 0.05–0.95 = dots, 0 = paper), a black key canvas (alpha), and a spot canvas for the rare unscreened colour. A WebGL2 shader turns densities into round Ben-Day dots (dots up to 50 %, round holes above), multiplies the inks over paper and lays the key on top.
-- **Opaque fills knock out what is beneath** (plates, key and spot), so painter's order holds; `over` adds ink to what is already printed (red dots over yellow = orange shading, red and blue dots growing over anything = the print darkening).
-- **Dot screen in page space**, converted from screen pixels by the camera's inverse. Below about 2–4 px per cell on screen the dots fade into flat tint, so a wide shot never moirés.
-- **Misregistration**: each colour plate is offset from the key by a few page units (clamped to a few pixels on screen), so a white sliver shows beside the outline. Per copy, offset the fill from its key line by a different small amount: repeated prints are never identical.
-- **Key lines** are variable-width ribbons, heavier on the side away from the light (upper left), tapered at open ends; the line width compensates for local scale so small prints keep their outline.
-- **Paper**: warm off-white with light fibre and ink unevenness; age and roughness stay low (clean print). Raise them only to date a print (an older edition: more age, wider misregistration).
-- Grain in the mux at 1; nothing blurred.
+## 3. Colour
 
-## 3. Colour logic
+| Role | Hex |
+|---|---|
+| Paper | `#FBF4E2` |
+| Key black | `#111111` |
+| Process yellow | `#FFD500` |
+| Plate red | `#E8262D` |
+| Plate blue | `#1C5BD9` |
+| Hot pink | `#FF8DB3` |
+| Mint | `#6FD3B8` |
 
-- Three process colours plus black and paper. Every other colour is an overprint in dots: orange = yellow + red dots, green = yellow + blue, purple = red + blue, dark = red and blue growing over everything.
-- Primaries are used flat and big: one ground colour per poster, one subject colour, black for drawing, paper for breathing.
-- Never put a colour on itself (red type on a red ground, a yellow subject on a yellow ground without a key line or a paper disc between).
-- Darkness is never a black fill: it is dots of red and blue growing until the image drowns. Black is reserved for the key (lines, type outlines).
-- Example (our demo): red #E4232B, yellow #FFD21F, blue #1E62B0, key #141414, paper #F8F2E2.
+Rules: each print uses three plates plus black. Colourways rotate across copies (yellow-red-blue, pink-mint-blue,
+red-yellow-mint). Black is the only line colour.
 
-## 4. Type & subtitles
+## 4. Type and on-screen text
 
-- **Headlines**: a tall condensed grotesque (e.g. Anton, OFL), 100–260 px; colour fill, black outline, an offset shadow in another plate. They are printed in: colour lands from an offset, the key snaps on.
-- **Labels**: a paper slip with a black frame and a plate-coloured offset block behind it, tilted ±2°, at a fixed corner of the frame. Headline line (condensed or a heavy grotesque such as Archivo Black, 90–130 px) over one short Chinese line (a heavy CJK sans such as Noto Sans SC Black, subset to the characters used, 46–56 px). Mixed Latin and Chinese lines use a font stack (Latin face first) so Latin never falls back to a serif.
-- **Subtitles** are the same paper slip at the bottom centre: Chinese 40 px over English 28 px (Archivo Black), one line each, never wrapped; hold ≥ max(1.8 s, speech + 0.6 s).
-- Labels enter with a fast print (0.5 s) where paper and words appear together, and leave by sliding out; nothing fades.
-- Page-space type (a word printed on the sheet beside the subject) may be covered by the next copies or carried away by the camera: that is the medium's own exit.
-- One headline and one label at a time. No page headers, no centred stacks of text, no bullet lists.
-- Reading time: every label line ≥ characters ÷ 15 (Latin) + characters ÷ 4.5 (CJK) + 1.5 s, checked with `readcheck.mjs`.
+- Headlines: Anton, 100-260 px, colour fill, black outline, an offset shadow in another plate; printed in: colour lands
+  from an offset, then the key snaps on.
+- Labels: a paper slip with a black frame and a plate-coloured offset block behind it, tilted +/-2 deg, at a fixed
+  corner; Archivo Black 90-130 px over one short sub-line in Archivo 700.
+- Subtitles: the same slip at bottom centre, Archivo Black 36 px, one line, never wrapped, hold at least 1.8 s.
+- Labels enter with a fast print (0.5 s) and leave by sliding out; nothing fades.
 
-## 5. Motion quality
+## 5. Motion
 
-- Prints arrive in one of two ways: **stamped** (a short scale from 1.1 to 1 with the colour plates sliding into register, on the beat) or **printed plate by plate** (yellow, red, blue, black, each landing with a thunk).
-- Camera moves are long, eased, often logarithmic in zoom (a pull from dots to wall reads as one gesture).
-- Copies accelerate as they multiply: the interval between stamps shrinks.
-- Flips are card turns (scale X through zero), and the new print shows from the turn's midpoint.
-- Spreading things (a rot, a colour, a signal) move as a front with a gradient of dot sizes behind it.
-- Never moves: the dot screen relative to the paper; the paper itself.
-- **Frame rate and grain**: 24 fps.
+- 24 fps. Prints arrive stamped (scale 1.1 -> 1 over 4 frames, plates sliding into register on the beat) or plate by
+  plate (yellow, red, blue, black, each landing with a thunk, 1 beat apart).
+- Copies accelerate as they multiply: the interval between stamps shrinks geometrically (0.5 s -> 0.06 s).
+- Flips are card turns (scale X through zero over 8 frames); the new print shows from the midpoint.
+- Camera moves are long and eased, often logarithmic in zoom.
+- Never moving: the key line once printed; misregistration offsets are fixed per print.
 
-## 6. Camera grammar
+## 6. Camera
 
-| Move | What it expresses | Can serve |
-|---|---|---|
-| Pull from coin-sized dots to the whole print | "this is a print"; scale; the hook | a first image; a reveal of what a detail belongs to |
-| Pull from one print to a wall of copies | sameness, quantity, mass production | copies, a product line, a crowd, a franchise |
-| Push into a round shape, match-cut to another round shape | one thing is part of another | a cross-section; a planet; a coin; a pill |
-| Through a hole in a printed letter or number | passing into another time or chapter | a year; a price; a percentage |
-| Lateral track along a long print | sequence, growth, a line of things | generations; a production line; a journey |
-| Push to fill the frame with one tile, then flip it | a substitution, a turn | replacement; before/after; a new version |
-| Slow push into a wall while a front crosses it | threat, spread, inevitability | a flood; a price rise; a trend |
+- Pull from coin-sized dots to the whole print: the hook.
+- Pull from one print to a wall of copies: quantity, mass production.
+- Push into a round shape and match cut to another round shape.
+- Through a hole in a printed letter or number into the next chapter.
+- Lateral track along a long print: a sequence.
+- Push to fill the frame with one tile, then flip it.
+- Transitions come from the print (stamp, push through a shape, flip, plate-by-plate print, sliding label); no
+  dissolves, no fades to black.
 
-Framing: the subject is a whole print or a whole wall; at key moments one print fills at least a third of the frame height. Labels live in the top-left corner, subtitles at the bottom centre; keep subjects out of both. Transitions come from the print (stamp, push through a shape, flip, plate-by-plate print, sliding label); no cross-dissolves, no fades to black, no page turns.
+## 7. Music
 
-## 7. Sound palette
+Sixties lounge jazz combo, 116 bpm swing, F major. Staccato muted trumpet carries the tune; marimba answers with
+bouncy counter-lines; vibraphone pad comps on 2 and 4; walking jazz bass; woodblock and conga keep a light
+cha-cha feel. Each stamp lands on a woodblock hit; the wall build doubles the conga pattern. Arc: trumpet pickup into
+the dot pull, groove under the explanation, a 2-bar stop-time break before the final wall, button ending.
 
-- The print shop is the foley: squeegee drags (band-passed noise), stamps (low thump plus a paper slap), a card flick for every flip, a single thunk per plate, a low granular crackle under anything that spreads.
-- Music in a sixties register: vibraphone, marimba, upright or jazz bass, conga, shaker, hand claps, muted and staccato trumpet; exotica, lounge or surf colours rather than orchestral pads. Darker passages strip the groove to a bass pedal and bowed vibraphone.
-- One-note-per-copy: a repeated visual event (each flip, each stamp) can carry a pitched note that climbs a scale.
-- Silence: before a turn, drop to a held low note for under a second; the first sound after it is a flip or a stamp.
-- Voice: a warm, slightly radio-announcer narrator; compressed, set about 10 dB over the music by RMS, the music giving way in 300 Hz–4 kHz. Master −14 LUFS, true peak ≤ −1 dB (limit transients from stamps and claps before the master).
+## 8. Sound
 
-## 8. Native moves
+Stamps for prints, a paper slap for flips, a soft press thunk for each plate, paper slide for labels. Effects are
+punchy and dry at -20 LUFS, quantised to the beat.
 
-- **Dot pull.** Start inside the screen (one shade area at zoom ×15–20, the dots as big as coins) and pull logarithmically to the whole print. *Fits content like:* the pixels of a famous photograph; a skin tone that turns out to be a face; a crowd that turns out to be one person.
-- **Stamped copies.** One print stamped again and again in rings, faster and faster, until a wall. *Fits content like:* factory output; viral copies of a post; identical houses in a suburb.
-- **Plate-by-plate print.** Hide the plates and bring them back one by one (`present({mask})`), sliding into register. *Fits content like:* a product launch; a new version; a portrait assembled from its parts.
-- **Dots as data.** A front of growing dots crosses prints; dot size encodes amount. *Fits content like:* a drought across farmland; inflation across a shopping list; a rumour across a city.
-- **Colour wave.** One tile flips to a new colourway, then a wave flips the whole wall. *Fits content like:* diversity; a team; a market opening up.
-- **Through a letterform.** Cut a counter (the hole of a 0, an O, a P) out of the type sheet and push through it into the next print. *Fits content like:* a year; a score; a price.
-- **Mosaic echo.** Pull back until each tile is one pixel of a bigger image whose colours were set by the tiles' grounds; draw the big key line along the tile edges. *Fits content like:* many faces making one face; many cities making a country; many small donations making one building.
+## 9. Signature moves
 
-Our demo opens on the *dot pull*, uses the *colour wave* as its turn and ends on the *mosaic echo*. A new film opens and ends another way: an empty sheet receiving its first stamp, a lateral track along a long print, an ending on a single tile left in a different colour on a wall of copies, or the last plate (the key) landing and the camera pulling out to the whole print.
+- Dot pull: start inside one shade area at 15-20x zoom, dots like coins, and pull to the whole print.
+- Stamped copies: one print stamped again and again in rings, faster and faster, until a wall.
+- Plate-by-plate print: plates appear one by one and slide into register.
+- Colour wave: one tile flips to a new colourway, then a wave flips the whole wall.
+- Through a letterform: push through the counter of a 0 or an O into the next print.
+- Mosaic echo: pull back until each tile is one pixel of a bigger image.
 
-## 9. Pitfalls of the medium
+## 10. Pitfalls
 
-- **It turns into a comic.** Panels, balloons and sound words make it a comic strip; keep labels as printed slips and give the story to the voice.
-- **Dots in screen space.** A screen-fixed dot pattern looks like a filter and swims under camera moves; always compute dots in page space.
-- **Moiré in wide shots.** Fade dots to flat tint below a few pixels per cell.
-- **Dirty paper.** Too much age, roughness or blotchy ink reads as a bad scan; keep it clean and use age only to date a print.
-- **Same-colour collisions.** Red on red, yellow on yellow: put a key line or a paper disc between.
-- **Blank print moments.** Printing plate by plate from an empty sheet leaves frames of bare paper; start with the first plate already down, and print a label's words together with its paper.
-- **A key line that does not match its fill.** When an image is made of tiles, the outline must follow the tile edges; a smooth curve over square cells looks drawn wrong, not misregistered.
-- **Too many words.** One label at a time, short Chinese lines, otherwise the reading-time rule cannot be met.
-- **Hot transients.** Stamps and claps push the true peak over the limit; limit the mix before the master.
+- Perfect registration; it looks like vector clip art.
+- Gradients or soft shadows.
+- Too many colours in one print.
+- Copying a famous print, a known product label or a brand logo; invent the label.
+- Fades and dissolves.
 
-## 10. Engine
+## 11. Building it
 
-- `demo/engine/pop.js`: `createPop(canvas)` returns the printer. Drawing in page units: `begin(cam)`, `fill(shape, densities)`, `over(shape, densities)`, `black(shape)`, `line(shape, width, opts)`, `outline`, `ribbon(points, width)`, `text(str, x, y, {size, font, fill, outline, shadow, read})`, `measure`, `toScreen`; `present({cell, off, offMax, mask, age, rough})` prints the frame. `readBox` and `reads` collect readable text boxes for `window.TEXTS`.
-- `demo/banana.js` (the demo's subject; your film draws its own): `banana(pop, variety)` (curved body, stem, belly dots, highlight, ridge, misregistered fill), `bananaLite` for tiles a few dozen pixels wide, `bananaPolys`, `slice(pop, R)` (cross-section), `plant(pop, {H, g})` (pseudostem and leaves, growing); `VAR` holds the colourways.
-- `demo/main.js`: the demo's wall of tiles (`drawWall`, stamp order, flip wave, mosaic colours), `printType` (headline printed in), `label` (paper slip), `subtitle`, the shots, `window.EV` for the mix and `window.TEXTS`.
-- Minimal example of something new: a wall of tins, one printed in another colourway.
-  ```js
-  pop.begin({ x: 0, y: 0, zoom: .5 });
-  for (let j = -2; j <= 2; j++) for (let i = -3; i <= 3; i++) {
-    pop.save(); pop.translate(i * 420, j * 420);
-    pop.fill(rectPts(-210, -210, 420, 420), i === 1 && j === 0 ? T.yellow : T.red);
-    pop.fill(rectPts(-110, -150, 220, 300), T.white); pop.over(rectPts(-110, 40, 220, 110), { b: .4 });
-    pop.outline(rectPts(-110, -150, 220, 300), 8, { closed: true });
-    pop.restore();
-  }
-  pop.present({ cell: 5.6 });
-  ```
+2D canvas or WebGL fragment shader. Each print is a set of vector shapes per plate plus a key path; the halftone is
+computed per plate in a shader (rotate UV 45 deg, cell grid, dot radius from tone). Plates render with multiply
+blending, then the key on top. The wall is an instanced grid with per-tile colourway uniforms. No external assets.
 
-## 11. Variation space
+Demo shot list, The Tin Can (30 s, narrated, invented label "Bellwick Beans"):
+0-5 s: extreme close-up of huge red and yellow dots; pull back logarithmically: they are the label of a printed tin
+can.
+5-11 s: plate-by-plate print of the can: yellow, red, blue, black thunk in; label slip: "SEALED, HEATED, SHELVED".
+11-18 s: stamped copies in rings, faster and faster, until a wall of cans fills the frame.
+18-23 s: one tile flips to pink and mint; a colour wave flips the whole wall.
+23-30 s: push into a price tag on one can, through the 0 of "0.90", out onto a dinner table print: the can opened,
+steam drawn as halftone curls. Headline prints: "STILL GOOD".
 
-The agent decides the subject (an everyday object, a product, a number), what is repeated, what spreads, what the colourways mean, the palette ground per poster (within the four plates), the score and whether there is a voice.
+## 12. Range
 
-- **Structures**: one print becomes a wall becomes one bigger image; a countdown of five posters, each printed plate by plate; before/after, the same wall in two colourways.
-- **Openings**: inside the dots of a single shade; an empty sheet receiving its first stamp; a big number printed in, then entered through its counter.
-- **Endings**: a mosaic that resolves into one image; a single tile left in a different colour on a wall of copies; the last plate (the key) landing and the camera pulling out to the whole print.
-
----
-
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/pop-art/DEMO.md). Read it after your treatment exists.
-
-
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `IMPACT/HIT` — search word "stamps"
-- `FOLEY/PAPER` — search word "paper"
-
-**Motion profile**: camera rig `editorial` (kit `motion/motion_pro.js` `RIGS`); print-registration jumps with a slide; typical move 10–14 frames; default curve `snapSettle`, never linear; text reveal `rise` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: sixties lounge / exotica: vibraphone, marimba, conga, muted trumpet. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead trumpet_stac (GM 56), counter marimba (GM 12), pad vibraphone (GM 11), bass jazz_bass (GM 32). Drums: woodblock (GM 115). Groove reference `jazz-combo`. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: none (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- Everyday-object explainer: how a zipper works, printed big.
+- Product poster: a new flavour revealed plate by plate.
+- Small data story: dot size as amount across a wall of prints.
+- Event promo: a festival's acts as a wall of colourways.
+- Music video: copies stamped on every beat.

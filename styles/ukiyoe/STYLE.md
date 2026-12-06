@@ -1,135 +1,121 @@
-<!-- Stylist edition of lemo-opuscar `ukiyoe` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Ukiyo-e — Style Prompt
+# Ukiyo-e
 
-> Edo-period woodblock prints brought to life: flat colour blocks, carved ink lines, bokashi skies, paper you can feel, and a camera that moves over the print like an unrolling handscroll.
-> References (grammar only): Hokusai's *Thirty-six Views* (one constant subject placed differently each time; bold geometric cropping); Hiroshige's *Fifty-three Stations* and *Hundred Famous Views* (small figures, rain lines, extreme foreground framing); the anime *Mononoke* (2007) (print texture alive in motion, flat layers sliding, seals as screen language). Never reproduce a specific famous print (no copy of *The Great Wave*, *Red Fuji*, *Sudden Shower over Ōhashi*), and never copy their characters or compositions.
+> A series of woodblock-print views prints itself colour by colour on fibrous paper, and a handscroll slide carries the viewer from one quiet scene to the next.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-Every shot is **a complete woodblock print**: a sheet of washi, a thin double ink border, flat areas of colour printed from separate blocks, a black key-block line on top, a vertical title cartouche and a red seal. The world is flat on purpose. Depth comes from stacked horizontal layers, mist bands and bold cropping, never from perspective rendering, lighting or shading.
+The film is a set of Edo-period-style woodblock prints: a key line block printed in ink, flat colour blocks laid
+in slightly off register, bokashi gradients in sky and water, cartouches and seals. Each view is almost still,
+with one or two small living details. Scenes do not cut; they slide like a handscroll or print themselves block
+by block. The feeling is contemplative travel, with space left empty on purpose.
 
-What makes it read as *printed* rather than *vector*:
-- **Paper** is always visible: warm washi, long fibres, slight edge ageing.
-- **Each colour is its own block**, slightly **out of register** (1.5–2.5 px) with the key line.
-- Large colour areas show **woodgrain** and **baren rubbing** (uneven ink density, circular streaks) and fine **goma-zuri** specks.
-- **Bokashi**, hand-wiped gradients, in skies and water.
+It is not a modern anime landscape (no glowing light rays, no lens flares, no soft painterly depth) and not an
+ink-wash painting (no wet, spontaneous brush; every line is a carved, even-width block line). Respect the craft:
+name the techniques, never caricature people.
 
-Not a flat vector illustration with a paper overlay (no woodgrain, no misregistration), not Chinese ink wash (no bleeding washes, colour is printed, not painted), not anime cel shading (no light and shadow on forms).
+## 2. Materials and rendering
 
-## 2. Materials & rendering
+- Paper: warm washi with visible long fibres (stretched noise streaks, 3 % contrast) and occasional tiny specks.
+- Key block: ink outlines of even weight, 2-3 px at 1080p, with slightly rounded ends and small breaks where the
+  carving lifted; hair and fine pattern at 1 px.
+- Colour blocks: flat, with a faint wood-grain texture inside large areas (a directional noise at 2 % contrast),
+  each block offset 1-3 px from the key line (misregistration).
+- Bokashi: smooth graded wipes of a single pigment, usually indigo at the top of the sky or the edge of water.
+- White is unprinted paper: foam, snow, mist and blank sky are the bare sheet.
+- Mounting: each print sits on a darker mount with a thin border, for handscroll slides and triptychs.
+- Depth is layered planes with flat colour, not perspective rendering; 3D mode uses flat-shaded planes in
+  three.js for parallax only.
 
-- **The sheet is the frame**: the print fills the screen at zoom 1, inside a thick + thin ink border, with a paper margin beyond. Sheets can sit on a long mounting scroll (darker tan paper, a roller at one end), so the camera can travel from print to print.
-- **Blocks**: draw each colour group into its own offscreen canvas, cached once (key lines; blues; greens / secondary; reds / figures). Composite each with a small fixed registration offset (1.5–2.5 px, a different direction per block).
-- **Texture every colour block**: woodgrain (`source-atop`, strongest in sky and water) → baren streaks → goma-zuri specks (both `destination-out`); the key block gets specks only; light paper fibres over the finished sheet so paper shows through the ink. Big dynamic fills get the same textures inside their clip. Woodgrain = iso-lines of a warped noise field; baren = blurred circular arcs + zigzag streaks (recipe and alphas in [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/ukiyoe/DEMO.md#palette--props)).
-- **Bokashi** is generated per pixel: a gradient whose top edge wanders by low-frequency noise per column (±20–30 px). Never strips of `fillRect` (vertical seams).
-- **Line**: key lines 2.4–3 px; large contours are variable-width filled strokes, tapered at both ends, with ±20–35 % low-frequency width jitter. Distant things get a grey key line or none.
-- **Motifs of the medium**: mist as long rounded flat bands (suyari-gasumi) fading at both ends; pines with flat-topped **needle pads**; fields as high, flat, parallel layers whose cross lines are **parallel and slanted**, never converging; rain as two sets of fine straight lines at slightly different angles under a sumi bokashi sky; water as banded blues with bokashi between bands, foam and spray left as paper.
-- **Seal**: characters cut out of red, chipped edges. **Figures** are small in the landscape (roughly 80–130 px at full sheet), flat, with a clear silhouette; faces in a few strokes.
+## 3. Colour
 
-## 3. Colour logic
+| Role | Hex |
+| --- | --- |
+| Washi paper | #F1E7D0 |
+| Sumi ink (key line) | #22201D |
+| Deep indigo (bokashi, water) | #2B4C6F |
+| Pale blue | #8FB3C9 |
+| Vermilion (seal, one garment) | #C8452C |
+| Ochre (earth, roofs) | #C9A04A |
+| Sage green (pines, hills) | #7E9A6B |
+| Soft pink (dawn sky, blossom) | #E4B6A6 |
 
-- **A pigment set, not a colour wheel**: 6–9 flat hues, each printed from its own block, over the paper ground. No gradients except bokashi, no shading on forms.
-- **Sumi key line** over everything; **paper is the white** (no white pigment for foam, snow, mist, blank sky).
-- **One dominant hue family** carries sky and water (in the 19th-century prints, Prussian blue); **red is rare**: seals, a sun, one garment or tab.
-- Far layers pale and low-contrast, near layers saturated with dark key lines.
-- Examples, one per film: an indigo-and-beni landscape (Prussian blue, pale blue, beni red, ochre, greens, sumi); a bijin-ga interior (pale pink, mauve, grey-green, lacquer black, a mica-grey ground); an autumn surimono (persimmon, ochre, grey-green, deep brown, one blue).
+- Pigments are muted and matte; never saturated digital colour.
+- Vermilion is rare: the seal and at most one object per view.
 
-## 4. Type & subtitles
+## 4. Type and on-screen text
 
-- **Subtitle = a horizontal cartouche**: a cream slip with a thick + thin ink border and a small red seal at the left; Shippori Mincho (500) in sumi, centred near the bottom. It "prints" in with the reveal mask and fades out. Hold ≥ max(1.8 s, speech + 0.6 s). It covers the bottom ~150 px: keep ground lines and figures above it.
-- **View cartouche**: vertical cream slip, thick + thin border, a pale tab with the series title, the view title below in a brush font (e.g. Yuji Syuku), a seal beside: the "full stop" of each view. Titles live on the print as cartouches and seals, never as floating type.
+- Subtitles sit in a horizontal cartouche: a cream slip with a thick and thin ink border and a small vermilion
+  seal at the left; Cormorant Garamond 500 in sumi, about 34 px, near the bottom. It prints in with the reveal mask;
+  held at least max(1.8 s, speech + 0.6 s). Keep figures and ground lines above it.
+- View cartouche: a vertical cream slip with a pale tab for the series title, the view title in a brush-like
+  face (Yuji Syuku), a seal beside it: the full stop of each view.
+- Titles live on the print as cartouches and seals, never as floating type.
 
-## 5. Motion quality
+## 5. Motion
 
-- Prints are still. **Most of the frame does not move**; each view has one or two small actions (steam, rain, a lantern, a falling leaf).
-- **Figures and nature step at 8 fps**; rain and fast water at **12 fps**; **the camera moves on ones (24 fps)**. A stepped camera judders.
-- **Printing reveal**: each block appears over ~0.3 s with a diagonal baren sweep with a noisy edge, sliding 5–6 px into registration as it lands (pure noise looks like mould).
-- Cartouches drop in (fade + a short slide); a seal *stamps* (scale ~1.35 → 1 in 0.2 s).
-- A native move needs a **held beat of about a second** to be read; a peak flashed in under a second reads as noise.
+- Prints are still. Each view has one or two small actions: drifting snow, slanting rain, a lantern swaying,
+  a sail moving, steam from a teahouse.
+- Figures and nature step at 8 fps; rain and fast water at 12 fps; the camera moves on ones (24 fps).
+- Printing reveal: each block appears over about 0.3 s with a diagonal baren sweep with a soft noisy edge,
+  sliding 5-6 px into registration as it lands.
+- Cartouches drop in with a fade and short slide; a seal stamps (scale 1.35 to 1 in 0.2 s).
+- What never moves: the composition's key lines once printed.
 
-## 6. Camera grammar
+## 6. Camera
 
-The camera moves *over* prints and between them; it never rotates in 3D space inside one. Opening and ending come from the topic.
+- Locked frame on one sheet: reading a print on a wall.
+- Handscroll slide right to left through the mounting gap: travel, the next station.
+- Very slow push toward a framing device (a window, a gate, a bridge arch): attention narrowing.
+- Tilt past the border into the mount: something larger than the print.
+- Pull back from one sheet to the whole series: the collection seen whole.
+- Pan across a triptych: one scene too wide for one sheet.
+- Hard cut to a blank sheet: a held breath, ma.
+- Allowed transitions: scroll slides, printing reveals, a wash back to paper, a cut to blank.
 
-| Move | What it expresses | Can serve |
-|---|---|---|
-| Locked frame on one sheet | Reading a print on a wall | a place; a portrait; a still moment |
-| Handscroll slide, right → left through the mounting gap (shorter slides = urgency) | Travel, the next station | a journey; a sequence of steps; a race |
-| Very slow push toward a framing device (a window, a fan, a gate) | Attention narrowing | discovery; longing; a detail that matters |
-| Tilt past the border into the mount | Something larger than the print | a flood; a rumour; a giant |
-| Pull-back from one sheet to many | The series seen whole | a summary; a timeline; a collection |
-| Crash-zoom into the texture (grain, specks, fibres) | The medium itself becomes the image | a dream; a breakdown; a memory dissolving |
-| Pan across a triptych (three sheets side by side) | One scene too wide for one sheet | a procession; a battle; a festival |
-| Hard cut to a blank sheet | Ma (間), a held breath | aftermath; a pause before a decision |
+## 7. Music
 
-Framing: bold cropping and extreme foreground elements (a branch, a post, a lantern crossing the frame) are native; depth by stacking, never by perspective. Allowed transitions: scroll slides, printing reveals, a wash back to paper, a cut to blank. No cross-dissolves, no 3D flips.
+- Format is art: image and sound first, little or no narration.
+- A breathy end-blown flute lead, a plucked lute (pluck voice in a shamisen-like register), koto-like dan tranh
+  for flowing water, a deep barrel drum (taiko-like) for weight, struck rarely.
+- Free tempo or a slow 60-70 bpm, built on a pentatonic mode with half steps (in-scale colour).
+- Silence is structural: each view ends with a rest; the blank sheet gets total silence.
 
-## 7. Sound palette
+## 8. Sound
 
-- **Japanese instruments, not piano and pads**: shamisen (`core/audio/pluck.py shamisen`, with sawari buzz), shakuhachi, koto, taiko and shime-daiko, kotsuzumi / ōtsuzumi calls, hyōshigi (wooden clappers), a small bell.
-- **Modes**: miyako-bushi (in scale), yō, ritsu; long breathy tones with a slide into each note and *meri* drops at phrase ends suit the shakuhachi; the shamisen can hold a pulse or an ostinato.
-- **Techniques, as options**: absolute silence as *ma* (cut reverb tails too); a single sawari note left ringing; free-rhythm breath phrases against a steady pulse; clappers that accelerate (the kabuki curtain call); a taiko heartbeat that tightens into a roll; a koto glissando for a turn of season; a drum call (*kakegoe*) before an entrance.
-- **Foley follows the material**: paper (baren rub = band-passed noise with a slow circular modulation; scroll slide; seal = low thump + tacky peel), wood (block set down, hollow steps), glass (wind chime), water, birds and insects of the season.
-- **Voice**: calm, few short lines, like a poem written beside the print. Duck music ~8 dB under voice, ambience ~4 dB. Loudness −14 LUFS; `mux.sh` grain **0** (the paper is the grain).
+- Paper rustle under scroll slides, the soft press of the baren for each block, a temple-bell-like chime for a
+  seal, wind through pines, rain on a roof.
+- Quiet and sparse; each view gets one sound bed and one accent.
 
-## 8. Native moves
+## 9. Signature moves
 
-A menu: use the ones your story needs.
+- A series of views: one constant subject placed differently in each composition.
+- The handscroll: the camera slides and the next print arrives instead of a cut.
+- Printing block by block: key line first, then each colour lands slightly off and snaps into register.
+- Paper is the white: snow or mist floods the frame and washes the print back to a blank sheet.
+- The frame is an object: something big enough breaks out of the border into the mount.
+- Alternate impressions: the same key block reprinted with day and night colour blocks.
 
-- **A series of views.** One constant subject in different compositions; the story is told by *where it sits in the frame* each time. *Fits content like:* one building through a century; a product in five homes; the same street in four seasons.
-- **The handscroll.** Scenes don't cut; the camera slides right to left and the next print arrives. *Fits content like:* a supply chain; the stations of a pilgrimage; the steps of a recipe.
-- **Printing, block by block.** Key line first, then each colour lands slightly off and snaps into register. *Fits content like:* a building going up; an idea taking shape; a character being "made" for the story.
-- **Paper is the white.** Foam, snow, mist and blank sky are unprinted paper; white can flood the frame and wash the print back to a blank sheet. *Fits content like:* a snowfall that erases a town; forgetting; a clean start.
-- **The frame is an object.** Border, cartouche and seal are physical; something big enough breaks out of the border into the mount. *Fits content like:* a festival that can't be contained; a legend; a runaway success.
-- **Alternate impressions.** The same key block reprinted with different colour blocks (day → night, spring → winter). *Fits content like:* before and after; a city lit at night; two lives in one house.
-- **The triptych.** A scene split across three sheets that join. *Fits content like:* three generations; a panorama of a harbour; a debate between three voices.
+## 10. Pitfalls
 
-## 9. Pitfalls of the medium
+- Copying famous prints, especially a giant curling wave or a well-known mountain composition.
+- Gradients everywhere; bokashi belongs to sky and water edges only.
+- Smooth, constant animation; prints are still.
+- Stereotyped figures or costume cliches; draw people with the same care as landscapes.
+- Digital glows, drop shadows or lens effects.
 
-- Bokashi from `fillRect` strips leaves vertical seams → build it per pixel.
-- Too much speckle or fibre makes dark areas look like sandpaper or scratched film → specks α ≈ 0.3, fibres α ≈ 0.09.
-- A perspective grid for fields looks digital → parallel, slanted, flat layering.
-- Pine clusters drawn as half-discs look like parasols → flat pads with needle fans.
-- Offset curves self-intersect at tight bends → build inner lines from the gentle side of the contour; force control points x-monotonic.
-- Breaking out of the print must escape **both** the sheet clip and the frame clip.
-- A seal drawn with `multiply` vanishes on dark ground → `source-over` there.
+## 11. Building it
 
-## 10. Engine
+- 2D canvas with each view built as ordered layers (key block, then colour blocks) drawn as vector shapes with
+  texture masks; registration offsets animate on reveal.
+- Bokashi as a vertical gradient clipped to its block; wood grain and paper fibre as shared noise textures.
+- The handscroll is a long strip of mounted prints translated right to left; triptychs are three sheets on one mount.
+- For 3D parallax, three.js planes with the same flat textures and an orthographic-leaning camera.
+- Assets: none required; a CC0 paper texture from ambientCG is optional.
 
-In `demo/`: `print.js` (paper, woodgrain, baren, specks, blocks, bokashi, carved lines, reveal masks, cartouche, seals: the reusable core), `nature.js` (mountains, pines, rocks, rain, birds), `wave.js` (banded water, fractal claws, spray), `traveler.js` (flat figure rig), `views.js` (prints as cached blocks + per-frame `paint()`), `main.js` (camera, scroll, reveal, subtitles), `music/score.py`. Instrument recipes and commands: [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/ukiyoe/DEMO.md#build-notes).
+## 12. Range
 
-## 11. Variation space
-
-You decide the constant subject (or none), the number of views, the characters, the opening, the ending, the camera path, the pacing and the pigment set. All far from our demo:
-
-- Structures: **alternate impressions** (one key block of a single street, reprinted for dawn, rain, festival night and snow); **a triptych unfolding** (three sheets revealed one at a time, the story only readable when all three join); **a print being made** (the carver's blocks, one per shot, each block's colour telling one chapter).
-- Openings: **a close crop** (an extreme foreground detail, a lantern or a sleeve, fills the sheet; the pull-back finds the print); **the bare block** (carved wood inked, the paper laid on, the baren rubs; lifted to reveal the first print); **the mount first** (a closed scroll unrolls to its first sheet).
-- Endings: **a seal alone** (the print fades back to paper, only the red seal remains); **the album closes** (sheets stack like pages, the cover lands); **the last print left unfinished** (key line only, colour blocks never land).
-
----
-
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/ukiyoe/DEMO.md). Read it after your treatment exists.
-
-
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `DESIGNED/CHIME` — search word "bell"
-- `FOLEY/PAPER` — search word "paper"
-- `IMPACT/HIT` — search word "thump"
-- `AMBIENCE` — search word "wind"
-
-**Motion profile**: camera rig `calm` (kit `motion/motion_pro.js` `RIGS`); slow, staged, push-through; typical move 16–24 frames; default curve `softLand`, never linear; text reveal `focus` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: shamisen, shakuhachi-like flute, taiko; miyako-bushi scale, silence as ma. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead flute (GM 73), pulse pluck:shamisen (GM 106). Drums: taiko (GM 116). Groove reference `east-asian`; mode `in`; never piano, violins, cellos, supersaw. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: B (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- Travel films: the stations of a route as a print series.
+- Poetry readings: one view per verse.
+- Craft and culture explainers about printing itself.
+- Seasonal greetings: one place through four seasons.
+- A product's journey from maker to home as a handscroll.

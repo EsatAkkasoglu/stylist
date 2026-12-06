@@ -1,132 +1,123 @@
-<!-- Stylist edition of lemo-opuscar `papercut-red` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Red Paper-cut — Style Prompt
+# Red Paper-cut
 
-> Chinese window-flower paper-cuts brought to life: jointed red cut-outs on paper grounds, where the cut *is* the drawing and the holes are where the light gets in.
-> References (grammar only): folk window flowers of Shaanxi and Yuxian (sawtooth, crescent, cloud and swirl cuts, fold-symmetric rosettes, *yin* and *yang* cutting); the 1958–59 Shanghai Animation Film Studio cut-paper shorts (jointed figures, profile acting, paper layers in parallax). Copy no studio character, no named artist's work and no real motif sheet: generate every pattern from code, and never name the references in the film.
+> Folded red paper is snipped once and opens into a lace of blossoms, fish and lanterns that glows when lamplight shines through its holes.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-Every visible thing is **a piece of paper that was cut with scissors** and laid flat on another sheet. There is no painting, no gradient shading, no outline stroke: detail, volume and expression come only from **what was cut away**. Red paper is the hero material; grounds are paper too (a light paper by day, a deep dyed paper by night). Characters are **jointed cut-outs** (head, torso, upper and lower limbs pinned at rivets) animated in hard 12 fps steps.
+The folk paper-cut of East Asian festival windows: one sheet of thin red paper, folded and cut with scissors
+or a blade into symmetric lace, then pasted on a window or lit from behind. Figures are flat cut-outs pinned
+at rivet joints, moving in hard poses like shadow puppets made of paper. The feeling is warmth, luck and
+handwork at the turn of the year. It is not a generic flat vector look (edges are cut, with tiny tabs and
+uneven kerf, and every shape must hang together as one sheet) and not a shadow-puppet play (colour is red
+on cream and light shines through holes, not silhouettes on a screen). Honour the craft; never caricature
+people, and use no written characters, real seals or religious icons unless the user supplies and asks.
 
-Not shadow puppetry: no light behind a screen, no translucent dyed hide, no rods. Here the paper is **front-lit and opaque**; backlight is a special event you save for the moment that needs it. Not flat vector art (no strokes, no gradients), not a silhouette film (every shape's interior is cut).
+## 2. Materials and rendering
 
-## 2. Materials & rendering
+- Paper: a thin sheet with fibre texture (ambientCG paper, multiplied at 10 percent), a tiny edge darkening
+  (0.5 px) on every cut, and slight translucency: lit from behind, red becomes a deep glowing orange-red.
+- Cut language: crescent "moon" cuts, sawtooth borders (teeth 4-6 px), swirl curls, dot punches, scale and
+  wave patterns; positive (yang) cuts keep lines, negative (yin) cuts keep areas. Lines are at least 3 px
+  wide, and every island is connected to the sheet by a bridge.
+- Layers: up to five paper planes in 3D (three.js) with real parallax and soft drop shadows (offset 6 px,
+  blur 10 px, 25 percent) onto a cream or window-light ground.
+- Folding: a flap split into about 16 strips, each compressed by cos(theta) and enlarged along the fold by
+  1 + 0.28 x height, darker as it stands up, a lighter back colour past 90 degrees, a crease line after.
+- Back-light: a warm lamp behind a cut-out turns its holes into light and projects the pattern on the world
+  (a projected texture with blur proportional to distance).
+- Motifs (invent arrangements): plum blossom, fish with curling fins, lanterns, clouds, waves, a rooster,
+  rosettes with 8- or 12-fold symmetry, a moon gate, pine boughs.
 
-- **Paper grain:** a neutral-grey texture in `soft-light` inside each piece (dye mottling, fibres, specks), then the piece's alpha restored with `destination-in`, so holes stay holes.
-- **Cut edge:** every silhouette is a polyline with a slight low-frequency wobble (hand-cut), a 1 px light rim upper-left and a dark rim lower-right (the cut face). Architecture and machines use straight segments + wobble, never smoothing.
-- **Paper thickness:** each piece casts a tight soft shadow on the layer below; stacked folded paper shows 2–6 offset darker edges.
-- **Figures: red block + yin lines.** Every figure piece gets an **inset contour** (a thin slit a few units inside the outline): the classic double outline, which also separates red-on-red overlaps (an arm over a coat).
-- **Folk cutting vocabulary** (`demo/motifs.js`): sawtooth rows (fur, grass, tiles, fringe), serrated edges, crescents (scales, quilting), swirls (joints), clouds, rosettes, plum, coin, tapered slits.
-- **No floating islands.** A closed ring cut would drop its centre out of real paper. Eyes are two crescents (upper and lower lid) that leave bridges, plus a pupil *hole*.
-- Faces never morph: expressions are **swappable face pieces** (smile, surprise, fear, determined, asleep).
-- **The rosette (团花)** is designed as one 45° wedge and mirrored 8× (D4); other folds give 2×, 4× or 6×. Alternate rings of *yang* cut (band cut away, red lines left) and *yin* cut (lines cut out of a red field). Fold seams leave faint crease lines: keep them, they are true to the craft.
-- **Light:** front-lit scenes use the paper as is. Night: `frame × lightmap` + warm pools, then **emissive** backlit pieces (light × paper transmission via `multiply`; holes at full light), a two-level bloom and optional rays. Keep bloom low enough that the pattern stays legible at the centre.
-- **Projected pattern:** a piece's hole mask, squashed onto the ground and added with `lighter`; on a character, masked by its layer alpha over a solid warm spot, so cut features still read as holes.
+## 3. Colour
 
-## 3. Colour logic
-
-- **China red** (around `#d2201f`, range `#c8102e`–`#d7261e`) is the hero material. Depth and role are shown by **paper tones one step apart**, not by shading: near pieces one step brighter, far pieces one step darker, an antagonist or a heavy object one step deeper.
-- **Ground and hero must be different paper families.** If background and hero are both red, the silhouettes stop popping. At night, all background layers are one dark dyed family and only the pieces that matter to the story are red; by day, a light paper ground with red and pale-red layers.
-- **Gold foil** is an accent kept for one late moment (a sun, a title, a coin); never a second main colour.
-- Examples of ground families: indigo night papers (far layers lighter blue, near darker); a warm rice-paper day with pale-red far hills; a jade-green or black paper for a story that isn't festive. Choose from the topic.
-
-## 4. Type & subtitles
-
-- **Subtitles are a paper strip in the world**, e.g. a red banner (横批) darker than the picture's reds so cream text holds, serrated edges, swallow-tail ends; a sturdy OFL serif (e.g. Fraunces SemiBold) around 44 px, low, with a paper shadow. It drops in on two 12 fps steps, like a couplet being pasted. Hold ≥ max(1.8 s, speech + 0.7 s); never overlap.
-- **Titles** are cut-out letters (*yang*-cut, counters are real holes) popping in letter by letter on 12 fps steps, with sawtooth border strips and a seal cut by code.
-- Small credits may be printed ink on paper.
-
-## 5. Motion quality
-
-- **Characters step at 12 fps** (pose sampled at `floor(t·12)/12`); **camera, light, weather, flames and flying pieces move on ones** at 24 fps.
-- Rigs pin pieces at rivets (neck, shoulders, elbows, hips, knees, jaws, tails). Hard poses, tiny eases, 1-frame overshoots ("pop" = 1.15× for one step). Weight comes from **size and camera shake**.
-- In profile, a raised near arm crosses the face: keep hands forward of the face or let a prop cover them.
-- **Folding:** the flap is split into ~16 strips; each is compressed by cosθ and enlarged along the fold by `1 + 0.28·height` (fake perspective), darkened as it stands up, in a lighter back colour past 90°, with a growing shadow and a crease after. About half a second per fold, each on a hit.
-- **Cutting:** the pattern is revealed through a mask of circles along the scissor path; the offcut drops once the outer edge is passed; blades open and close on a subdivision of the beat; scraps flutter out and land.
-- **Unfolding:** successive unfolds a fraction of a second apart, each flap swinging from folded to flat with ease-out (the "pa!" snap), then a scale bump and warm flash on the accent.
-
-## 6. Camera grammar
-
-A vocabulary, not a route. Opening and ending come from the topic.
-
-| Move | What it expresses | Can serve |
+| Role | Hex | Use |
 |---|---|---|
-| Extreme close-up tracking the scissor tip | making; attention to craft | a beginning of work; a precise act; a signature |
-| Flat front view, locked | the cut-out as an emblem | a title; a statement; a family portrait |
-| Slow pan across paper layers (parallax) | a world laid out | a village, a route, a timeline |
-| Low wide, a shape standing up from the ground layer | scale, threat | a storm; a rival; a deadline arriving |
-| Top-down tabletop | the craft as plot | folding, cutting, assembling, sorting |
-| Push toward a lit piece, pull back to many | one act spreading | influence; a network lighting up |
-| Page turn / sheet peel | time or place changing | day to night; before and after; chapters |
-| Pull back to an object in a room | the film was a thing someone made | memory; a gift; a tradition |
-| Rotation around a rosette's centre | order, repetition | a cycle; a team |
+| Festival red | #C8102E | the paper, most figures |
+| Deep red | #8E0C22 | shadow layers, subtitle banner |
+| Glow red | #F0432F | red paper lit from behind |
+| Cream | #F4E9D4 | ground, wall, window paper |
+| Gold | #D9A441 | rare accents: lantern tassels, the seal, the title edge |
+| Ink black | #1C1414 | night ground, deep background |
+| Lamp | #FFC76B | light coming through holes |
 
-Framing: layers stay parallel to the screen; depth comes from parallax and paper tones, never from perspective. Transitions are paper actions (fold, page turn, peel, a sheet flying off, a cut through the frame); no dissolves.
+Rules: red on cream by day, red and lamp on ink by night. Gold appears at most twice per frame. No gradients
+on the paper itself; tone comes from layering, light and shadow.
 
-## 7. Sound palette
+## 4. Type and on-screen text
 
-- **Foley follows the material:** scissors = metallic shear sweep (2.5–9 kHz) + a short ring + a fibre crack; folds = swish + crease tap; unfold = sharp snap; heavy steps = *cardboard* thud, not flesh; paper peel; pasting = a palm pat; match strike, puff; firecrackers = dense clicks 20–60 ms apart with low booms.
-- **Instruments:** a bright Chinese chamber ensemble, not piano and strings and not the opera percussion of shadow puppetry: pipa (tremolo on long notes), zheng (`dan_tranh`: broken chords, glissandi, tremolo), erhu (glides), dizi (flute), sheng or yangqin colours, woodblock, small and big gong, frame drum. Pentatonic modes.
-- Options: one snip = one beat subdivision; a rising zheng run, one note per thing that appears; a frame-drum heartbeat for weight; one big gong saved for one accent; total silence for a held breath.
-- **Voice:** warm storyteller, few lines. Duck music ≈ 9 dB and foley ≈ 3 dB under the voice; keep impacts out of voice windows. Folk names may need an `asr` alias in `lines.json`.
-- Mix to −14 LUFS, **no film grain** (the paper fibres are the texture).
+- Fraunces SemiBold for subtitles, about 44 px, cream on a deep red paper banner with sawtooth edges and
+  swallow-tail ends, low in frame with a paper shadow. It drops in on two 12 fps steps, as if pasted.
+- Titles are cut-out letters (counters are real holes) popping in letter by letter on 12 fps steps, framed by
+  sawtooth strips and closed with a square seal cut from an invented geometric mark.
+- Small credits may be printed ink on cream paper, Fraunces Regular 24 px.
+- Hold at least max(1.8 s, speech + 0.7 s); cues never overlap.
 
-## 8. Native moves
+## 5. Motion
 
-A menu: use the ones your story needs.
+- Characters step at 12 fps (pose sampled at floor(t x 12)/12); camera, light, weather, flames and flying
+  pieces move on ones at 24 fps.
+- Rigs pin pieces at rivets (neck, shoulders, elbows, hips, knees, jaws, tails). Hard poses, tiny eases,
+  one-step overshoots (a pop to 1.15x for one step). Weight comes from size and camera shake.
+- In profile, keep a raised near arm forward of the face or let a prop cover the overlap.
+- Folds take about half a second each and land on a percussion hit.
+- Camera moves are slow and staged: 16-24 frames for short moves, push-throughs for scene changes.
 
-- **Fold – cut – unfold.** Fold a sheet 2/4/8 times; one cut becomes many. Put the unfold on a strong beat. *Fits content like:* one teacher, many students; a single design mass-produced; one seed becoming a field.
-- **Holes are light.** A cut-out lit from behind glows deep red, every hole glows, and the pattern is projected onto the world. *Fits content like:* an idea shining through a person; a lighthouse; a window at night in a story about home.
-- **Symmetry replicates.** A mirrored motif peels off and multiplies (rosette → window flowers → fireworks). *Fits content like:* a franchise; cell division; a song spreading through a crowd.
-- **Scraps have a future.** The bits that fall while cutting come back later (as snow, confetti, stars). *Fits content like:* recycling; leftover time; small failures that add up.
-- **Everything is one flat sheet.** Things share the same cuts, so a ridge can stand up and be a creature, or a wave become a road. *Fits content like:* a landscape that becomes a map; a factory that turns out to be one machine; a zoom out to the made object.
-- **Mirrored pair.** Two figures cut from one folded sheet. *Fits content like:* twins; a partnership; before/after of the same person.
+## 6. Camera
 
-## 9. Pitfalls of the medium
+- Extreme close-up tracking the blade tip: making, attention to craft, a beginning.
+- Flat front view, locked: the cut-out as an emblem, a title, a family portrait.
+- Slow pan across paper layers with parallax: a village, a route, a timeline.
+- Top-down tabletop: folding, cutting, sorting as the plot.
+- Push toward one lit piece, pull back to many: one act spreading.
+- Rotation around a rosette's centre: order, a cycle.
+- Pull back to the paper-cut pasted on a real window: the film was a thing someone made.
+Transitions are paper actions: fold, page turn, peel, a sheet flying off, a cut through the frame. No dissolves.
 
-- **Red on red** reads as one blob → different ground family, near/far paper tones, inset contours for overlaps.
-- **Darkening a layer through the light map** also darkens what covers it → tint the layer itself (multiply + restore alpha).
-- **A flat cos-squashed flap reads as a sliding card**, not a fold → strips with fake perspective, darken as it stands up, show the back colour.
-- **Cut reveal shows the uncut stack through the holes** → stack thickness inside the "uncut" mask only; the cut part gets its own offset copies.
-- Scissors pointing backwards → the blade axis follows the direction of travel, the rivet a little behind the cutting point.
-- Blank frames between shots → overlap outgoing and incoming paper actions.
-- Engine traps (`put()` transforms, piece boxes, test pages) are in DEMO.md build notes.
+## 7. Music
 
-## 10. Engine
+A bright East Asian chamber ensemble in a pentatonic mode: plucked lute (pipa voice) for the lead, a two-string
+bowed fiddle (erhu voice) for the counter-melody, a plucked zither (dan_tranh) for running patterns, and large
+barrel drums for the folds and the climax. No piano, no Western strings. 96-112 bpm in duple metre, G major
+pentatonic. Arc: zither alone with the first cut, lute enters as figures come alive, drums on each big unfold,
+a full festive statement for the lantern ending. A two-beat silence before the final unfold.
 
-In `demo/`: `paper.js` (paper textures, piece builder: fill, cut, inset, edge, grain, shadows, transmission), `motifs.js` (folk pattern library), `rig.js` (2D affine rig helpers), `tuanhua.js` (8-fold rosette from one wedge × D4), `light.js` (night lightmap, backlit pieces, bloom, rays, masked projected light), `fold.js` (fold – cut – unfold sequence), `hud.js` (subtitle banner, cut-letter text); `?test=` pages draw model sheets from the real engine. A first test not in the demo: a bicycle from `paper.js` pieces (`sawRow` spokes), wheels riveted in `rig.js`, rolling on 12 fps steps.
+## 8. Sound
 
-## 11. Variation space
+- Paper foley carries the film: scissor snips (two-blade metallic click with paper tear), the soft thud of a
+  sheet landing, crisp folds, a rustle when a banner drops.
+- A small metallic chime when a lantern lights; a drum thud when a large figure lands.
+- Snips are close and present (they are the craft); ambience is a quiet room or soft winter wind outside.
 
-You decide the structure, the cast (or none), the sets, the paper families, the opening, the ending, the camera path, the pacing and which native moves carry the story. All far from our demo:
+## 9. Signature moves
 
-- Structures: **a year of twelve cuts** (a zodiac or calendar wheel, one wedge per month, rotating); **an assembly line** (a product built piece by piece from cut parts, each part a pattern); **a letter** (a folded message unfolds panel by panel, each panel a scene).
-- Openings: **a finished pattern** (a full rosette, then one piece falls out and walks away); **an empty ground** (a blank sheet, one fold crease appears); **a crowd of cut figures** already dancing, parallax full.
-- Endings: **refold** (the world folds back into a small square that is handed to someone); **scraps settle** (every offcut drifts down into a new pattern); **backlit only** (the lights go off except behind one cut piece, which projects the last image on the wall).
+- Fold, cut, unfold: a sheet folded 2, 4 or 8 times, one cut, many shapes open on a strong beat.
+- Holes are light: a back-lit cut-out glows and projects its pattern onto the world.
+- Symmetry replicates: a rosette peels off and multiplies into window flowers, then fireworks.
+- Scraps have a future: the bits that fall while cutting return as snow, confetti or stars.
+- Everything is one sheet: a ridge stands up and becomes a creature; a wave becomes a road.
+- Mirrored pair: two figures cut from one folded sheet move as twins.
 
----
+## 10. Pitfalls
 
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/papercut-red/DEMO.md). Read it after your treatment exists.
+- Shapes that could not be cut from one sheet (floating islands, lines thinner than a blade can leave).
+- Smooth vector gradients and perfect edges with no paper texture: it reads as clip art.
+- Writing characters you cannot verify, real seals or religious symbols; stereotyped faces or costumes.
+- Everything moving on ones: the paper loses its weight.
+- Western orchestral scoring or a generic "oriental" riff.
 
+## 11. Building it
 
----
+- Generate cut patterns procedurally on a 2D canvas: draw one wedge (1/8 or 1/12) with crescents, sawtooth and
+  dots, then mirror and rotate; check connectivity with a flood fill so no island floats.
+- Render each layer as a texture on a three.js plane; back-light with a light behind a semi-transparent
+  material and a projector texture onto the ground.
+- Puppets: pieces as separate textures parented at rivet pivots; animation sampled on 12 fps.
+- CC0: ambientCG paper textures, Poly Haven interior HDRI for a window ending.
 
-## Stylist layer
+## 12. Range
 
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `FOLEY/MECHANICAL` — search word "metallic"
-- `IMPACT/HIT` — search word "thud"
-- `FOLEY/PAPER` — search word "paper"
-
-**Motion profile**: camera rig `calm` (kit `motion/motion_pro.js` `RIGS`); slow, staged, push-through; typical move 16–24 frames; default curve `softLand`, never linear; text reveal `focus` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: bright Chinese chamber ensemble: pipa, zheng, erhu, dizi. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead pluck:pipa (GM 107), counter erhu (GM 110), pulse dan_tranh (GM 107). Drums: taiko (GM 116). Groove reference `east-asian`; never piano, violins, cellos. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: B (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- Festive greeting: a family's window filling with paper flowers as the year turns.
+- Folk tale: a clever fisher outwits a river spirit, all in cut paper.
+- Craft film: how one fold makes eight petals, step by step.
+- Brand story for a tea house or bakery: the shop's front cut from one sheet.
+- Lesson on symmetry: 4-, 6- and 8-fold rosettes compared.

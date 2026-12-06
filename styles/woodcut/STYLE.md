@@ -1,145 +1,119 @@
-<!-- Stylist edition of lemo-opuscar `woodcut` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Woodcut Print — Style Prompt
+# Woodcut Print
 
-> A relief print that carves itself: every frame is a black wood block, and light only exists where a knife has cut it away. One colour at most, and only for the thing that burns.
-> References (grammar only): Frans Masereel *Passionate Journey* (1919) and Lynd Ward *Gods' Man* (1929), wordless woodcut novels told as a sequence of self-contained plates; Käthe Kollwitz's woodcuts, where emotion lives in the direction of the gouge; Gustave Doré's engraving, where line spacing and direction build light and volume. Never copy their plates, figures, borders or titles.
+> Black ink pulled from a carved block forms a world of gouged white lines, and each new shot lands like a fresh impression on rough paper.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-Each shot is **one printed plate**: black ink on laid paper, framed by a paper margin. It follows three rules of real relief printing:
+Relief printmaking: a plank of wood is carved with gouges and knives, inked with a roller and pressed onto
+paper, so the image is made of what was not cut away. Bold black masses, white lines that follow the form,
+stab cuts for texture, and the grain of the wood showing in big black areas. The feeling is weight, labour and
+old stories told plainly, like a wordless novel in pictures. It is not a copperplate engraving (no fine
+cross-hatching, no silvery tones) and not a linocut poster (no flat bright colours, no smooth gouge marks);
+it is rough, black, grained and serious.
 
-1. **Black is the wood, white is what the knife removed.** Light is *carved*: a bright area is many wide cuts, a dark area untouched wood.
-2. **Pictures appear by being carved.** Nothing fades in: cuts grow stroke by stroke along the form, coarse gouges first, fine lines after.
-3. **The block is a mirror.** Letters read backwards until the paper is pulled; that reversal is the style's own transition.
+## 2. Materials and rendering
 
-Not copperplate engraving (no swelling burin lines on white, no crosshatch built up from white ground), not linocut poster art (no flat colour areas), not a black-and-white photo run through a threshold filter (the cuts must follow the form).
+- Two values only: ink and paper. Tone comes from the density and width of white cuts, never from grey fills.
+- Cuts: tapered strokes (wedge-shaped, starting thin, swelling, ending sharp) 1.5-8 px wide at 1080p, following
+  the form of each body part in its local space (contours on round forms, parallel lines on flat ones).
+- Stab cuts: short tapered dots for texture (stars, rain, gravel); wood grain in large blacks as faint lighter
+  streaks (a stretched noise at 6 percent).
+- Print shader over everything: ink coverage noise (small paper-white speckles where the ink missed), a soft
+  edge spread of 0.5 px, paper fibre texture, and a slight emboss at line edges.
+- One colour plate allowed: a warm red or ochre printed as a second block, slightly out of register (2-3 px).
+- Frames: images sit as plates with a printed border and a paper margin around them, like pages of a book.
 
-## 2. Materials & rendering
+## 3. Colour
 
-- **Print frame**: the printed image area sits inside a paper margin; the wider bottom margin holds captions. The image edge is the block edge: ragged ink, never a clean rectangle.
-- **Knife classes** (widths in 1080p pixels at 1× camera):
-
-| Tool | Width | Use |
+| Role | Hex | Use |
 |---|---|---|
-| Knife `k` | 1.2–2 | contours, the white outline that separates a black figure from a black ground |
-| V-gouge `v` | 2–8 | hatching, hair, beard, fine light |
-| U-gouge `u` | 10–22 | rays, sky sweeps, the first rough-out |
-| Stab `stab` | r 3–8 | snow, sparks, flecks of loam, wood chips |
+| Ink | #16130F | the block: masses and lines |
+| Paper | #EDE3CF | cuts, margins, light |
+| Aged paper | #D8C9AA | margin edges, paper texture lows |
+| Plate red | #A8322A | the single colour plate, used sparingly |
+| Ochre | #C08A3E | alternative colour plate (light, fire) |
+| Grain | #2A241D | wood grain in large black areas |
 
-- **Hatching (Doré grammar in wood)**: line **direction follows form** (a round object is wrapped in arcs, slopes follow the fall line, fire and light radiate, cloth follows its folds). **Width follows tone**: bright = wide cuts almost merging into white, mid-tone = thin cuts, dark = no cuts. Far = dense and fine, near = sparse and coarse. Every line is a separate cut (30–160 px, blunt entry, tapered exit, chipped edge), never a continuous machine line.
-- **Figures**: black silhouette + white knife halo + grazing-light hatching on the lit edge only (light z ≈ 0.2, so flat areas stay black). **Skin carved white, features left black** (the wordless-novel rule).
-- **Close-ups (hands, objects)**: sculpt a small height field (capsules, blobs, planks, creases), light it and run it through `woodcutFilter` (§10), so cuts follow the isophotes like an engraver's.
-- **Printing**: the mask (white = cut) goes through a WebGL2 compositor: knife burr on edges, ±6 % ink unevenness, wood-grain streaks, specks where ink didn't take, a mottled colour plate with a small fixed misregistration. Block mode: glossy inked wood with grain sheen, pale wood in the grooves.
+Rules: black on paper first; the colour plate is a story device (one lit window, fire, blood, sunrise), spread
+and withdrawn deliberately. Never grey on grey: every area is either black mass with white cuts or white with
+black lines.
 
-## 3. Colour logic
+## 4. Type and on-screen text
 
-- Two values carry everything: near-black ink and warm laid-paper white. The raw wood colour appears only in shots that show the block itself.
-- **At most one colour plate**, printed only where white has been carved, so it glows out of the cuts and never sits on the black. A colour plate over ink is nearly invisible, so plan it on carved white.
-- The colour is reserved for the one thing that matters (a flame, molten metal, a heart, a signal lamp). It can spread at a peak and shrink to a single highlight afterwards; it is never decoration.
-- Examples of a plate: a burnt copper-orange for heat; a cold Prussian blue for water or night; a deep oxblood for a wound or a seal. Choose it from the topic.
+- Captions are letterpress in the paper margin below the plate, never over the image: IM Fell English 40-44 px
+  in ink, through the same print shader. Ink comes up in 0.1 s with no slide and fades over 0.15 s. Hold at
+  least max(1.8 s, speech + 0.6 s).
+- Titles are carved, not typed: IM Fell English SC cut into the block, mirrored when the block is shown before
+  the print is pulled.
+- Closing text is a fresh print: letterpress in the margin or carved out of a black panel.
 
-## 4. Type & subtitles
+## 5. Motion
 
-- **Captions are letterpress in the paper margin**, below the plate, like a plate caption in a woodcut novel. They never cover the image. A letterpress old-style face (IM Fell English, OFL) around 40–44 px, in ink, pushed through the same print shader. The ink comes up in 0.1 s with no slide and fades over 0.15 s. Hold ≥ max(1.8 s, speech + 0.6 s).
-- **Titles are carved, not typed**: cut into the block (IM Fell English SC), mirrored if the block is shown before the print is pulled.
-- Any closing text is a fresh print: letterpress in the margin or carved out of a black panel.
+- Characters on twos (12 fps); camera, particles, fire and light on ones (24 fps). Cuts move with the limb and
+  do not boil; only fire and water re-cut every 2 frames as deliberate boil.
+- Every key action has anticipation (a few frames back), a 2-frame strike, a settle with a short shake.
+- Carve reveal: each stroke has its own start time and speed (0.08-0.35 s); reveal keys can be light-first
+  (bright areas, coarse to fine), radial from a point, or top-down.
+- A hard cut is a new impression: two frames of misregistration (a few pixels), then back.
+- Registration jumps slide in over 10-14 frames with snapSettle.
 
-## 5. Motion quality
+## 6. Camera
 
-- **Characters on twos (12 fps)**; camera, particles, fire and light on ones (24 fps). Hatching lives in each body part's local space, so cuts move with the limb and don't boil; only fire and liquids re-cut every 2 frames, as deliberate boil.
-- **Anticipation / action / follow-through** on every key action: a few frames back → a 2-frame strike → settle + a short shake.
-- **Carve reveal**: each stroke has its own start time and speed (0.08–0.35 s). Reveal keys: `light` (bright areas first, coarse to fine), `radial` (from a point: rays, a pour), `down`, or any function.
-- **Hard cut = a new impression**: two frames of misregistration (a few pixels, then back).
-- **Paper transition** (the one transition grammar): brayer rolls ink (a wet highlight sweeps) → paper lays down → baren spirals, the image soaks through → the sheet peels on a cylinder toward camera, heavy then fast, its back showing the mirrored show-through.
-- What never moves: the paper margin.
+- Track with the knife tip: making, the line as the story.
+- Continuous pull-back as cuts spread: a line becomes a world.
+- Locked plate: a page of a wordless novel, reading time.
+- Slow macro push on a carved close-up: patience, hands at work.
+- Snap zoom and hold: shock, the detail that breaks.
+- Frame within a frame (door, window, arch): distance, waiting.
+- Hard cuts on the beat, each a new impression: accumulation, days passing.
+- Rack between two plates via the peel: one state printed over another.
+Transitions are hard cuts or the peel of a sheet from the block; never a dissolve.
 
-## 6. Camera grammar
+## 7. Music
 
-The camera moves over the paper; the margin stays fixed. The knife tip, or the brightest cut, is the focus.
+Art or music-led, with a drone-sparse score: low cellos holding long tones, spiccato cellos for tense
+passages, pizzicato contrabass like footsteps, a log drum and woodblock for carving and cuts, timpani for
+the turning point, one tam-tam stroke at the climax. No synths or pads. 60-72 bpm, D dorian, with long
+silences between phrases. Arc: a single cello line over room tone, woodblock enters with the first carving,
+the strings thicken to the storm, then silence, then one warm low chord for the final print.
 
-| Move | What it expresses | Can serve |
-|---|---|---|
-| Track with the knife tip | Making; the line is the story | a first mark; a route drawn on a map; a signature |
-| Continuous pull-back as cuts spread | A line becomes a world; scale | a city from one street; a family tree; a reach of sound or news |
-| Locked plate | A page of a wordless novel; reading time | a decision; a portrait; the aftermath |
-| Slow macro push on a sculpted close-up | Patience, touch, labour | hands at work; a tool; a letter being read |
-| Snap zoom and hold | Shock; the detail that breaks | a crack; a wrong number; a face turning |
-| Frame in a frame (door, window, arch) | Distance, exclusion, waiting | a crowd outside; a sickroom; a border |
-| Hard cuts on the beat, each a new impression | Accumulation, a series of prints | offerings; days passing; a list of names |
-| Crane up from a detail to the whole | Consequence | a flood reaching a village; a light reaching faces |
-| Rack between two plates via the peel | One state printed over another | before/after; a promise kept; generations |
+## 8. Sound
 
-Opening and ending come from the topic. Framing: black masses on carved white or white on uncut black, never grey on grey; text only in the margin. Transitions: hard cut (new impression) or the peel; never a dissolve.
+- Gouge and knife foley: a dry scrape through wood, short chips falling; the hiss of a roller spreading ink;
+  the slap and peel of paper lifted from the block.
+- Metal tool clinks when a blade is set down; a low drone under dark plates.
+- A quiet workshop ambience (a stove, wind at a shutter) at low level between phrases.
 
-## 7. Sound palette
+## 9. Signature moves
 
-- **Instruments**: low strings (contrabass, cellos; spiccato, pizzicato), wood and skin (log drum, woodblock, frame drum), gran cassa, timpani, one tam-tam, synthesised struck metal (modal: 3–5 inharmonic partials + hammer transient); a bowed saw or hurdy-gurdy drone for a folk colour.
-- **Options**: withhold the timbre of the story's object until it appears; a metric modulation instead of a tempo jump; a modal shift inside a long decay; one drone under a locked plate.
-- **Foley follows the material**, all synthesisable: knife into wood (transient + band-passed fibre tearing tied to knife speed), chips, brayer tack, paper air, baren rasp, the wet peel; metals by size (large = low, small = high and pure); resonant objects as modal models plus echoes for distance.
-- **Silence is a tool**: near-silence with one faint ambience, or true digital silence before the loudest moment; the first sound after it is chosen.
-- **J/L cuts** carry sound across plates and peels.
-- **Mix**: music ducks ~8 dB under voice and a little under key foley; **foley ducks too** under voice. Pan hard transients off centre. −14 LUFS.
-- **Voice**: few lines, low and plain, like captions spoken; the plates tell the rest.
+- Light is carved: a burst of radial cuts from one point brightens the scene.
+- Carving is time: patient work on screen, cut by cut, stands for months or years.
+- Mirrored block to true print: a backwards word reads true when the sheet is pulled.
+- Stab cuts as texture: white dots freeze in the air, or are inked back in until the black is clean.
+- The one colour plate spreads and withdraws, carrying a single feeling.
+- Wordless sequencing: self-contained plates, few or no words, a silent gap between them.
 
-## 8. Native moves
+## 10. Pitfalls
 
-A menu: use the ones your story needs.
+- Grey fills or soft gradients: it becomes an ink filter, not a print.
+- Uniform, untapered lines; cuts that ignore form; hatching that boils.
+- Too much colour, or the colour plate in perfect register.
+- Smooth dissolves; type floating over the image.
+- Fine engraving detail that no gouge could cut.
 
-- **Light is carved.** A burst of radial cuts from a point. *Fits content like:* a power grid switched on; a scientific insight; a lighthouse restored.
-- **Carving = time.** Patient work on screen, cut by cut. *Fits content like:* a year of training; a building rising; a craft apprenticeship.
-- **Mirrored block → true print.** A backwards word reads true when the sheet is pulled. *Fits content like:* a vote result; a name cleared; a misunderstanding put right.
-- **Stab cuts as texture.** White dots can freeze mid-air or be inked back in until the black is clean. *Fits content like:* stars going out over a city; rain stopping; a disease receding on a map.
-- **The one colour plate spreads and withdraws.** *Fits content like:* a blood donation; a sunrise over a harvest; a single lit window in a blackout.
-- **Filter a sculpt or a frame** into form-following cuts. *Fits content like:* a portrait of a real person drawn from a photo; a machine part; an archive image re-cut.
-- **Wordless-novel sequencing.** Self-contained plates, few or no lines; a gap can be silent. *Fits content like:* a migration; a strike; a life in seven plates.
+## 11. Building it
 
-## 9. Pitfalls of the medium
+- 2D canvas or WebGL: draw each body part as an ink shape, then cut white tapered strokes generated from a
+  direction field (contour lines of a distance field, or flow along the part's axis), stored in local space.
+- Reveal: per-stroke start times sorted by a key (luminance, distance from a point), each stroke drawn by arc
+  length.
+- Print pass: ink-coverage noise, fibre texture (ambientCG paper), grain streaks in large blacks.
+- No images needed.
 
-- **White marks on white areas are invisible** → stab cuts need dark masses behind them.
-- **Hatching every surface looks like fur or rain** → grazing light; 3–6 cuts on the lit edge only.
-- **Black faces with white cuts don't read small** → skin white, features black, a black keep-line around white parts.
-- **Hand-drawn close-up props look like mittens and blobs** → height field + `woodcutFilter`.
-- **Short hatch segments with a tonal wobble turn into zig-zag chevrons** → long cuts (14–50 × spacing), one broad highlight band, a thin rim light, a stronger halo.
-- **Steam or smoke on top of the subject reads as flames** → draw it behind, so only wisps escape.
-- **Lazily cached strokes shared between shots** make frames depend on the render worker → every cache builds itself on first use.
-- **Fine hatching + ink noise + grain inflate the file** → a higher CRF with `-tune grain`; check a 1:1 crop. `woodcutFilter` NaN in flat areas → clamp before `sqrt`.
+## 12. Range
 
-## 10. Engine
-
-`demo/engine/index.js` (imports only `/core/lib.js`) carves and prints **any path or shape**, on two canvases: a **mask** (black = uncut, white = cut) and an optional **colour plate**. Main functions: `shape` (carved solid with halo and form-following hatching), `cutAlong` (a path as hand-cut strokes), `hatch` (streamline hatching of a region), `flecks` (stab cuts), `rays` (carved light), `drawStrokes`, `plate`, `woodcutFilter` (image or frame → cuts), `makePrinter(W,H).render` (print / block compositor). Reusable demo pieces: `demo/trans.js` (paper peel), `demo/hands.js` (height-field sculpts). Option table, a minimal example and the filter recipe: [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/woodcut/DEMO.md#engine-reference).
-
-## 11. Variation space
-
-You decide the story, characters (or none), plates, opening, ending, camera path, pacing and what the one colour is for. All far from our demo:
-
-- Structures: **a book of hours** (seven locked plates, one per hour, no moves inside a plate); **the same block recut** (carved deeper each scene, the image changing as wood goes); **two blocks printed in turn** (two places alternate impressions until one sheet carries both).
-- Openings: **the finished print on a wall** (then back into the block to see it cut); **white paper** (an inked block pressed onto it: the first image arrives whole); **wood grain** that becomes water or a field as the first cuts follow it.
-- Endings: **the block cleaned** (ink washed off, pale carved wood remains); **a stack of prints** (rising over many sheets of one plate); **an uncarved corner** (holding on black wood the knife never reached).
-
----
-
-How our demo was made (story, shots, score, end card, build, engine reference): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/woodcut/DEMO.md). Read it after your treatment exists.
-
-
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `FOLEY/MECHANICAL` — search word "metal"
-- `DESIGNED/RISER` — search word "drone"
-- `FOLEY/PAPER` — search word "paper"
-- `AMBIENCE` — search word "ambience"
-
-**Motion profile**: camera rig `editorial` (kit `motion/motion_pro.js` `RIGS`); print-registration jumps with a slide; typical move 10–14 frames; default curve `snapSettle`, never linear; text reveal `rise` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: low strings, log drum, woodblock, timpani, one tam-tam. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead cellos (GM 42), pad cellos (GM 42), pulse cellos_spic (GM 48), bass contrabass_pizz (GM 32), sparkle glockenspiel (GM 9). Drums: woodblock (GM 115). Groove reference `drone-sparse`; never supersaw, pad. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: none (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- Folk tale: a ferryman and the river that rose, in seven plates.
+- Craft brand: a cooper's workshop, barrel by barrel.
+- Book trailer: a novel's opening carved into the block.
+- History short: a mining town in a long winter, wordless.
+- Music video: a ballad told as a series of prints, one per verse.

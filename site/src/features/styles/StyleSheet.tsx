@@ -1,5 +1,5 @@
 // Style detail: a side sheet (full screen on phones) that reads get_style for one slug and shows its palette,
-// metadata, Stylist layer and the full STYLE.md. Portaled to <body>: the view wrapper's perspective would otherwise
+// metadata, sample film, production layer and the full STYLE.md. Portaled to <body>: the view wrapper's perspective would otherwise
 // become the containing block for position: fixed.
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -16,6 +16,7 @@ import { copyText } from "../../lib/clipboard";
 import { spring } from "../../lib/motion";
 import { bands, PaletteField } from "./PaletteField";
 import { inkOn, threeDLabel } from "./catalog";
+import { categoryLabel, formatLabel } from "../../data/categories";
 
 const Markdown = lazy(() => import("../../ui/Markdown"));
 
@@ -54,7 +55,7 @@ export function StyleSheet({ slug, summary, shared, onClose, onBrief, onFilm }: 
       >
         {/* the palette header does not scroll: a scrolling parent would clip its shared-element flight from the card */}
         <div className="relative shrink-0">
-          <PaletteField key={slug} slug={slug} category_en={summary?.category_en ?? ""} layoutId={shared ? `pal-${slug}` : undefined} className="h-24 sm:h-32 sm:rounded-t-[17px]" />
+          <PaletteField key={slug} slug={slug} layoutId={shared ? `pal-${slug}` : undefined} className="h-24 sm:h-32 sm:rounded-t-[17px]" />
           <button data-autofocus type="button" aria-label="Kapat (Esc)" title="Kapat (Esc)" onClick={onClose}
             className="glass absolute top-3 right-3 inline-flex size-9 items-center justify-center rounded-full text-bone transition-colors hover:bg-ink-3">
             <X className="size-4" />
@@ -78,28 +79,29 @@ function Detail({ slug, summary, titleId, onBrief, onFilm }: {
   const doc = useMemo(() => (record?.result && !record.result.isError ? parseStyleDoc(record.result) : null), [record]);
   const meta = doc?.meta ?? null;
   const st = obj(meta?.stylist);
-  const name_tr = str(meta?.name_tr) ?? summary?.name_tr ?? slug;
-  const name_en = str(meta?.en) ?? summary?.name_en;
-  const category = str(meta?.category_tr) ?? summary?.category_tr;
+  const name = str(meta?.name) ?? summary?.name ?? slug;
+  const category = str(meta?.category) ?? summary?.category;
+  const format = str(meta?.format) ?? summary?.format;
+  const pitch = str(meta?.pitch) ?? summary?.pitch;
   const threeD = str(st?.three_d) ?? summary?.three_d;
-  const needsImages = !!doc?.note || summary?.needs_images;
+  const needsImages = !!doc?.note || meta?.needs_images === true || summary?.needs_images;
   const unknown = !summary && !!record?.result?.isError;   // e.g. a stale #styles/<slug> link
 
   return (
     <div className="px-5 pt-6 pb-12 sm:px-9 sm:pt-8">
-      {category && <div className="label">{category}{str(meta?.num) && ` · № ${str(meta?.num)}`}</div>}
-      <h2 id={titleId} className="mt-2 text-[clamp(1.875rem,5vw,2.5rem)] leading-[1.08] font-bold tracking-[-0.025em] text-balance text-bone">{name_tr}</h2>
+      {category && <div className="label">{categoryLabel(category)}</div>}
+      <h2 id={titleId} lang="en" className="mt-2 text-[clamp(1.875rem,5vw,2.5rem)] leading-[1.08] font-bold tracking-[-0.025em] text-balance text-bone">{name}</h2>
       <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[15px] text-bone-2">
-        {name_en && <span>{name_en}</span>}
         <code className="rounded-md bg-ink-2 px-1.5 py-0.5 font-mono text-xs text-bone-2">{slug}</code>
+        {format && <Badge>{formatLabel(format)}</Badge>}
         {threeD && <Badge>{threeDLabel(threeD)}</Badge>}
         {needsImages && <Badge tone="think">görsel üretici</Badge>}
       </div>
-      {summary?.pitch && <p lang="en" className="mt-5 max-w-[62ch] text-base leading-relaxed text-pretty text-bone-2">{summary.pitch}</p>}
+      {pitch && <p lang="en" className="mt-5 max-w-[62ch] text-base leading-relaxed text-pretty text-bone-2">{pitch}</p>}
 
       {!unknown && <div className="mt-7 flex flex-wrap items-center gap-3">
         <Button variant="primary" magnetic onClick={() => onBrief(slug)} icon={<ArrowRight className="size-4" />}>Bu stille brif oluştur</Button>
-        {film && <Button onClick={() => onFilm(film, name_tr)} icon={<Play className="size-4 fill-current" />}>Örnek filmi izle</Button>}
+        {film && <Button onClick={() => onFilm(film, name)} icon={<Play className="size-4 fill-current" />}>Örnek filmi izle</Button>}
         {doc?.markdown && <CopyButton text={doc.markdown} label="STYLE.md'yi kopyala" />}
       </div>}
 
@@ -120,7 +122,7 @@ function Detail({ slug, summary, titleId, onBrief, onFilm }: {
         </div>
       )}
 
-      {!unknown && <Swatches slug={slug} category_en={summary?.category_en ?? str(meta?.category_en) ?? ""} />}
+      {!unknown && <Swatches slug={slug} />}
 
       {offline && !record ? (
         <EmptyState className="mt-8 rounded-xl border border-line" icon={<Unplug className="size-5" />} title="Yönlendiriciye bağlı değil"
@@ -144,7 +146,7 @@ function Detail({ slug, summary, titleId, onBrief, onFilm }: {
         </div>
       ) : (
         <>
-          {meta && <MetaBlock meta={meta} st={st} pitch={summary?.pitch} />}
+          {meta && <MetaBlock meta={meta} st={st} />}
           <section className="mt-12" aria-labelledby={`${titleId}-md`}>
             <SubHead id={`${titleId}-md`}>STYLE.md</SubHead>
             <Suspense fallback={<div className="space-y-2"><Skeleton className="h-4 w-2/3" /><Skeleton className="h-4" /><Skeleton className="h-4 w-5/6" /></div>}>
@@ -174,8 +176,8 @@ function Fold({ title, children }: { title: ReactNode; children: ReactNode }) {
   );
 }
 
-function Swatches({ slug, category_en }: { slug: string; category_en: string }) {
-  const { ordered } = bands(slug, category_en);
+function Swatches({ slug }: { slug: string }) {
+  const { ordered } = bands(slug);
   const [copied, setCopied] = useState<string | null>(null);
   const copy = async (hex: string) => { if (await copyText(hex)) { setCopied(hex); setTimeout(() => setCopied(c => (c === hex ? null : c)), 1400); } };
   return (
@@ -196,41 +198,55 @@ function Swatches({ slug, category_en }: { slug: string; category_en: string }) 
           ))}
         </ul>
       ) : (
-        <p className="max-w-[62ch] text-[15px] leading-relaxed text-bone-2">Bu stilin STYLE.md'sinde hex kodu yok; renkler kurallarda sözle tarif edilir. Katalogdaki renk alanı kategori tonudur.</p>
+        <p className="max-w-[62ch] text-[15px] leading-relaxed text-bone-2">Bu stilin paleti sitenin derlemesinde yok; renkler aşağıdaki STYLE.md'nin 3. bölümünde.</p>
       )}
       <p className="sr-only" aria-live="polite">{copied ? `${copied} kopyalandı` : ""}</p>
     </section>
   );
 }
 
-function MetaBlock({ meta, st, pitch }: { meta: Record<string, unknown>; st?: Record<string, unknown>; pitch?: string }) {
+function MetaBlock({ meta, st }: { meta: Record<string, unknown>; st?: Record<string, unknown> }) {
   const motionCfg = obj(st?.motion);
+  const frames = Array.isArray(motionCfg?.move_frames) ? motionCfg.move_frames.filter(n => typeof n === "number") : [];
+  const score = obj(st?.score);
+  const band = Object.entries(obj(score?.band) ?? {}).filter((e): e is [string, string] => !!str(e[1]));
   const sfx = Array.isArray(st?.sfx_families) ? st.sfx_families.map(obj).filter((x): x is Record<string, unknown> => !!x) : [];
-  const motionBits = [str(motionCfg?.rig) && `rig: ${str(motionCfg?.rig)}`, str(motionCfg?.ease) && `ease: ${str(motionCfg?.ease)}`, str(motionCfg?.reveal) && `reveal: ${str(motionCfg?.reveal)}`, motionCfg?.mblur === true && "motion blur"].filter(Boolean) as string[];
+  const motionBits = [str(motionCfg?.rig) && `rig: ${str(motionCfg?.rig)}`, str(motionCfg?.ease) && `ease: ${str(motionCfg?.ease)}`, str(motionCfg?.reveal) && `reveal: ${str(motionCfg?.reveal)}`, frames.length === 2 && `${frames[0]}–${frames[1]} kare`, motionCfg?.mblur === true && "motion blur"].filter(Boolean) as string[];
   const rows: [string, ReactNode][] = [];
-  if (str(st?.music)) rows.push(["Müzik türü", <code className="font-mono text-bone">{str(st?.music)}</code>]);
   if (motionBits.length) rows.push(["Hareket", <span className="flex flex-wrap gap-1">{motionBits.map(b => <Badge key={b}>{b}</Badge>)}</span>]);
   if (str(motionCfg?.cuts)) rows.push(["Kurgu", <span lang="en">{str(motionCfg?.cuts)}</span>]);
   if (str(st?.three_d)) rows.push(["3D modu", threeDLabel(str(st?.three_d)!)]);
+  if (str(score?.genre)) rows.push(["Müzik", score?.genre === "none" ? "Bu stilin müziği yok" : (
+    <div className="flex flex-col gap-1.5">
+      <span className="flex flex-wrap items-baseline gap-x-2">
+        <code className="font-mono text-bone">{str(score?.genre)}</code>
+        {str(score?.space) && <span className="text-[13px] text-bone-3">mekân: {str(score?.space)}</span>}
+        {score?.engine === "synth" && <Badge>synth</Badge>}
+      </span>
+      {band.length > 0 && <span className="flex flex-wrap gap-1">{band.map(([role, voice]) => <Badge key={role} className="font-mono">{role}: {voice}</Badge>)}</span>}
+    </div>
+  )]);
   if (strs(st?.aspects).length) rows.push(["Oranlar", <span className="font-mono">{strs(st?.aspects).join(" · ")}</span>]);
   if (sfx.length) rows.push(["SFX aileleri", (
     <ul className="flex flex-col gap-1">
       {sfx.map((f, i) => <li key={i} className="flex flex-wrap items-baseline gap-2"><code className="font-mono text-xs text-bone">{str(f.role)}</code>{str(f.query) && <span className="text-[13px] text-bone-3">“{str(f.query)}”</span>}</li>)}
     </ul>
   )]);
+  if (str(st?.notes)) rows.push(["Notlar", <span lang="en">{str(st?.notes)}</span>]);
+  const film = obj(meta.film);
   const uses = strs(meta.uses);
   return (
     <>
-      {(str(meta.film) || str(meta.line)) && (
+      {(str(film?.title) || str(film?.logline)) && (
         <section className="mt-10">
           <SubHead>Örnek film</SubHead>
-          {str(meta.film) && <p lang="en" className="text-base leading-snug font-semibold text-bone">{str(meta.film)}</p>}
-          {str(meta.line) && str(meta.line) !== pitch && <p lang="en" className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-bone-2">{str(meta.line)}</p>}
+          {str(film?.title) && <p lang="en" className="text-base leading-snug font-semibold text-bone">{str(film?.title)}</p>}
+          {str(film?.logline) && <p lang="en" className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-bone-2">{str(film?.logline)}</p>}
           {uses.length > 0 && <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Kullanım alanları">{uses.map(u => <li key={u}><Badge lang="en">{u}</Badge></li>)}</ul>}
         </section>
       )}
       {rows.length > 0 && (
-        <Fold title="Stylist katmanı">
+        <Fold title="Üretim katmanı">
           <dl className="grid grid-cols-1 gap-x-6 sm:grid-cols-[140px_minmax(0,1fr)]">
             {rows.map(([k, v]) => (
               <div key={k} className="contents">

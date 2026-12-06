@@ -1,157 +1,112 @@
-<!-- Stylist edition of lemo-opuscar `text-flash-cuts` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Text Flash Cuts — Style Prompt
+# Text Flash Cuts
 
-> Avant-garde TV anime in the manner of the early-2000s "text frame" school: full-screen heavy Mincho title cards cut in for two to nine frames, architecture reduced to symbolic geometry, a red-black-white palette, characters as silhouettes or extreme close-ups, and the signature over-the-shoulder head tilt. Painted characters come from image generation; everything else (cards, buildings, rain, cuts, inversions) is code.
-> References (grammar only): the early-2000s TV-anime "text frame" school, with its flash title cards, symbolic architecture and over-the-shoulder head tilt. Borrow the editing and design grammar; never a work's characters, lines, card texts, logos or specific shots.
+> Giant words slam onto red, black and white cards for a few frames at a time, cut hard against symmetric
+> architecture, so the edit itself becomes the suspense.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-Three layers, and the collision between them is the look:
-- **Type as picture.** A word fills the frame, bleeds off an edge, or stands in a vertical column. Cards are dialogue, chapter titles and punctuation of the cut.
-- **Symbolic architecture.** Stairs that never end, window grids, lockers, a one-point street: flat polygons, no props, no sky, no texture.
-- **Flat characters in three states only**: black silhouette (far), flat cel colour (mid), fragment (an eye, a hand, a mouth corner) filling the frame.
+A trailer built from rhythm. Single words or short phrases fill solid-colour cards for 2-9 frames, alternating with
+brief, rigidly composed shots of corridors, stairs and windows drawn as flat graphics. The edit is locked to a fast
+musical grid; nothing stays on screen longer than a second. The feeling is tension and urgency: something is
+coming, and the words tell you only enough.
 
-It is not a lyric video (type is not synced to a song and never animates letter by letter), not a manga panel film (no speech balloons, no screentone), not a horror film (no gore, no blood; dread comes from cutting, silence and stillness), and not a slide deck (never centred text on a plain card followed by a page-turn).
+It is not kinetic typography (no words flying, rotating or bouncing in 3D) and not a lyric video (no sentences
+read at reading speed). Words do not move; they appear, slam and are gone.
 
-## 2. Materials & rendering
+## 2. Materials and rendering
 
-- Characters: generated cel art, clean thin uniform black lines, completely flat fills with a single hard shadow tone, no gradients, no paper grain. Keyed from a chroma-green background into RGBA; any pure generated red is pulled to the film's red.
-- Everything code-drawn is hard-edged polygons on Canvas 2D. No blur, no glow, no grain (mux grain 0). The only smear is the head-tilt ghosting (three 28 % copies of the head layer).
-- Silhouettes are the same art filled with one colour (`source-in`), so a character can be black, white or red without new images.
+- 2D canvas. Cards are solid fields; architecture is flat graphic drawing: one-point perspective, hard edges, no
+  textures, 2-3 values only.
+- Card slam: frame 0 at 108 % scale, frame 1 at 102 %, then 100 %; whole-pixel jitter of 10-14 px on the first two
+  frames, 1-3 px after. No motion blur.
+- Architecture: corridors as nested rectangles scaled 1/(z*0.32+0.08), stairs with treads scaled by a constant ratio,
+  window walls as grids, a single red light climbing one element.
+- Inversion flashes: 1-6 frames of colour inversion at transitions.
+- Figures (optional) are flat silhouettes in layers (head, body), moved by steps, not tweens.
+- A red slit opening on black replaces any fully black frame between shots.
 
-## 3. Colour logic
+## 3. Colour
 
-| Name | Value | Use |
-|---|---|---|
-| Red | `#d4162b` | the protagonist's rail, card fields, rails of light, the main prop, accents |
-| Black | `#0a0a0c` | walls, silhouettes, the second character's rail, the end card |
-| Paper white | `#f2efe8` | treads, windows, card fields, type on black |
-| Grey | `#8d8a84` | English lines only (on black or white) |
+| Role | Hex |
+|---|---|
+| Black field | `#0A0A0A` |
+| White field | `#F2F0EB` |
+| Red field and light | `#CC1F1F` |
+| Grey (architecture mid tone) | `#6E6E6E` |
+| Dark red (shadow on red) | `#7A1010` |
 
-Secondary values only for depth inside geometry: `#d8d4cc`, `#26262a`, `#1b1b1f`. Skin and hair in generated art are the only other colours.
-- **Inversion is red-black swapping, never RGB inversion** (RGB inversion makes cyan): grayscale → contrast(5) → invert → multiply red. White becomes black, black becomes red. Used as 1–6-frame accents on impacts, never as a look.
-- Each speaker owns a field colour (for example: protagonist = red rail, black type; second character = black rail, white type). Keep it fixed through the film so the audience reads who speaks without voices.
+Rules: three fields only, black, white and red. Text is white on black, black on white, white or black on red.
+Each card differs in colour from the one before. Red is for the one thing that matters in a shot.
 
-## 4. Type
+## 4. Type and on-screen text
 
-- Cards and titles: **Noto Serif SC 900** (heavy Mincho feel, OFL). Single glyphs 700–1100 px, allowed to bleed off the frame on flash cards; dialogue columns 120–170 px, never bleeding.
-- Small vertical notes (episode numbers, speaker tags, counters): Noto Sans SC 900, 40–64 px.
-- English: one line of **Cormorant Garamond Italic 600**, about a quarter of the Chinese size, grey on black or white, black on red.
-- Vertical punctuation: 。and ，move to the top right of their cell; ？stays upright.
-- Never centred on the frame. Type sits in a corner, on a rail at the edge, on an object (a letter), or bleeds.
-- Two classes of text: **flash cards** (2–9 frames, deliberately below reading time, only ever repeat or fragment words that are also shown in full) and **held lines** (dialogue, a letter, the end card), each held for its full reading time and checked with `readcheck.mjs`.
+- Noto Serif (OFL) Black 900 for cards: single words 400-900 px tall, allowed to bleed off the frame edges.
+- Cormorant Garamond Italic 600 (OFL) for one small English companion line, about a quarter of the card size.
+- Small vertical counters and tags: Noto Sans (OFL) Black, 40-64 px, rotated 90 degrees on the frame edge.
+- Speaker rails: a full-height column at one edge in the speaker's field colour, with a short line set vertically.
+- No subtitles; any spoken line becomes a rail or a card.
 
-## 5. Motion quality
+## 5. Motion
 
-- Editing is the animation: flash cards 2–9 frames at 30 fps; architecture shots 0.3–1.6 s; nothing static for more than a second. Lock cuts to a beat grid (150 BPM = 12 frames a beat works well at 30 fps; 8th = 6 frames, 16th = 3 frames).
-- Card slam: frame 0 at 1.08×, frame 1 at 1.02×, then 1.0; jitter 10–14 px on the first two frames, 1–3 px after (whole-pixel random per frame, no motion blur).
-- Rails slam in from the frame edge in 3 frames and are counted as on screen only when complete.
-- Characters move by layers and steps, not tweens: a head layer rotated about the neck, a figure that jumps closer once per beat, a silhouette that bobs once per step.
-- Accelerate by shortening shots (9 → 6 → 4 → 3 frames), not by moving faster.
+- The edit is the animation. 30 fps; 150 bpm gives 12 frames a beat, 6 an eighth, 3 a sixteenth.
+- Flash cards last 2-9 frames; architecture shots 9-48 frames; nothing static over 30 frames.
+- Card, image, card in a saw-tooth that accelerates toward the title: quarters, then eighths, then sixteenths.
+- Stepping approach: a figure redrawn larger once per beat, never tweened.
+- Rails slam in from the edge in 3 frames.
+- Never: fades, dissolves, wipes, easing on type.
 
-## 6. Camera grammar
+## 6. Camera
 
-| Move | What it expresses | Can serve |
-|---|---|---|
-| Fast push into a one-point corridor, stairs or street, perfectly symmetric | inevitability, being drawn in | a summons; a chase; a countdown |
-| Extreme offset: subject at one edge, half the frame empty | isolation, something missing | a back turned; waiting; absence |
-| Hard push into one element of a grid (a locker, a window) | this one, out of many | a choice; a clue; a name on a list |
-| Lateral track along an orthogonal wall | searching, passing time | a corridor; a facade; an archive |
-| Beat-locked step push (the camera jumps one step per beat) | effort, climbing | ascent; levels; progress |
-| Low angle from below a figure at the top of a space | power, the end of a path | a confrontation; a destination |
-| Insert at 1:1 scale (an eye, a hand, a letter) held under a slow push | intimacy, threat | a reveal; a touch; a message |
-| Multi-panel grid of one face cropped many ways | obsession, surveillance | a stalker; a crowd of selves; memory |
-| Split frame: picture on one side, a speaker's rail on the other | dialogue without lips | a phone call; an interrogation; a confession |
+- Fast push into a perfectly symmetric corridor or staircase: inevitability.
+- Extreme offset framing with half the frame empty: absence.
+- Hard push into one cell of a grid (one window, one locker): this one out of many.
+- Beat-locked step push: the camera jumps one step per beat, climbing.
+- Insert at frame-filling scale (an eye, a hand, a key) for 6-24 frames.
 
-Cut on beats. Transitions are cuts, 1–6 frames of inversion, a one-point tunnel rush, or a red slit opening on black. Never dissolves, wipes or page turns, and never a fully black frame between shots (use the slit).
+## 7. Music
 
-## 7. Sound palette
+Promo format; a driving baroque-motor score. Harpsichord ostinato in sixteenths, pizzicato contrabass in eighths,
+a woodblock ticking like a clock, a fragile glockenspiel lullaby melody on top, trombone stabs on chapter cards,
+timpani hits on the biggest slams. 150 bpm, C minor with a Neapolitan chord before the title. Arc: woodblock and
+glockenspiel alone, harpsichord enters with the first cards, trombones with the countdown, everything cuts to
+silence for 12 frames on a black-to-red slit, then one timpani hit and the title.
 
-- **Instruments**: harpsichord ostinato in 16ths, contrabass and cello pizzicato, a woodblock as a clock, glockenspiel for a lullaby motif, violins tremolo at a whisper, bowed vibraphone, timpani, bass drum, snare, low brass (trombone, tuba, horn) for stabs and a ♭9 chord, tubular bells, tam-tam. Avoid piano and wall-to-wall string pads.
-- **Card hit** (synthesised): high-passed noise transient + metallic ring at 1760/2637/4186 Hz + a 52 Hz drop; pitch rises card by card as tension rises.
-- **Foley**: locker clank, paper, phone vibration (155 Hz gated square), footsteps that grow louder, a weather bed, a neck-bone "crack" (low clack + click + noise transient) for the head tilt, heartbeat.
-- **Silence is a cut**: at least two hard silences (a gate on everything but one sound), the longest right before the head tilt.
-- Mix: clock and hits dry and forward, music under; limit transients before loudness normalisation (−14 LUFS, true peak ≤ −1 dBTP).
+## 8. Sound
 
-## 8. Native moves
+Every card slam has a short, dry hit layered with a paper snap; metallic clicks on architecture cuts; a bell tone
+on the title. Hits are tight (under 150 ms) and tuned to the key; silence is used as hard as sound.
 
-A menu: use the ones your story needs. Each is built in code in `demo/main.js`.
+## 9. Signature moves
 
-- **Flash card** (`shotCard`): a solid field, one giant glyph (bleed allowed), slam + jitter, 2–9 frames; cards alternate with 3–6-frame picture cuts in a "type–image–type" saw-tooth. *Fits content like:* a countdown; a list of demands; a word that interrupts.
-- **Speaker rail** (`rail`): a full-height column at the left or right edge in the speaker's colour, vertical type plus one English line and a one-glyph speaker tag; the picture beside it keeps cutting while the line holds. *Fits content like:* a phone call; a confession; a two-hander argument.
-- **Chapter card** (`shotChapter`): one enormous glyph, a vertical episode number, an English line, a colour bar cutting in; four layouts so no two chapters look alike. *Fits content like:* a series trailer; a manifesto in parts; a product in four promises.
-- **The head tilt** (`shotTurn`): the character art split into head and body layers (head polygon + neck pivot + a black collar patch that hides the seam). Back-turned (head −35°) → 60 ms wind-up → 120 ms whip to +0.1 rad with overshoot → `0.1·e^(−9t)·cos(26t)` settle. The whip happens in full silhouette with three ghost heads; the frame it settles cuts hard to colour with 2 frames of red-black inversion. *Fits content like:* a reveal; a challenge; a brand mascot's "look".
-- **Symbolic architecture**: geometric stairs (treads scaled by `r^k`, red light climbing the risers), window tunnel (nested rectangles `k = 1/(z·0.32+0.08)`), one-point street with lamps scaled by depth, locker wall, window wall. *Fits content like:* a school; an office tower; a city at night.
-- **Stepping approach**: a figure that is redrawn larger once per beat, never tweened. *Fits content like:* a deadline; a rival; an incoming storm.
-- **Fragment insert**: eye, hand, mouth corner or object at frame-filling scale for 6–24 frames, slammed and jittered. A reflection drawn into the iris ties two characters together. *Fits content like:* a clue; a touch; a lie.
-- **Multi-panel faces**: one portrait cropped nine ways in a 3×3 grid (full, eye, mouth, upside down, silhouette), appearing on 16ths, then all heads tilt together with staggered springs. *Fits content like:* surveillance; a split personality; many fans.
-- **Count-up acceleration**: numerals as flash cards alternating with ever-shorter architecture shots. *Fits content like:* a launch; floors of a building; days until.
-- **Object on a solid field**: a key, a cracked watch, a ticket, drawn flat in red, black and white. *Fits content like:* a product; a clue; a keepsake.
+- Flash card: one giant word slammed and jittered for a handful of frames.
+- The saw-tooth: type, image, type, accelerating until it becomes a flicker.
+- Symbolic architecture: endless stairs or window tunnels with one red light climbing.
+- Count-up: numerals as cards against ever-shorter shots.
+- The red slit: a thin red line opening on black to start the next shot.
 
-Our demo opens on a one-point tunnel rush into *flash cards* that spell the first line, uses *count-up acceleration* as its build and *the head tilt* as its climax, and ends on *fragment inserts* and the end card. A new film opens and ends another way: a clock that stops, an *object on a solid field* before any figure is seen, the head tilt spent early as a turn rather than saved for the end, an ending on an architecture shot reversed, or a card cut before the last word lands.
+## 10. Pitfalls
 
-## 9. Characters and image generation
+- Holding cards long enough to read comfortably kills the tension.
+- Easing, motion blur or 3D rotation on type.
+- More than three colours, or gradients.
+- Cuts that drift off the beat grid.
+- Words that give away the whole story; cards should raise questions.
 
-**An image generator is required.** The characters are drawn with the image tool the user provides: their Codex CLI through `core/image/gen_image.py` (`--check` first), or another image API or app, where they make the images from your prompts and save them under your file names. With neither, a film in this style cannot start: say so in the brief (core/README.md, "Image generation"); never draw stand-in characters in code.
+## 11. Building it
 
-**Materials first.** Before generating anything, ask the user whether they have their own character designs, logos or product images; what they give comes first. If not, characters come from the image generator, and **before generating, tell the user how many images and of what** (for example: "one model sheet each for two characters, then six poses and three close-ups, eleven images").
+2D canvas with a cut list generated from a beat grid: each entry has start frame, length, type (card, shot, rail,
+insert) and parameters. Cards render text with `fillText` and per-frame jitter from a seeded random. Architecture
+shots are procedural drawing functions with a push parameter. No external assets.
 
-**Pipeline.**
-1. A model sheet per character: a half-body in the defining pose on flat chroma green (`#00FF00`).
-2. Every further image gets that sheet as a reference image (`--ref` in `gen_image.py`) (and the other character's sheet when both appear), with the prompt saying "the same character as the reference image". A new character uses an existing one only as a style reference ("a different person; the reference is for drawing style only").
-3. Close-ups (eye, mouth, hands, letter) on their own; full-frame inserts may keep a plain background, everything that will be composited goes on chroma green.
-4. No text in any image ("no text, no letters, no logo, no watermark"); all type is set in code.
+Demo film, "The Clockmaker's Debt" (30 s, promo): a woodblock tick; cards "SHE", "OWES", "ONE", "HOUR" between
+shots of a spiral stair and a wall of clock faces; one face turns red; a hand insert pulls a key; a count from 12
+down to 1 accelerates into flicker; a red slit opens; title card "THE CLOCKMAKER'S DEBT" and a small line
+"every second is borrowed".
 
-**Prompt template** (fill the bracket):
-> Flat cel animation style of a modern avant-garde TV anime, matching the reference image's drawing style exactly: clean thin uniform black linework, completely flat colors with one hard-edged shadow tone only, no gradients, no painterly texture, no blush hatching. Palette limited to jet black, off-white, pale skin and crimson red. [subject, pose, framing, expression, costume]. Background: perfectly uniform flat pure chroma green #00FF00, no shadow on the background, no floor. no text, no letters, no logo, no watermark.
+## 12. Range
 
-**Consistency rules.** Fix each character's silhouette-defining features (hair shape, one accessory such as a red clip, collar) and repeat them in every prompt; give each character one eye colour that survives as a cue in close-ups. Measure the neck pivot and head polygon on the image you rig; a new image means new measurements.
-
-## 10. Pitfalls of the medium
-
-- RGB inversion turns red cyan → red-black swap (§3).
-- A large head rotation shows a gap at the neck → only rotate far while the figure is a silhouette; in colour stay within 0.1 rad.
-- A black silhouette in a black doorway disappears → doorways are white.
-- A half-body image standing in a long shot "breaks at the waist" → generate a full-body back view for long shots.
-- Flash cards counted as dialogue fail the reading check, and cutting away from a held line resets its clock → hold lines on rails or objects while the picture beside them cuts.
-- Centred cards on plain fields read as slides → always bleed, offset, rail or object.
-- Generated red (`#ff0000`-like) breaks the palette → pull saturated reds to `#d4162b` when preparing assets.
-- Steady drones and pads fill the silences → gate everything but one sound before the peak.
-- Very sharp hits plus loudness normalisation overshoot the peak → limit the mix before `mux.sh`.
-- A subset font misses a new glyph and Canvas falls back to a system serif → build the subset from the source text (`tools/fonts.sh` collects every non-ASCII character in `main.js`).
-
-## 11. Variation space
-
-You decide the story, the characters, the spaces, the chapters, the colours each speaker owns and the order of the moves. All far from our demo:
-
-- Structures: **a manifesto in five words** (each word a chapter card, each chapter one building); **an interrogation** (two rails facing each other across a table drawn as a single red line, shots of evidence between questions); **a product's countdown** (numerals and objects on solid fields, the product revealed with the head-tilt timing applied to a lid or a door).
-- Openings: **a single word on red before anything is seen**; **a clock that stops** (woodblock, then silence); **a one-point corridor rushing toward a closed door**.
-- Endings: **the title appearing inside the last close-up** (in an iris, on a blade, on a screen); **an architecture shot reversed** (the tunnel pulling out to show it was a pattern on a coat); **a card that is cut before the last word lands**.
-
----
-
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/text-flash-cuts/DEMO.md). Read it after your treatment exists.
-
-
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `DESIGNED/CHIME` — search word "bells"
-- `IMPACT/HIT` — search word "hit"
-- `FOLEY/MECHANICAL` — search word "metallic"
-- `FOLEY/PAPER` — search word "paper"
-
-**Motion profile**: camera rig `punchy` (kit `motion/motion_pro.js` `RIGS`); snap zoom on the beat; typical move 4–8 frames; default curve `snapSettle`, never linear; text reveal `track` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: harpsichord ostinato in 16ths, pizzicato low strings, woodblock clock, lullaby glockenspiel. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead glockenspiel (GM 9), counter trombone (GM 57), pad harpsichord (GM 6), bass contrabass_pizz (GM 32). Drums: timpani (GM 47). Groove reference `baroque-motor`. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: none (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- Thriller, mystery and drama trailers.
+- Title sequences for series and podcasts.
+- Manifesto films with a few strong words.
+- Event countdowns and launch teasers.
+- Theatre and book announcements.

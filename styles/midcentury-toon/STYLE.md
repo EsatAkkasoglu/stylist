@@ -1,147 +1,149 @@
-<!-- Stylist edition of lemo-opuscar `midcentury-toon` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Mid-century Cartoon — Style Prompt
+# Midcentury Toon
 
-> 1950s flat colour and limited animation for "follow along" films: colour printed a few pixels off its broken ink line, bodies that hold still while hands do the work, abstract colour-block rooms, a calm classroom narrator, and a cool-jazz combo.
-> References (grammar only): UPA's early-1950s shorts (*Gerald McBoing-Boing*, *Rooty Toot Toot*): colour and line on separate cels, geometric people, colour-plane backgrounds, limited animation. 1950s classroom films (Coronet, Encyclopaedia Britannica): direct address, one sentence per picture, numbered cards. Charley Harper and Mary Blair: soft atomic-age complements, geometric figures. 1950s appliance manuals: numbered medallions, curved arrows, round call-outs, sunbursts. Copy none of their characters, drawings, lettering or music, and never name them in a film.
+> Flat paper-cut characters snap between crisp poses on bold colour fields, their fills printed a hair off their ink, while a deadpan narrator explains the modern world one wry gag at a time.
 
-A **scene style**: it performs a real use (a set-up guide, a how-to, a recipe card, a safety card) rather than telling a story. The viewer should come away able to do the thing. See §11 for the jobs.
+## 1. Essence
 
-## 1. Essence, and what it is not
+A 1950s modernist cartoon: the world reduced to circles, rectangles, triangles and long thin lines, drawn by
+designers rather than illustrators. Characters are graphic signs with attitude: a tall rectangle in a hat, a
+triangle skirt, two dots for eyes. Nothing pretends to be round or lit. The charm is economy: a few shapes, a few
+poses, a confident narrator, and a joke the picture tells before the voice does.
 
-Flat, printed-looking colour with a thin, breathing ink line that never quite closes. **Every fill is a separate "cel" printed a few px off its line**, re-rolled on twos, so the picture shimmers like hand-registered paint while the camera glides. Light dry-brush tooth, paper grain, warm vignette.
+The one feeling: **dry amusement**, the smile of someone who just watched a very tidy plan go slightly wrong.
 
-People and things are geometric: egg or bean heads with the nose part of the face outline, simple garments in two or three flat colours, four-finger cartoon gloves. **A presenter's body is a held drawing: only arms, hands, eyes and mouth animate.** Rooms are not drawn: a scene is one colour plane, a floor band, a horizon line with gaps, and one or two props.
+It is not:
+- **rubber-hose cartoon** (1930s): no bouncing limbs, no pie-cut eyes, no endless squash and stretch. Here things
+  hold still and then snap.
+- **modern flat vector explainer**: no clean gradients, no rounded-corner icons, no perfect registration, no
+  pastel UI palette. This look is printed, cut and a little imperfect.
 
-Not the 1930s rubber-hose cartoon (no black-and-white, no bouncing world, no hot jazz). Not a whiteboard explainer: it shows *how to do*, not *why*. The pictures are printed, not written on.
+## 2. Materials and rendering
 
-## 2. Materials & rendering
+- **Paper ground.** Every frame sits on warm uncoated paper: a flat base colour plus a fine grain (value noise at
+  two scales, ±4 % luminance) and a few fibres. Pre-draw it once into an offscreen canvas; shift it by a whole
+  pixel offset every second frame so it lives without swimming.
+- **Flat fills, no shading.** Shapes are single flat colours. Depth comes from overlap, size and a darker
+  second tone of the same hue as a hard-edged shadow shape, never a gradient.
+- **Off-register print.** Each colour fill is drawn 3-6 px off its ink outline (a fixed offset per shot, e.g.
+  +4, -3). The ink line and the fill disagree slightly, like a two-pass print.
+- **Ink.** Lines are near-black, 3-5 px at 1080p, with square or butt caps, used sparingly: some shapes have no
+  outline at all. Thin lines (1.5-2 px) for windows, rain dashes and diagrams.
+- **Dry-brush texture.** Large fills get a scumble: a clipped pass of short, semi-transparent strokes in a lighter
+  or darker tone of the fill, drawn from a seeded random so it is stable per frame.
+- **Line boil (optional).** On held shots, outlines can wobble by 0.5-1 px, re-seeded every 4 frames.
+- **Backgrounds are designs, not places.** A skyline is a row of thin rectangles with dotted windows; a room is a
+  colour field, a door shape and one picture frame. Floating starbursts, boomerangs and dot clusters fill gaps.
 
-- **Off-register cels**: fill drawn with a small offset (a few px, down-right) from its line; the offset jitters ±1–2 px on twos. Keep it on everything, text included; switch it off only for a crisp diagram.
-- **Line**: 3–5 px ink ribbons with ±40 % width breathing and 12–25 % breaks. Characters ~4 px, props 3–4.5 px, walls in plans thicker and broken. Hands: one outline around the union of palm and fingers, thin finger separations.
-- **Shading**: one flat darker plane clipped inside a shape, never a gradient. Drop shadows are a copy of the shape offset down-right in a paper shade at ~50 %.
-- **Ornaments**: 4-point atomic sparkles, 8–18-point starbursts, sunburst rays (~30 wedges, semi-transparent), boomerang and kidney shapes, polka dots.
-- **Grain**: light; print, not film.
+## 3. Colour
 
-## 3. Colour logic
-
-- **A warm paper ground, a warm near-black ink, soft atomic-age complements.** Nothing pure or neon.
-- **One ground colour per scene**: a lighter tint for walls, a darker shade for floors. Never place the product on its own colour, never the presenter on their own accent.
-- **The product keeps one colour through the whole film**; the accent (a presenter's garment, stars, bullets) is a different hue. Step grounds rotate through the rest.
-- Examples: *coral / mustard / turquoise* on cream; *tomato / olive / powder blue* on oatmeal; *plum / lime / sand* on off-white.
-
-## 4. Type & subtitles
-
-- Roles: a 1950s script for a kicker (Oleo Script Bold); a slab serif (Alfa Slab One) for titles, numerals and headers, in ink over an offset colour plate; a geometric sans (Jost 500/600) for body, details, labels and captions.
-- **Caption card**: a paper-coloured rounded slab with a thin ink border (its colour cel offset too), small turning stars at the ends, ~40 px sans, bottom-centre. Fades in quickly with a small rise. Hold ≥ max(1.8 s, speech + 0.6 s, chars/12 + 1 s).
-- **Step header**: an ink disc with a paper numeral, a small letter-spaced "STEP n OF N", and the step title with a cream plate; it slides in on twos.
-- **Detail tags**: a paper card with a star bullet, popping on the action beat next to the call-out. Data lands on the picture, never as a slide.
-
-## 5. Motion quality
-
-- **On twos:** poses, hand shapes and the cel jitter change at 12 fps. The camera, iris wipes, arrows, plan routes and rays move at 24 fps.
-- **Held body, moving hands:** switch poses with a single in-between. A hand action has anticipation (pull back or lift), a fast action (0.15–0.25 s, eased out), a follow-through (recoil, settle, lift away) and lands exactly on a beat.
-- **Pop-ins:** medallions, tags, labels and titles scale in with a back-ease (~0.25 s, strong overshoot).
-- **Reaching the floor**: a kneel pose with 2-bone IK keeps the hands on the object while it moves; never stretch standing arms.
-- **Lettering**: a script writes on left→right with a clip; headers slide in on twos.
-
-## 6. Camera grammar
-
-The camera is "the stand": never handheld. A vocabulary, not a route. Opening and ending come from the topic.
-
-| Move | What it expresses | Can serve |
+| Role | Hex | Notes |
 |---|---|---|
-| Slow push (a few %) | Collecting the eye | a product on its stage; a result settling |
-| Iris through a medallion | The number *is* the door | a change of step; a change of rule |
-| Round call-out with a leader line | Context and detail at once | a hand action; a screen; a small part |
-| Tilt with a pointing finger | The finger leads the frame | the one action that matters most |
-| Push into a device, pan along signal rings | Person → interface → device | pairing; connecting |
-| Iris from a round object into a top view | Circle to circle, function to plan | a button starting a job; a lid opening; a dial |
-| Pull-back with counter-rotation from a detail to a plan | One lane becomes a pattern | a route, a schedule, a garden, a floor plan |
-| Colour-block wipe (side, bottom-up) | Turning the manual's page | a tip; a summary; a new card |
-| Split frame in two colour blocks | Right vs wrong, before vs after | a safety rule; an upgrade |
-| Dead still ≥ 3 s | "This is the frame to screenshot" | a summary; a CTA; a QR code |
-| Iris-out onto one object | The last circle | a closing on the product, the logo, the result |
+| Paper | `#EFE4CC` | warm cream ground, title cards |
+| Ink | `#1E1B18` | outlines, type, eyes |
+| Primary red | `#D2412C` | hero accents, stamps, the punch word |
+| Primary yellow | `#E9B23A` | sun, signs, warm fields |
+| Primary blue | `#2F6DA8` | rain, the city, cool fields |
+| Muted teal | `#5E9C94` | background fields, buildings |
+| Muted olive | `#9A9A5B` | secondary fields, ground |
+| Dusty pink | `#E3A99A` | skin, soft accents |
 
-Key subjects ≥ 1/3 frame height and clear of the caption band. Transitions are circles, colour-block wipes and cuts on a beat; no dissolves.
+Rules: one muted field per shot as the ground, one or two primaries on top, ink and paper everywhere. The ground
+colour changes on every cut (that change *is* the transition). Primaries are reserved: red marks the joke or
+the key word, blue marks water or the city's machinery. Never more than four colours in a frame besides paper
+and ink. No gradients, no glows.
 
-## 7. Sound palette
+## 4. Type and on-screen text
 
-Three layers, always:
-- **Music**: an original West-Coast cool-jazz combo: flute or muted trumpet, vibraphone (chords, arpeggios, glissandi, tremolo), pizzicato walking bass, brushes (sticks on the ride for energy), celesta, bongos or finger snaps. Not ragtime, not a spy big band, not piano and strings. Options: give **every step its own vibraphone chord** and bring them back one per summary item; halve or double the feel instead of changing tempo; move up a step for a payoff.
-- **Silence as a tool**: cut *everything*, ambience included, for the beat before the most important action, so the first sound after it (the click, the pour) is the step. Room tone alone before a summary.
-- **Foley by material**: cardboard creaks and thumps, appliance plastic knocks and clicks, floor scrapes, glass and ceramic clinks, pours, damped rubber stamps for medallions, paper swishes for wipes, slide whistles for dimension arrows, rising pips for "connected", pen scratches for a route, an iris "shhk".
-- **Ambience**: warm room tone (low-passed brown noise, very quiet), a mantel-clock tick on the grid; a device's motor hum can take over when it works.
-- **Mix**: J/L cuts (lines start before their iris, tails ring on); narration compressed on top, music ducks ~8 dB, foley unducked, −14 LUFS.
-- **Voice**: calm classroom authority, one clause per line ("Step one. Set it against a wall."). Whisper-check every line; accents can blur key nouns.
+- **Titles and signs:** Bowlby One SC (OFL): heavy, chunky capitals, set with wide tracking. Letters sit on a
+  slightly uneven baseline (±4 px) and each one tilts a degree or two, as if cut and pasted by hand.
+- **Labels and diagram notes:** Josefin Sans (OFL), semibold, all caps, tracked +8 %, 28-44 px at 1080p.
+- In-scene text belongs to the world: on a sign, a stamp, a ticket, a clock face, an arrow tag. It appears on the
+  spoken word, enters letter by letter with a small rise, and holds at least 1.5 s.
+- Subtitles are never burned in; they ship as separate files and sit in the bottom 15 %, so keep that band free
+  of labels.
 
-## 8. Native moves
+## 5. Motion
 
-Each move serves information. A menu: use the ones your film needs.
+- **Limited animation.** Characters move on twos (12 drawings a second): pose time is `floor(t * 12) / 12`.
+  Most of the time only one part moves (an eye, a hat, a hand) while the rest holds.
+- **Pose to pose.** A move is 4-8 frames between two strong poses, with a snap and a 2-frame overshoot
+  (`snapSettle`). Anticipation is one frame in the opposite direction.
+- **Walks are cycles**: 8 drawings, legs as two scissoring lines, the body bobbing 6 px.
+- **Holds breathe.** A held character still blinks (every 2-4 s, 3 frames) and the paper grain still lives.
+- **Smear and speed lines.** Fast exits get 3-5 parallel speed lines behind the shape for 3 frames, never a blur.
+- The camera and the background move smoothly at 30 fps; only character drawing is stepped.
+- What never moves: type once landed (except its exit), horizon lines, the sun's position within a shot.
 
-- **Off-register colour** makes an info card hand-made and warm. *Fits content like:* museum rules; a bank app screen; hotel check-in.
-- **Limited animation points the eye**: the still body leaves the hand as the only mover, and the hand *is* the step (one hand action per step, on a beat). *Fits content like:* threading a sewing machine; changing a bike tyre; setting a thermostat.
-- **The round call-out** is the close-up; the step's data lands inside or on it on the action beat. *Fits content like:* a dosage on a measuring cup; a torque value on a bolt; a PIN on a keypad.
-- **The numbered medallion** marks hierarchy and opens the next step; it stamps onto the outgoing subject and the camera goes through it. *Fits content like:* a pool's five rules; a checklist for a flight; stages of a recycling sort.
-- **The payoff turns function into ornament**: a real process (a route, a watering schedule, a seating plan) draws itself region by region and, seen whole, reads as an atomic-age textile. *Fits content like:* a sprinkler's coverage; a delivery round; a week of medication.
+## 6. Camera
 
-## 9. Pitfalls of the medium
+- **Flat truck (side track):** follows a walking character across a long layered background; the default.
+- **Push-in on the gag:** a slow push of 6-10 % onto the face or object at the punch line.
+- **Graphic cutaway:** a top-down diagram (map, cross-section) with dotted routes and tags: the explainer's
+  "how it works" shot.
+- **Insert:** a close-up of a single object (a clock, a ticket, a watch) filling the frame, for the fact the
+  joke depends on.
+- **Colour-card wipe:** a flat panel of the next shot's ground colour slides in on a hard edge, carrying the cut.
+- Layers move in parallax: far skyline ×0.3, the street ×1, foreground props ×1.6.
 
-- A route that ignores obstacles → follow the product's real rules; flow streamlines bend around obstacles and never cross. Lay it one region per beat, not all at once.
-- A separate nose wedge looks glued on → one open spline from the bridge round the skull, closed at the nose tip.
-- Thin arms read as sticks from the neck → shoulders at the torso corners, sleeves as a thick ink ribbon with a colour ribbon on top.
-- Fat-blob fingers turn the hand into a cloud → stroke every part first, fill second (one union outline), slender fingers with separation lines.
-- Zooming the world triples the ink → close-ups in call-out circles drawn at native scale.
-- Detail text without reading time → move the data into the detail, the context into the title and the voice; chars/12 + 1 s.
-- A transition drawing the next scene before its start → clamp local time to just past the start.
+## 7. Music
 
-## 10. Engine
+A cool small jazz combo carries the film under the narrator: walking upright bass, brushes on the ride with
+the hi-hat on two and four, piano comping on the offbeats, a muted trumpet stating a short hook and a tenor
+saxophone answering it. Swing feel, 120-140 BPM, major key, a ii-V-I-vi turnaround. The arc follows the story:
+bass and brushes alone for the setup, the hook enters when the plan is explained, the kick and full combo for
+the confident middle, a drop to a near whisper for the suspense, **one clean silence** before the gag lands,
+then the hook in full and a short final button.
 
-`demo/engine/toon.js` (the style: `setClock`, `shape` for any shape in the style, `ink` ribbons, `plane`, two-plate `text`, `fit`, the manual `arrow`, ornaments, the global register `REG`), `demo/engine/chars.js` (presenter, glove hands, the demo product), `demo/engine/icons.js` (18 icons). `demo/film.js` has liftable helpers: `callout()`, `medallionAt()`, `tag()`, `stepHeader()`, the flow-route generator `laneY()` + `buildPath()`, and the transition block (medallion iris, button iris, colour-block wipe, iris-out). API table and a minimal example: [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/midcentury-toon/DEMO.md#engine-reference).
+## 8. Sound
 
-## 11. Variation space
+Dry, close and few: a rubber-stamp thunk, a time-clock punch, a door, a small bell, a single water drop. Each
+sound marks a gag beat, never a camera move. Sit them at or just under the music bed, never over a word. At most
+two sounds in any ten seconds. No whooshes, no cartoon slide whistles, no laugh track.
 
-You decide the thing, the presenter (or none), which steps and in what order, the opening, the ending, the camera path, the colours, the pacing and the music. Use cases are **grammar for the order and duration of information**; build your own timeline from the user's facts.
+## 9. Signature moves
 
-| Use case | Information order | Hold per layer | Length |
-|---|---|---|---|
-| **Product set-up guide** | product name → title → step title → step detail on the action beat → payoff → tip → CTA | title ≥ 4 s; step title the whole step; detail ≥ chars/12 + 1 s; summary ≥ 3 s clean | 30–40 s, 2–5 steps |
-| **Safety / rules card** | rule number → rule → one "why"; a held figure, a medallion, a gesture, a pictogram per rule | 3–4 s per rule | 20–40 s, 3–6 rules |
-| **Recipe or ritual card** | step → quantity/time → result; side view, call-out on the hands, result as a top-view pattern | 3–5 s per step | 30–45 s |
-| **Onboarding for an app or service** | screen action → setting value → confirmation stamp; the screen lives in the call-out | 3–4 s per action | 20–30 s |
-| **Store or event notice** | headline → time/place → CTA; colour-block wipes between cards | ≥ 3 s per card | 15–25 s |
+1. The ground colour flips on the cut, and the new shot's shapes snap into their poses on top of it.
+2. Fills printed a few pixels off their ink lines, so every shape looks hand-pulled.
+3. A tidy explainer diagram (dotted routes, numbered tags, an arrow that draws itself) that the next shot
+   promptly undermines.
+4. A character who holds perfectly still while one small part (an eyebrow, a hat brim) tells the joke.
+5. Weather, machines and cities as pure geometry: rain as a strict rectangle of dashes, a cloud as three circles.
+6. Hand-cut title lettering that pops in letter by letter on an uneven baseline.
 
-All far from our demo:
+## 10. Pitfalls
 
-- Structures: **a rules card with no product**, one held figure and a medallion per rule; **a recipe on a tabletop**, seen from the side, ending in a top view; **a do / don't split**, each rule shown twice in two colour blocks.
-- Openings: **the finished result first**, then "here's how"; **the problem in one gesture** (a hand fumbling a cable); **a numbered list** stamped on, then opened item by item.
-- Endings: **a checklist ticking itself**; **the hands at rest** beside the finished thing; **a QR code** held dead still in a starburst.
+- Smooth 30 fps character motion: it reads as modern vector, not as this look.
+- Gradients, soft shadows, glows, rounded UI icons.
+- Perfect registration and clean edges everywhere: the frame looks digital.
+- A busy palette: five saturated colours in one frame lose the muted-ground-plus-primary rule.
+- Big, empty paper with one small character in the middle for seconds: fill the frame with design.
+- A narrator who explains the joke; the picture should land it a beat before or after the words.
+- Constant bouncing idle on everything: holds are part of the style.
 
-Swapping `demo/content.json` and rebuilding is a technical check that the engine re-flows, not a way to make a film.
+## 11. Building it
 
----
+- **2D canvas**, one `renderFrame(f)` that draws everything from time: no state between frames.
+- **Kit `motion/mid_toon.js`** (copy it into the film's `web/` with `hand.js`, `hose_char.js`, `cel_char.js`, `rig2d.js`; recipe in
+  guide "draw" §12 midcentury-toon) holds the print and motion layer: `paper` (pre-drawn grain), `shape` (off-register fill + ink),
+  `scumble` and `sponge` (dry brush, sponge dabs clipped inside a fill), `word` (letter-by-letter hand-cut type), `cardWipe`,
+  `castShadow` (one flat shadow slab per figure and prop), `blink`, `walkCycle` (8-drawing scissor walk on twos), `keyed`
+  (key poses held on twos: one anticipation drawing, a few in-betweens, an overshoot, then an exact hold; only changed parts move),
+  `smearMatrix` + `speedLines` (the smear drawing of a fast move), and the set-dressing method `scatter` + `coverage` with
+  `starburst`, `boomerang`, `atom` (motifs placed around keep-out boxes, the frame measured as filled).
+- **Characters are designed per film** with `makeFigure(spec)`: a few strong graphic shapes (slab/egg head with a wedge nose,
+  trapezoid or triangle body, straight tapered limbs), one designed shadow cut per part, real elbows and knees (`checkFigure`
+  rejects hyperextension), flat angular hands with the thumb on the correct side (`handShape`, `checkHand`). The kit holds no
+  characters. At the emotional beat draw the same head big with `drawHead` (a native close-up, never a zoomed small figure).
+- A seeded hash for every random value (`hash(i, shot)`), keyed on `floor(f / 2)` for stepped things.
+- Shots are functions `shotN(lt, f)` with local time; a camera transform (truck, push) wraps each.
+- Load the fonts with `document.fonts.load` before signalling ready.
+- No external assets needed: everything is drawn. Fonts from the OFL catalogue.
 
-How our demo was made (story, shots, score, end card, build, content fields): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/midcentury-toon/DEMO.md). Read it after your treatment exists.
+## 12. Range
 
-
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `AMBIENCE` — search word "ambience"
-- `UI/CLICK` — search word "click"
-- `IMPACT/HIT` — search word "thumps"
-- `FOLEY/PAPER` — search word "paper"
-
-**Motion profile**: camera rig `punchy` (kit `motion/motion_pro.js` `RIGS`); snap zoom, squash and stretch; typical move 6–10 frames; default curve `snapSettle`, never linear; text reveal `rise` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: West-Coast cool-jazz combo: flute, vibraphone, walking bass, brushes. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead flute (GM 73), counter trumpet_mute (GM 59), pad vibraphone (GM 11), bass jazz_bass (GM 32), sparkle glockenspiel (GM 9). Drums: none: the comping instruments keep time. Groove reference `jazz-combo`. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: B (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- **Product explainer:** a gadget's three features, each a pose and a diagram tag.
+- **Public-service notice:** recycling day, fire drill, a new bus line, told with a wink.
+- **Onboarding film:** a new employee's first day as a series of tidy diagrams and small mishaps.
+- **Kids lesson:** how a letter travels, how a seed grows, in shapes a child can draw.
+- **Brand story:** a company's origin as a mock-serious 1950s "film of tomorrow".
+- **Event promo:** a jazz night or a design fair, with the title card as the hero.

@@ -58,7 +58,7 @@ function useRevealWorkspace() {
 
 function ViewFallback() {
   return (
-    <div role="status" className="space-y-4 p-1" aria-busy="true" aria-label="Yükleniyor">
+    <div role="status" className="min-h-[100svh] space-y-4 p-1" aria-busy="true" aria-label="Yükleniyor">
       <Skeleton className="h-10 w-2/3" />
       <Skeleton className="h-4 w-1/2" />
       <div className="grid gap-3 sm:grid-cols-2"><Skeleton className="h-36" /><Skeleton className="h-36" /></div>

@@ -23,7 +23,7 @@ for (const v of VIEWS) {
 test("axe: command palette and style sheet", async ({ page }) => {
   await page.goto("/?mock=1#styles/blueprint");
   await expectOnline(page);
-  const sheet = page.getByRole("dialog", { name: "Mühendislik Planı" });
+  const sheet = page.getByRole("dialog", { name: "Blueprint" });
   await expect(sheet).toBeVisible();
   await expect(sheet.locator(".prose-stylist")).toBeVisible();
   expect(await axe(page, '[role="dialog"]')).toEqual([]);

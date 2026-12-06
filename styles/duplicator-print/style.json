@@ -1,0 +1,59 @@
+{
+  "slug": "duplicator-print",
+  "name": "Duplicator Print",
+  "category": "Print & Printmaking",
+  "pitch": "Grainy flat shapes in two bright inks overprint into a third colour, with slightly loose registration that makes each frame feel pulled off a stencil duplicator.",
+  "uses": [
+    "Indie brands",
+    "Zines",
+    "Lifestyle"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "film": {
+    "title": "Night Shift, Two Inks",
+    "logline": "A night baker cycles through a blue-and-pink sleeping town, and when the first loaves come out a third ink, yellow, prints over everything as the sun rises."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "FOLEY/PAPER",
+        "query": "papery"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "ambience"
+      }
+    ],
+    "motion": {
+      "cuts": "print-registration jumps with a slide",
+      "rig": "calm",
+      "move_frames": [
+        10,
+        14
+      ],
+      "ease": "snapSettle",
+      "reveal": "rise",
+      "mblur": true
+    },
+    "three_d": "none",
+    "score": {
+      "genre": "lofi-chill",
+      "band": {
+        "lead": "vibraphone",
+        "counter": "pluck:nylon_guitar",
+        "pad": "epiano",
+        "bass": "jazz_bass"
+      },
+      "space": "vintage-hall",
+      "drums": "brushes"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: warm, dry, handmade: electric piano, vibraphone, nylon guitar, brushed kit.",
+    "hidden": false
+  }
+}

@@ -1,11 +1,11 @@
-# Stylist Studio — tasarım sistemi ve UX mimarisi
+# AstroCom Stylist — tasarım sistemi ve UX mimarisi
 
-Stylist MCP'nin vitrini ve çalışma alanı. Gerçek `/mcp` uç noktasına (Streamable HTTP, stateless JSON-RPC) bağlanır;
+AstroCom Stylist MCP'nin vitrini ve çalışma alanı. Gerçek `/mcp` uç noktasına (Streamable HTTP, stateless JSON-RPC) bağlanır;
 7 aracın hepsini gösterir ve çalıştırır. Bağlantı yoksa aynı arayüz kayıtlı gerçek yanıtlarla (mock) çalışır.
 
 ## Konsept: "Açık stüdyo" (2026-11-29, "Gösterim odası"nın yerine)
 Sıcak kâğıt zemin, beyaza yakın kartlar, koyu mürekkep yazı. Canlı renk iki yerden gelir, süsten değil:
-100 stilin gerçek paletleri ve her görünümün kendi tonu. 3D yönlendirici sahnesi ek ışıkla (additive) çizildiği için
+Katalogdaki her stilin gerçek paleti ve her görünümün kendi tonu. 3D yönlendirici sahnesi ek ışıkla (additive) çizildiği için
 açık sayfanın içinde koyu bir **sahne kartında** durur (`.stage`, token'ları koyuya çevirir).
 
 Neden değişti (kullanıcı geri bildirimi): çok karanlıktı; üç yazı ailesi (Geist + italik Instrument Serif +
@@ -38,8 +38,8 @@ Token adları rol olarak dark sürümden kaldı: `ink-*` yüzey, `bone-*` yazı.
 | `live` / `think` / `alarm` | `#0F6E33` / `#924A05` / `#AD1A1A` | durum yazısı ve noktası (10–15% tint rozetlerde AA) |
 | `hue-overview … hue-connect` | turuncu, pembe, mor, kobalt, camgöbeği, yeşil, hardal | görünüm tonu: ray ikonu, araç kartı ikon karosu, palet |
 
-Kural: canlı tonlar ikon ve dolguda; yazı her zaman AA koyu tondadır. Paleti olmayan 29 stil kategori tonunun
-rampasıyla gösterilir ve "kategori tonu" diye etiketlenir (gerçek palet gibi sunulmaz).
+Kural: canlı tonlar ikon ve dolguda; yazı her zaman AA koyu tondadır. Her stilin paleti STYLE.md'nin 3. bölümündeki hex
+kodlarından gelir (scripts/palettes.mjs); derlemenin görmediği bir stil nötr bir rampayla "palet yok" diye etiketlenir.
 
 ## Tipografi
 - **Bricolage Grotesque Variable** (opsz + wght): tek aile, başlık ve gövde. Optik boyut ekseni büyük başlıkta
@@ -59,7 +59,7 @@ Yaylar `snappy` / `soft` / `drift`; yalnızca transform ve opacity. `prefers-red
 sahne animasyonu kapanır. Kart eğimi 1.5–2.5°, spot ışığı kapalı.
 
 ## 3D sahne
-Merkezde yönlendirici prizma, 7 araç düğümü, 100 stil noktası (kendi paletinin baskın rengi). Durumlar: idle ·
+Merkezde yönlendirici prizma, 7 araç düğümü, katalogdaki her stil için bir nokta (kendi paletinin baskın rengi). Durumlar: idle ·
 thinking · executing (düğümden merkeze darbe) · error · offline. Tembel yükleme, DPR ≤ 1.5, ekran dışında durur.
 
 ## Erişilebilirlik

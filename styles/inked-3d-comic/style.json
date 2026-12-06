@@ -1,0 +1,69 @@
+{
+  "slug": "inked-3d-comic",
+  "name": "Inked 3D Comic",
+  "category": "Cartoons",
+  "pitch": "A free-flying 3D city drawn in hand-inked contours and halftone shade, animated in punchy stepped frames, with colour plates slipping off register on every hit and sound words lettered into space.",
+  "uses": [
+    "Sneaker and sport launches",
+    "Game trailers",
+    "Energetic social promos"
+  ],
+  "format": "promo",
+  "needs_images": false,
+  "film": {
+    "title": "Board Gone",
+    "logline": "A skater's board rolls off downhill without her and the city inks itself around her as she runs, through a speed-line tunnel across a market, over a railing, until she lands on the board mid-air at the lip of a bowl with SNAP lettered in space, then an end card for the invented shoe SKIDLARK 9."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "IMPACT/HIT",
+        "query": "punch"
+      },
+      {
+        "role": "FOLEY/MECHANICAL",
+        "query": "skateboard"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "city"
+      },
+      {
+        "role": "FOLEY/PAPER",
+        "query": "paper"
+      }
+    ],
+    "motion": {
+      "cuts": "smash cuts on hits, speed-line tunnels",
+      "rig": "lively",
+      "move_frames": [
+        4,
+        8
+      ],
+      "ease": "snapSettle",
+      "reveal": "draw",
+      "mblur": false
+    },
+    "three_d": "B",
+    "score": {
+      "genre": "rock-opening",
+      "band": {
+        "lead": "trumpet",
+        "counter": "trombone",
+        "pad": "electric_guitar",
+        "bass": "electric_bass",
+        "sparkle": "glockenspiel"
+      },
+      "space": "small-room",
+      "drums": "kit",
+      "key": "E",
+      "mode": "dorian"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: breakbeat kit, slap bass, brass stabs; rising three-note brass motif every 8 bars. About 172 BPM, half-time feel."
+  }
+}

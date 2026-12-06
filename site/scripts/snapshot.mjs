@@ -19,7 +19,7 @@ const { tools } = await client.listTools();
 const calls = [
   await call("list_styles"),
   ...(await Promise.all(["blueprint", "comic-teardown", "ukiyoe", "ink-wash", "dark-keynote", "brick-toy"].map(s => call("get_style", { style: s })))),
-  ...(await Promise.all(["creative", "music", "sound", "motion", "3d", "blender", "operator", "cartoon-short", "longform-2d"].map(t => call("get_guide", { topic: t })))),
+  ...(await Promise.all(["creative", "music", "sound", "motion", "3d", "blender", "operator", "cartoon-short", "longform-2d", "draw"].map(t => call("get_guide", { topic: t })))),
   await call("get_kit"),
   ...(await Promise.all(["audio/mix_pro.py", "motion/motion_pro.js", "gates/gates.py", "cartoon-short/engine/motion.js"].map(f => call("get_kit", { file: f })))),
   await call("search_sfx", { limit: 30 }),
@@ -27,7 +27,6 @@ const calls = [
     .map(role => call("search_sfx", { role, limit: 30 })))),
   await call("search_sfx", { query: "paper", limit: 30 }),
   await call("build_brief", { request: "Bir çay fincanının fabrikadan masaya yolculuğu", style: "blueprint", aspect: "16:9" }),
-  await call("build_brief", { request: "Bir çay fincanının fabrikadan masaya yolculuğu", style: "blueprint", aspect: "16:9", skill: "stylist-operator" }),
   await call("plan_edit", { style: "blueprint", beats: [
     { role: "hook", vo: "Bu fincan bir dağdan geldi.", show: "dağın içinden çıkan kil damarı", label: "KİL" },
     { role: "step", vo: "Kil yoğrulur ve çarkta biçimlenir.", show: "dönen çarkta yükselen fincan", label: "ÇARK" },

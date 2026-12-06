@@ -76,7 +76,7 @@ export default function RouterScene({ className }: { className?: string }) {
   // real catalogue once list_styles answers; until then (or on error) the palettes extracted at build time
   const tints = useMemo(() => {
     const styles = record && !record.error && !record.result?.isError ? parseStyles(record.result) : [];
-    const raw = styles.length ? styles.map(s => paletteOf(s.slug, s.category_en).tint) : FALLBACK_SLUGS.map(s => paletteOf(s).tint);
+    const raw = styles.length ? styles.map(s => paletteOf(s.slug).tint) : FALLBACK_SLUGS.map(s => paletteOf(s).tint);
     return raw.map(t => visibleTint(t));
   }, [record]);
 

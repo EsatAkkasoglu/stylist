@@ -1,0 +1,69 @@
+{
+  "slug": "overhead-kitchen",
+  "name": "Overhead Kitchen",
+  "category": "Edit & Documentary",
+  "pitch": "Seen straight down over a wooden board, hands chop, pour and stir at speed while small labels name each quantity and a meal comes together in half a minute.",
+  "uses": [
+    "Recipes",
+    "Food brands",
+    "Cooking lessons",
+    "Menu explainers",
+    "Nutrition education"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "film": {
+    "title": "Lentil Soup in Four Steps",
+    "logline": "An onion is chopped at speed and tagged '1 onion', 200 g of lentils pour in, the pot simmers in steam, a lemon is squeezed, and a bowl slides to centre as a hand takes the spoon."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "FOLEY/MECHANICAL",
+        "query": "knife chopping"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "kitchen"
+      },
+      {
+        "role": "MISC",
+        "query": "pour"
+      },
+      {
+        "role": "DESIGNED/CHIME",
+        "query": "bell"
+      }
+    ],
+    "motion": {
+      "cuts": "one step per shot, cut on the bar, speed ramps",
+      "rig": "calm",
+      "move_frames": [
+        8,
+        12
+      ],
+      "ease": "softLand",
+      "reveal": "rise",
+      "mblur": true
+    },
+    "three_d": "none",
+    "score": {
+      "genre": "jazz-combo",
+      "band": {
+        "lead": "acoustic_guitar",
+        "counter": "vibraphone",
+        "pad": "guitar_nylon",
+        "bass": "upright",
+        "sparkle": "glockenspiel"
+      },
+      "space": "small-room",
+      "drums": "kit"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": ""
+  }
+}

@@ -1,1701 +1,1925 @@
 [
  {
-  "slug": "archive-lighttable",
-  "name_en": "Archive Light Table",
-  "name_tr": "Arşiv Işık Masası",
-  "name_cn": "档案看片台",
-  "category_en": "Instruments & Evidence",
-  "category_tr": "Cihaz & Kanıt",
-  "pitch": "The telegram said 57 seconds; under a loupe, the Wrights' glass negatives and the archive say 59.",
-  "uses": [
-   "Brand history",
-   "Archive stories",
-   "Museums"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "art-deco",
-  "name_en": "Art Deco",
-  "name_tr": "Art Deco",
-  "name_cn": "装饰艺术",
-  "category_en": "Graphic & Type",
-  "category_tr": "Grafik & Tipografi",
-  "pitch": "A grand hotel, 1930: a bellboy races lifts and revolving doors to deliver one letter before midnight.",
-  "uses": [
-   "Luxury & hospitality",
-   "Galas",
-   "Invitations"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "ascii-crt",
-  "name_en": "CRT ASCII Terminal",
-  "name_tr": "CRT ASCII Terminal",
-  "name_cn": "CRT 字符终端",
-  "category_en": "Film & Tape",
-  "category_tr": "Film & Kaset",
-  "pitch": "A moon-base AI wakes after forty years to a signal from Earth, and replies by drawing “home” in characters.",
-  "uses": [
-   "Developer tools",
-   "Sci-fi",
-   "Tech brands"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "assembly-line-diagram",
-  "name_en": "Assembly-Line Diagram",
-  "name_tr": "Montaj Hattı Diyagramı",
-  "name_cn": "流水线图解",
-  "category_en": "Line Diagrams",
-  "category_tr": "Çizgi Diyagramlar",
-  "pitch": "A body cut open as a factory that runs backwards: a 12:30 sandwich is taken apart station by station, and six hours later it runs for the bus.",
-  "uses": [
-   "How a process works",
-   "Biology and medicine",
-   "Supply chains and pipelines"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "backrooms",
-  "name_en": "Liminal Found Footage",
-  "name_tr": "Liminal Buluntu Kayıt",
-  "name_cn": "后室录像带",
-  "category_en": "Film & Tape",
-  "category_tr": "Film & Kaset",
-  "pitch": "A new night-shift hire films their first night in an endless yellow office, following the rules on the wall.",
-  "uses": [
-   "Horror",
-   "Mystery & ARG",
-   "Game teasers"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "bauhaus-shapes",
-  "name_en": "Bauhaus Shapes",
-  "name_tr": "Bauhaus Formlar",
-  "name_cn": "包豪斯几何",
-  "category_en": "Graphic & Type",
-  "category_tr": "Grafik & Tipografi",
-  "pitch": "One dot doubles every ten years: 128 after seventy, 6.02 without compounding, and the last ten years are worth all the rest.",
-  "uses": [
-   "Finance and economics explainers",
-   "Mechanisms and principles",
-   "Titles and chapter cards"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "blueprint",
-  "name_en": "Blueprint",
-  "name_tr": "Mühendislik Planı",
-  "name_cn": "工程蓝图",
-  "category_en": "Line Diagrams",
-  "category_tr": "Çizgi Diyagramlar",
-  "pitch": "An inventor's blueprint draws, explodes and assembles a cloud-catching machine, and its revision cloud starts to rain.",
-  "uses": [
-   "Engineering",
-   "Hardware launches",
-   "Tech explainers"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "brick-toy",
-  "name_en": "Brick Toy",
-  "name_tr": "Yapı Oyuncağı",
-  "name_cn": "积木玩具",
-  "category_en": "3D & Miniature",
-  "category_tr": "3D & Minyatür",
-  "pitch": "A brick astronaut builds a rocket from spare parts and flies to a brick moon.",
-  "uses": [
-   "Toys & kids",
-   "Product builds",
-   "Space"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A+B"
- },
- {
-  "slug": "briefing-board",
-  "name_en": "Engineering Briefing Board",
-  "name_tr": "Mühendislik Brifing Panosu",
-  "name_cn": "工程简报板",
-  "category_en": "Instruments & Evidence",
-  "category_tr": "Cihaz & Kanıt",
-  "pitch": "Four bridge types are tested on one briefing wall, and the ship that must pass under picks the winner.",
-  "uses": [
-   "Engineering",
-   "Option comparisons",
-   "Briefings"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "caption-news",
-  "name_en": "Caption News",
-  "name_tr": "Altyazılı Haber",
-  "name_cn": "字幕新闻",
-  "category_en": "Edit & Documentary",
-  "category_tr": "Kurgu & Belgesel",
-  "pitch": "America lost 1.3 million bee colonies, yet the count rose 6 %: a news short that works with the sound off.",
-  "uses": [
-   "Social news",
-   "Report explainers",
-   "Data shorts"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "cel-anime-80s",
-  "name_en": "80s Cel Anime",
-  "name_tr": "80'ler Cel Anime",
-  "name_cn": "80 年代赛璐璐动画",
-  "category_en": "Cartoons",
-  "category_tr": "Çizgi Film",
-  "pitch": "A courier girl rides through a rain-soaked neon city to deliver a tape before the dawn launch.",
-  "uses": [
-   "Music videos",
-   "Game trailers",
-   "Nostalgia"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "B"
- },
- {
-  "slug": "chalkboard",
-  "name_en": "Chalkboard",
-  "name_tr": "Kara Tahta Tebeşir",
-  "name_cn": "黑板粉笔",
-  "category_en": "Sketch & Board",
-  "category_tr": "Eskiz & Tahta",
-  "pitch": "Chalk writes a popular claim about two characters, wipes it, and traces 射 back three thousand years.",
-  "uses": [
-   "Word origins",
-   "Myth-busting",
-   "Lessons"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "circuit-board",
-  "name_en": "Circuit Board",
-  "name_tr": "Devre Kartı",
-  "name_cn": "电路板",
-  "category_en": "Light & Lines",
-  "category_tr": "Işık & Çizgi",
-  "pitch": "Rivers become copper traces as current runs 2,080 km from a dam to a phone charger.",
-  "uses": [
-   "Energy",
-   "Supply chains",
-   "Devices"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "city-symphony",
-  "name_en": "City Symphony",
-  "name_tr": "Şehir Senfonisi",
-  "name_cn": "城市交响曲",
-  "category_en": "Edit & Documentary",
-  "category_tr": "Kurgu & Belgesel",
-  "pitch": "One day in New York in time-lapse: rivers of light, a grid on the sixteenths, 1899 beside today.",
-  "uses": [
-   "City films",
-   "Music montages",
-   "Openers"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "colored-pencil",
-  "name_en": "Colored-Pencil Science Illustration",
-  "name_tr": "Kuru Boya Bilim İllüstrasyonu",
-  "name_cn": "彩铅科普插画",
-  "category_en": "Painting & Illustration",
-  "category_tr": "Resim & İllüstrasyon",
-  "pitch": "Do trees feed each other? A pencil drawing sinks below the grass, follows one grain of sugar along a fungal thread to the next tree, and pulls back over a whole wood joined underground.",
-  "uses": [
-   "Natural-science cutaways",
-   "Picture-book explainers",
-   "Hidden structures and processes"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "comic-history",
-  "name_en": "Comic History Cartoon",
-  "name_tr": "Komik Tarih Çizgi Filmi",
-  "name_cn": "搞笑历史卡通",
-  "category_en": "Cartoons",
-  "category_tr": "Çizgi Film",
-  "pitch": "Alsace-Lorraine changed hands four times between 1871 and 1945: each time someone tore off the paper and pasted a new piece, and the woman living on it never moved.",
-  "uses": [
-   "Territorial changes in history",
-   "Light explainers on geopolitics",
-   "Market share and turf-war stories"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": true,
-  "three_d": "B"
- },
- {
-  "slug": "comic-teardown",
-  "name_en": "Comic Teardown",
-  "name_tr": "Çizgi Roman Söküm",
-  "name_cn": "漫画拆解",
-  "category_en": "Line Diagrams",
-  "category_tr": "Çizgi Diyagramlar",
-  "pitch": "A graphics card is unscrewed on a workbench, its chip dived into layer by layer, and behind it stand a machine the size of a bus and twenty years of software.",
-  "uses": [
-   "Hardware explainers",
-   "Why-is-it-hard stories",
-   "Tech shorts (9:16)"
-  ],
-  "source": "stylist",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "countdown",
-  "name_en": "Live Countdown Split-screen",
-  "name_tr": "Canlı Geri Sayım Bölünmüş Ekran",
-  "name_cn": "实时倒计时分屏",
-  "category_en": "Edit & Documentary",
-  "category_tr": "Kurgu & Belgesel",
-  "pitch": "The last minute of the Artemis II launch, uncut: one cell opens to nine, and they merge into one at ignition.",
-  "uses": [
-   "Launches",
-   "Countdowns",
-   "Live events"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "crayon-book",
-  "name_en": "Crayon Picture Book",
-  "name_tr": "Pastel Boya Resimli Kitap",
-  "name_cn": "蜡笔儿童绘本",
-  "category_en": "Painting & Illustration",
-  "category_tr": "Resim & İllüstrasyon",
-  "pitch": "The moon can't sleep, so a little girl climbs onto the roof to sing it a lullaby.",
-  "uses": [
-   "Picture books",
-   "Bedtime stories",
-   "Kids' learning"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "crayon-world",
-  "name_en": "Crayon World 3D",
-  "name_tr": "3D Pastel Boya Dünyası",
-  "name_cn": "蜡笔立体世界",
-  "category_en": "3D & Miniature",
-  "category_tr": "3D & Minyatür",
-  "pitch": "A first-person flight over a crayon village to one flower in an old man's garden; then his eyes, and what he says.",
-  "uses": [
-   "Short stories",
-   "Tributes",
-   "Journeys"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A+B"
- },
- {
-  "slug": "dark-documentary",
-  "name_en": "Radar Sweep Documentary",
-  "name_tr": "Radar Taraması Belgeseli",
-  "name_cn": "雷达扫描纪录片",
-  "category_en": "Instruments & Evidence",
-  "category_tr": "Cihaz & Kanıt",
-  "pitch": "A storm at Parkes, 21 July 1969: a 64-metre dish tipped to its limit holds on and catches the moonwalk for the world.",
-  "uses": [
-   "History of science and engineering",
-   "Archaeology, sites and reconstructions",
-   "Astronomy, deep space and survey"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "dark-keynote",
-  "name_en": "Dark Tech Keynote",
-  "name_tr": "Karanlık Teknoloji Lansmanı",
-  "name_cn": "暗色科技发布",
-  "category_en": "Screens & Interfaces",
-  "category_tr": "Ekran & Arayüz",
-  "pitch": "Launch film for Tidy, a fictional app: one buried cursor snaps hundreds of windows back into place.",
-  "uses": [
-   "Product launches",
-   "SaaS",
-   "Keynotes"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "data-physical",
-  "name_en": "Data Physicalization",
-  "name_tr": "Verinin Nesneleşmesi",
-  "name_cn": "数据实物化",
-  "category_en": "Data & Maps",
-  "category_tr": "Veri & Harita",
-  "pitch": "Twelve years of wind and solar stacked as real plates, spiralling round a walnut dial until solar overtakes.",
-  "uses": [
-   "Annual reports",
-   "Investor decks",
-   "Energy data"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "dataviz",
-  "name_en": "Data Storytelling",
-  "name_tr": "Veri Hikâyeciliği",
-  "name_cn": "数据叙事",
-  "category_en": "Data & Maps",
-  "category_tr": "Veri & Harita",
-  "pitch": "A hundred years of summer temperatures, where the chart itself tells the story.",
-  "uses": [
-   "Data journalism",
-   "Reports",
-   "Climate & science"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "desktop-flythrough",
-  "name_en": "Tabletop App Flythrough",
-  "name_tr": "Masaüstü Uygulama Turu",
-  "name_cn": "桌面卡片穿梭",
-  "category_en": "Screens & Interfaces",
-  "category_tr": "Ekran & Arayüz",
-  "pitch": "A cat photo hops across app cards on a sunlit desk, from one phone to a friend's.",
-  "uses": [
-   "App explainers",
-   "Workflows",
-   "Products"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "double-exposure",
-  "name_en": "Double Exposure",
-  "name_tr": "Çift Pozlama",
-  "name_cn": "双重曝光",
-  "category_en": "Film & Tape",
-  "category_tr": "Film & Kaset",
-  "pitch": "From the mountains to the sea as night falls: a stag, a wolf, an eagle, a salmon and a whale, each carrying its own place inside its silhouette, until the whale's harbour lands on the real shore.",
-  "uses": [
-   "Brand and city films",
-   "Documentary and series openings",
-   "Music video intros"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "engraving",
-  "name_en": "Copperplate Engraving",
-  "name_tr": "Bakır Gravür",
-  "name_cn": "铜版画",
-  "category_en": "Print & Printmaking",
-  "category_tr": "Baskı & Gravür",
-  "pitch": "A natural-history plate engraves itself: the burin cuts the copper, the bee builds up line by line, and a watercolour wash brings it to life.",
-  "uses": [
-   "Museum labels",
-   "Science explainers",
-   "Brand heritage"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "firefly-pointillism",
-  "name_en": "Firefly Pointillism",
-  "name_tr": "Ateşböceği Noktacılık",
-  "name_cn": "萤火光点",
-  "category_en": "Light & Lines",
-  "category_tr": "Işık & Çizgi",
-  "pitch": "A firefly's blink is a question: a girl gets her answer as a deer, loses every light in a storm, and asks the whole dark with the last one.",
-  "uses": [
-   "Picture-book stories",
-   "Many becoming one",
-   "Night and nature lyric"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "flat-space-explainer",
-  "name_en": "Scale Zoom Explainer",
-  "name_tr": "Ölçek Yakınlaştırma Anlatım",
-  "name_cn": "扁平尺度漫游",
-  "category_en": "Graphic & Type",
-  "category_tr": "Grafik & Tipografi",
-  "pitch": "A little probe whose eye is a zoom lens fires a dotted sight line at each next stop and takes us from the Milky Way down to a virus.",
-  "uses": [
-   "Science explainers",
-   "Scale and size",
-   "Classroom"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "flow-field",
-  "name_en": "Flow-field Wind Lines",
-  "name_tr": "Akış Alanı Rüzgâr Çizgileri",
-  "name_cn": "流场风线",
-  "category_en": "Light & Lines",
-  "category_tr": "Işık & Çizgi",
-  "pitch": "Thousands of ink wind lines, computed from the best track, draw Super Typhoon Yagi: the eye opening over the South China Sea, the landfall on Hainan, the spiral coming apart in Vietnam, and a whole week folded into one last line.",
-  "uses": [
-   "Storms, monsoons and other weather",
-   "Ocean currents and river floods",
-   "Any flow measured against a threshold"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "game-show",
-  "name_en": "Rhythm Game Show",
-  "name_tr": "Ritim Yarışma Programı",
-  "name_cn": "节奏综艺",
-  "category_en": "Games",
-  "category_tr": "Oyun",
-  "pitch": "The history of AI as a rhythm game: models take the stage on the beat, and a report card closes the show.",
-  "uses": [
-   "Tech timelines",
-   "Year in review",
-   "Variety shows"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "gilded-illumination",
-  "name_en": "Gilded Illumination",
-  "name_tr": "Altın Varaklı Tezhip",
-  "name_cn": "金箔彩绘",
-  "category_en": "Traditional Crafts",
-  "category_tr": "Geleneksel Sanatlar",
-  "pitch": "In a painted world where only gold shines, the sun goes out; a girl carries the last lamp up the mountain and gives it its light back.",
-  "uses": [
-   "Fables and picture-book stories",
-   "Holiday and festival shorts",
-   "Brand and origin stories"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "B"
- },
- {
-  "slug": "glass-product",
-  "name_en": "Glass Product Render",
-  "name_tr": "Cam Ürün Render",
-  "name_cn": "玻璃质感产品",
-  "category_en": "3D & Miniature",
-  "category_tr": "3D & Minyatür",
-  "pitch": "Unboxing and close-ups of Aura, fictional glass earbuds, in strip-light sweeps and caustics.",
-  "uses": [
-   "Product launches",
-   "Consumer tech",
-   "Beauty"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A+B"
- },
- {
-  "slug": "halftone-dossier",
-  "name_en": "Halftone Dossier",
-  "name_tr": "Raster Dosya",
-  "name_cn": "网点档案",
-  "category_en": "Print & Printmaking",
-  "category_tr": "Baskı & Gravür",
-  "pitch": "A chubby orange cat stands trial for testing gravity and 4 a.m. parkour, and walks free.",
-  "uses": [
-   "Humour",
-   "Pet content",
-   "Social shorts"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "hardcore-info",
-  "name_en": "Line-Art Cutaway",
-  "name_tr": "Çizgi Kesit Görünüş",
-  "name_cn": "线稿剖面图解",
-  "category_en": "Line Diagrams",
-  "category_tr": "Çizgi Diyagramlar",
-  "pitch": "A phone loses signal when held by the corner; taken apart, its metal frame turns out to be the antenna, cut into pieces your hand can bridge.",
-  "uses": [
-   "Hardware explainers",
-   "Product engineering",
-   "Science education"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "hd-2d",
-  "name_en": "2.5D Pixel Art",
-  "name_tr": "2.5D Piksel Sanat",
-  "name_cn": "2.5D 像素",
-  "category_en": "Games",
-  "category_tr": "Oyun",
-  "pitch": "The lighthouse goes dark; a girl carries the last flame through a night forest and up the storm cliffs.",
-  "uses": [
-   "Game trailers",
-   "Fantasy",
-   "Story films"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "hologram-hud",
-  "name_en": "Sci-fi Hologram HUD",
-  "name_tr": "Bilimkurgu Hologram HUD",
-  "name_cn": "科幻全息界面",
-  "category_en": "Screens & Interfaces",
-  "category_tr": "Ekran & Arayüz",
-  "pitch": "An e-bike is scanned into a hologram; target boxes lock onto the battery, motor and brakes.",
-  "uses": [
-   "Spec walkthroughs",
-   "Launch videos",
-   "Trade shows"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "impasto",
-  "name_en": "Impasto Oil Painting",
-  "name_tr": "Kalın Yağlıboya",
-  "name_cn": "油画厚涂",
-  "category_en": "Painting & Illustration",
-  "category_tr": "Resim & İllüstrasyon",
-  "pitch": "In a grey, rainy square one red umbrella opens, and a waltz paints the whole plaza in colour.",
-  "uses": [
-   "Music videos",
-   "Art & culture",
-   "Emotional ads"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "ink-wash",
-  "name_en": "Chinese Ink Wash",
-  "name_tr": "Çin Mürekkep Resmi",
-  "name_cn": "中国水墨",
-  "category_en": "Traditional Crafts",
-  "category_tr": "Geleneksel Sanatlar",
-  "pitch": "A swordsman crosses the river on the water and splits the current with a single stroke.",
-  "uses": [
-   "Wuxia",
-   "Cultural brands",
-   "Poetry"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "B"
- },
- {
-  "slug": "instruction-manual",
-  "name_en": "Instruction Manual Art",
-  "name_tr": "Kullanım Kılavuzu Çizimi",
-  "name_cn": "说明书插画",
-  "category_en": "Line Diagrams",
-  "category_tr": "Çizgi Diyagramlar",
-  "pitch": "Two first-timers build a crib from a flat-pack manual, ten steps on one 45° page; step ten was never in the manual.",
-  "uses": [
-   "Assembly and set-up guides",
-   "Safety instructions",
-   "Product onboarding"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "ipad-sketch",
-  "name_en": "Tablet Sketch Explainer",
-  "name_tr": "Tablet Eskiz Anlatım",
-  "name_cn": "平板速写讲解",
-  "category_en": "Sketch & Board",
-  "category_tr": "Eskiz & Tahta",
-  "pitch": "The coffee in your cup turns into a red cherry, then walks back to the cup: ripening, drying, roasting and grinding, one colour change at a time on a single pencil page.",
-  "uses": [
-   "Food & drink explainers",
-   "Craft and how-to",
-   "Lifestyle science"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "iso-infographic",
-  "name_en": "Isometric Infographic",
-  "name_tr": "İzometrik İnfografik",
-  "name_cn": "等距信息图",
-  "category_en": "Line Diagrams",
-  "category_tr": "Çizgi Diyagramlar",
-  "pitch": "A coffee's journey from the plantation to your hands, across one isometric world.",
-  "uses": [
-   "Process explainers",
-   "Supply chains",
-   "Annual reports"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "isometric-picture-book",
-  "name_en": "Isometric People Scene",
-  "name_tr": "İzometrik İnsan Sahnesi",
-  "name_cn": "等距小人场景",
-  "category_en": "3D & Miniature",
-  "category_tr": "3D & Minyatür",
-  "pitch": "Travellers board an isometric plane, and the order shows why one way is nearly twice as fast.",
-  "uses": [
-   "Everyday rules",
-   "Queues",
-   "Comparisons"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A+B"
- },
- {
-  "slug": "kino-montage",
-  "name_en": "Constructivist Montage",
-  "name_tr": "Konstrüktivist Montaj",
-  "name_cn": "构成主义蒙太奇",
-  "category_en": "Edit & Documentary",
-  "category_tr": "Kurgu & Belgesel",
-  "pitch": "The Empire State's 1931 brochure credits its builders; the site film and Hine's photos answer: 2,500 a day.",
-  "uses": [
-   "Industry histories",
-   "Milestones",
-   "Collective effort"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "lidar-survey",
-  "name_en": "LiDAR Survey",
-  "name_tr": "LiDAR Tarama",
-  "name_cn": "点云测绘",
-  "category_en": "Instruments & Evidence",
-  "category_tr": "Cihaz & Kanıt",
-  "pitch": "A laser survey strips the canopy off a Connecticut forest and finds 3.4 km of old farm walls.",
-  "uses": [
-   "Heritage",
-   "Environment",
-   "Site surveys"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "living-screencast",
-  "name_en": "Mascot Screencast",
-  "name_tr": "Maskotlu Ekran Kaydı",
-  "name_cn": "像素小人录屏",
-  "category_en": "Screens & Interfaces",
-  "category_tr": "Ekran & Arayüz",
-  "pitch": "Clawd hops out of the terminal into the Claude app and acts out plan mode and self-checks in one take.",
-  "uses": [
-   "Product tutorials",
-   "Feature launches",
-   "Onboarding"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "lowpoly-island",
-  "name_en": "Low-poly Isometric Island",
-  "name_tr": "Low-poly İzometrik Ada",
-  "name_cn": "低多边形等距",
-  "category_en": "3D & Miniature",
-  "category_tr": "3D & Minyatür",
-  "pitch": "An island and its village grow tile by tile from an empty sea, each tile a note, into a starry night.",
-  "uses": [
-   "Game trailers",
-   "World building",
-   "Calm content"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A+B"
- },
- {
-  "slug": "manga-panels",
-  "name_en": "Manga Panels",
-  "name_tr": "Manga Kareleri",
-  "name_cn": "黑白漫画分格",
-  "category_en": "Cartoons",
-  "category_tr": "Çizgi Film",
-  "pitch": "A street photographer chases a running light to the moment the pigeons rise; her pocket camera splits that second into thirty panels.",
-  "uses": [
-   "Music videos",
-   "Product launches",
-   "Anime openings"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": true,
-  "three_d": "B"
- },
- {
-  "slug": "map-explainer",
-  "name_en": "3D Map Explainer",
-  "name_tr": "3D Harita Anlatım",
-  "name_cn": "立体地图解说",
-  "category_en": "Data & Maps",
-  "category_tr": "Veri & Harita",
-  "pitch": "From the globe down into the strait a fifth of the world's oil squeezes through: two lanes, a cut through the sea floor, and pipelines that can carry only a fraction of it around.",
-  "uses": [
-   "News and geopolitics",
-   "Energy, trade and shipping",
-   "Rivers, borders and terrain"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "marker-paper",
-  "name_en": "Marker on Paper",
-  "name_tr": "Kâğıda Keçeli Kalem",
-  "name_cn": "马克笔白纸速写",
-  "category_en": "Sketch & Board",
-  "category_tr": "Eskiz & Tahta",
-  "pitch": "A felt-tip marker works out how far the horizon is from a beach, then shows that climbing a hundred times higher only lets you see ten times farther.",
-  "uses": [
-   "Worked problems",
-   "Science explainers",
-   "Lessons"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "memphis-diorama",
-  "name_en": "Memphis Diorama",
-  "name_tr": "Memphis Diorama",
-  "name_cn": "孟菲斯微缩景观",
-  "category_en": "3D & Miniature",
-  "category_tr": "3D & Minyatür",
-  "pitch": "One river bend, four seasons, one take; each turns when the big tree squats and springs back.",
-  "uses": [
-   "Web heroes",
-   "Ambient loops",
-   "Seasons"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A+B"
- },
- {
-  "slug": "microgame",
-  "name_en": "Microgame Frenzy",
-  "name_tr": "Mikro Oyun Çılgınlığı",
-  "name_cn": "微游戏快闪",
-  "category_en": "Games",
-  "category_tr": "Oyun",
-  "pitch": "A clumsy cadet survives a five-second boot camp, faster and faster, until the boss: landing home.",
-  "uses": [
-   "Game trailers",
-   "Onboarding",
-   "Social shorts"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "microscope",
-  "name_en": "Under the Microscope",
-  "name_tr": "Mikroskop Altında",
-  "name_cn": "显微镜下",
-  "category_en": "Instruments & Evidence",
-  "category_tr": "Cihaz & Kanıt",
-  "pitch": "One continuous move from a liver slide to a single nucleus; two circles, counted pixel by pixel, differ 2.4 times in blue.",
-  "uses": [
-   "Biomedicine",
-   "Materials science",
-   "Skincare science"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "midcentury-toon",
-  "name_en": "Mid-century Cartoon",
-  "name_tr": "Yüzyıl Ortası Çizgi Film",
-  "name_cn": "50s 扁平卡通",
-  "category_en": "Cartoons",
-  "category_tr": "Çizgi Film",
-  "pitch": "A robot vacuum set up in three steps, told like a 1950s classroom film.",
-  "uses": [
-   "Set-up guides",
-   "Help centres",
-   "How-to"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "B"
- },
- {
-  "slug": "neon-tubes",
-  "name_en": "Neon Tubes",
-  "name_tr": "Neon Tüpler",
-  "name_cn": "霓虹灯管",
-  "category_en": "Light & Lines",
-  "category_tr": "Işık & Çizgi",
-  "pitch": "A neon cat goes out for the goldfish on the sign at the end of the street, cracks its bowl, and runs the fading fish home through the rain to the goblet on its own sign.",
-  "uses": [
-   "Shop openings and mascot stories",
-   "Nightlife and city-pop music videos",
-   "City and festival night idents"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "news-package",
-  "name_en": "Broadcast News Package",
-  "name_tr": "TV Haber Paketi",
-  "name_cn": "电视新闻包装",
-  "category_en": "Edit & Documentary",
-  "category_tr": "Kurgu & Belgesel",
-  "pitch": "Four AI stories from one week in a full on-air package: rundown, headline strap, price board, spec card.",
-  "uses": [
-   "News round-ups",
-   "Bulletins",
-   "Market updates"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "newsreel",
-  "name_en": "1920s Newsreel",
-  "name_tr": "1920'ler Haber Filmi",
-  "name_cn": "1920s 新闻影片",
-  "category_en": "Edit & Documentary",
-  "category_tr": "Kurgu & Belgesel",
-  "pitch": "1926: the papers say the Charleston will ruin America's knees; at Ford's own picnic the kids dance it anyway.",
-  "uses": [
-   "History stories",
-   "Fads & eras",
-   "Anniversaries"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
   "slug": "one-bit-dither",
-  "name_en": "1-bit Dither",
-  "name_tr": "1-bit Dither",
-  "name_cn": "1-bit 点阵",
-  "category_en": "Screens & Interfaces",
-  "category_tr": "Ekran & Arayüz",
-  "pitch": "February 1966: the first close-up of the Moon arrives at an English radio telescope as a newspaper fax, printed one line at a time in two inks, a day early and stretched too tall.",
+  "name": "1-bit Dither",
+  "category": "Screens & Interfaces",
+  "pitch": "Every image is made of only black and white dots, and patterns of dithering turn them into night skies, faces and machines that shimmer as they move.",
   "uses": [
    "History told through a chain of media",
    "Printing, scanning and signals",
    "Night scenes and space"
   ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "one-line",
-  "name_en": "One-line Drawing",
-  "name_tr": "Tek Çizgi Çizim",
-  "name_cn": "一笔画",
-  "category_en": "Sketch & Board",
-  "category_tr": "Eskiz & Tahta",
-  "pitch": "One unbroken line draws a whole life, then the pen passes to a child.",
-  "uses": [
-   "Brand stories",
-   "Life milestones",
-   "Minimal ads"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "oscilloscope-math",
-  "name_en": "Oscilloscope Math",
-  "name_tr": "Osiloskop Matematiği",
-  "name_cn": "示波器数学",
-  "category_en": "Light & Lines",
-  "category_tr": "Işık & Çizgi",
-  "pitch": "How do you roll a square out of circles? Spinning circles stack into a square wave, until a dive into one corner finds the 9% spike that never goes away.",
-  "uses": [
-   "Maths and physics lessons",
-   "Signals and electronics",
-   "Science explainers"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "paper-lantern",
-  "name_en": "Paper-cut Lightbox",
-  "name_tr": "Kâğıt Kesme Işık Kutusu",
-  "name_cn": "纸雕灯影",
-  "category_en": "Traditional Crafts",
-  "category_tr": "Geleneksel Sanatlar",
-  "pitch": "An old night train makes its last run, from a snowy mountain halt through a long tunnel to the sea, its lit windows going out one by one at the end of the line.",
-  "uses": [
-   "Journeys and travel",
-   "Farewells and anniversaries",
-   "Places and their stories"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "B"
- },
- {
-  "slug": "paper-popup",
-  "name_en": "Paper Pop-up Book",
-  "name_tr": "Kâğıt Pop-up Kitap",
-  "name_cn": "纸片立体书",
-  "category_en": "3D & Miniature",
-  "category_tr": "3D & Minyatür",
-  "pitch": "A pop-up book opens on a desk; a sprite named Pip adventures through paper worlds and jumps out into ours.",
-  "uses": [
-   "Children's books",
-   "Game trailers",
-   "Story films"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A+B"
- },
- {
-  "slug": "papercut-red",
-  "name_en": "Red Paper-cut",
-  "name_tr": "Kırmızı Kâğıt Kesme",
-  "name_cn": "红色窗花剪纸",
-  "category_en": "Traditional Crafts",
-  "category_tr": "Geleneksel Sanatlar",
-  "pitch": "On New Year's Eve the beast Nian comes to town, and one girl's giant paper-cut lights up the village to scare it off.",
-  "uses": [
-   "Lunar New Year",
-   "Festive greetings",
-   "Folk tales"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "B"
- },
- {
-  "slug": "pen-plotter",
-  "name_en": "Pen Plotter",
-  "name_tr": "Kalem Çizici (Plotter)",
-  "name_cn": "笔式绘图仪",
-  "category_en": "Line Diagrams",
-  "category_tr": "Çizgi Diyagramlar",
-  "pitch": "At night under a desk lamp, a pen plotter draws Mount Qomolangma from real elevation data with four pens, and writes its height last.",
-  "uses": [
-   "Maps and terrain",
-   "Measurements and records",
-   "Generative and data drawings"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "pictogram-motion",
-  "name_en": "Pictogram Motion",
-  "name_tr": "Piktogram Animasyon",
-  "name_cn": "象形运动图形",
-  "category_en": "Graphic & Type",
-  "category_tr": "Grafik & Tipografi",
-  "pitch": "A yellow umbrella left on a bus waits out a sunny day on the lost-property shelf, then opens with 312 others when the storm comes back: objects, vehicles, weather and signs as beat-locked geometric pictograms.",
-  "uses": [
-   "Public services and city stories",
-   "Brand and event identity films",
-   "Explainers told through signs and objects"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "pip-simulation",
-  "name_en": "Blob Simulation",
-  "name_tr": "Figür Simülasyonu",
-  "name_cn": "小人模拟实验",
-  "category_en": "Data & Maps",
-  "category_tr": "Veri & Harita",
-  "pitch": "160 flocked Pips race for beans: the fast ones eat first and run dry first, and after 20 generations the board turns blue.",
-  "uses": [
-   "Evolution and natural selection",
-   "Game theory and agent-based models",
-   "Epidemics, queues and markets"
-  ],
-  "source": "lemo-opuscar",
+  "format": "narrated",
   "needs_images": false,
   "three_d": "A"
  },
  {
   "slug": "pixel-rpg",
-  "name_en": "16-bit Pixel RPG",
-  "name_tr": "16-bit Piksel RPG",
-  "name_cn": "16-bit 像素 RPG",
-  "category_en": "Games",
-  "category_tr": "Oyun",
-  "pitch": "At the final boss door a hero saves the game, and the save screen replays the whole journey.",
+  "name": "16-bit Pixel RPG",
+  "category": "Games",
+  "pitch": "A tiny hero walks out of a pixel village, across a top-down world map and into a turn-based battle, all in chunky sprites, bright palettes and blue menu windows.",
   "uses": [
    "Game trailers",
    "Recaps",
    "Nostalgia"
   ],
-  "source": "lemo-opuscar",
+  "format": "music-led",
   "needs_images": false,
   "three_d": "none"
  },
  {
-  "slug": "pop-art",
-  "name_en": "Pop Art",
-  "name_tr": "Pop Art",
-  "name_cn": "波普艺术",
-  "category_en": "Print & Printmaking",
-  "category_tr": "Baskı & Gravür",
-  "pitch": "Almost every banana in the shops is one plant, copied: a wall of identical prints, an old banana eaten black by dots, and a wave of colour that turns into many bananas.",
+  "slug": "newsreel",
+  "name": "1920s Newsreel",
+  "category": "Edit & Documentary",
+  "pitch": "A silent-era cinema news bulletin: flickering monochrome stills and headlines that spin in and slam, a brisk announcer, and a hot dance band trading bars with the projector.",
   "uses": [
-   "Everyday-object explainers",
-   "Brand and product posters",
-   "Small data stories"
+   "History stories",
+   "Fads & eras",
+   "Anniversaries"
   ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
+  "format": "narrated",
+  "needs_images": true,
   "three_d": "none"
- },
- {
-  "slug": "precise-mechanism",
-  "name_en": "Color-Coded Mechanism",
-  "name_tr": "Renk Kodlu Mekanizma",
-  "name_cn": "分色机械图解",
-  "category_en": "Line Diagrams",
-  "category_tr": "Çizgi Diyagramlar",
-  "pitch": "A watch with no battery is cut open: its three systems are dyed one by one, the train races when the escapement is pulled out, and one slowed tick lets it all out again.",
-  "uses": [
-   "How machines work",
-   "Product and engineering explainers",
-   "Science teaching"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "printed-long-take",
-  "name_en": "Scratchboard Long Take",
-  "name_tr": "Kazıma Pano Uzun Plan",
-  "name_cn": "刮版画长镜头",
-  "category_en": "Print & Printmaking",
-  "category_tr": "Baskı & Gravür",
-  "pitch": "Red-crowned cranes in a Hokkaido valley, one scratchboard take, counted back from 33 to 1,927.",
-  "uses": [
-   "Journeys",
-   "Wildlife",
-   "Landscapes"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "risograph",
-  "name_en": "Risograph Print",
-  "name_tr": "Risograf Baskı",
-  "name_cn": "孔版印刷",
-  "category_en": "Print & Printmaking",
-  "category_tr": "Baskı & Gravür",
-  "pitch": "A Sunday-morning bike ride through the city — bakery, park, riverside — each stop adding an ink until three misregistered plates overprint.",
-  "uses": [
-   "Indie brands",
-   "Zines",
-   "Lifestyle"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "rubber-hose",
-  "name_en": "1930s Rubber Hose Cartoon",
-  "name_tr": "1930'lar Lastik Hortum Çizgi Film",
-  "name_cn": "1930s 橡皮管卡通",
-  "category_en": "Cartoons",
-  "category_tr": "Çizgi Film",
-  "pitch": "A coffee cup chases a runaway sugar cube around the kitchen, 1930s-cartoon style.",
-  "uses": [
-   "Food & drink",
-   "Retro ads",
-   "Kids"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "B"
- },
- {
-  "slug": "satellite-briefing",
-  "name_en": "Satellite Briefing",
-  "name_tr": "Uydu Brifingi",
-  "name_cn": "卫星简报",
-  "category_en": "Instruments & Evidence",
-  "category_tr": "Cihaz & Kanıt",
-  "pitch": "A satellite follows the map to the Aral Sea and finds a desert; only the part someone dammed came back.",
-  "uses": [
-   "Climate",
-   "News explainers",
-   "Geography"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "scifi-toon",
-  "name_en": "Sci-Fi Sitcom Toon",
-  "name_tr": "Bilimkurgu Sitkom Çizgi Film",
-  "name_cn": "科幻情景喜剧卡通",
-  "category_en": "Cartoons",
-  "category_tr": "Çizgi Film",
-  "pitch": "A jaded genius opens a portal just to buy coffee and tumbles through ever-stranger universes.",
-  "uses": [
-   "Comedy",
-   "Tech brands",
-   "Social shorts"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "B"
- },
- {
-  "slug": "scratch-film",
-  "name_en": "Scratch Film",
-  "name_tr": "Film Üstü Kazıma",
-  "name_cn": "胶片直刻",
-  "category_en": "Film & Tape",
-  "category_tr": "Film & Kaset",
-  "pitch": "A finger-long lanternfish climbs half a kilometre in the dark, hides its shadow with its own lights, and turns out to be one of countless animals rising every night.",
-  "uses": [
-   "Things that happen in the dark",
-   "One mark to a whole system",
-   "Small adventures told in light and shadow"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "security-xray",
-  "name_en": "Security X-ray",
-  "name_tr": "Güvenlik Röntgeni",
-  "name_cn": "安检 X 光",
-  "category_en": "Instruments & Evidence",
-  "category_tr": "Cihaz & Kanıt",
-  "pitch": "One night at an airport screening console: a power bank, a bottle of water, and six live crabs that move in the CT.",
-  "uses": [
-   "Airport and customs screening",
-   "Parcel and cargo inspection",
-   "Product internals"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "shadow-puppet",
-  "name_en": "Shadow Puppetry",
-  "name_tr": "Gölge Oyunu",
-  "name_cn": "皮影戏",
-  "category_en": "Traditional Crafts",
-  "category_tr": "Geleneksel Sanatlar",
-  "pitch": "Ten suns scorch the earth until the archer Hou Yi draws his bow, told with leather puppets on a lit screen.",
-  "uses": [
-   "Myths & folklore",
-   "Heritage",
-   "Festivals"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "B"
  },
  {
   "slug": "silent-film",
-  "name_en": "1920s Silent Film",
-  "name_tr": "1920'ler Sessiz Film",
-  "name_cn": "1920s 默片",
-  "category_en": "Film & Tape",
-  "category_tr": "Film & Kaset",
-  "pitch": "A baker's boy chases a runaway loaf downhill, then breaks it in half for a hungry girl.",
+  "name": "1920s Silent Film",
+  "category": "Film & Tape",
+  "pitch": "A flickering, hand-cranked black-and-white comedy plays out in deadpan poses and ornate title cards, an upright piano catching every pratfall.",
   "uses": [
    "Comedy",
    "Retro brands",
    "Silent storytelling"
   ],
-  "source": "lemo-opuscar",
+  "format": "music-led",
   "needs_images": false,
   "three_d": "none"
  },
  {
-  "slug": "silhouette-rhythm",
-  "name_en": "Silhouette Rhythm",
-  "name_tr": "Siluet Ritim",
-  "name_cn": "剪影律动",
-  "category_en": "Graphic & Type",
-  "category_tr": "Grafik & Tipografi",
-  "pitch": "A flock of flamingos moves on every beat, and one young bird is always half a beat late; the ripples the others left on the water teach it the beat.",
+  "slug": "rubber-hose",
+  "name": "1930s Rubber Hose Cartoon",
+  "category": "Cartoons",
+  "pitch": "Pie-eyed characters with noodle limbs and white gloves bounce on the beat in a flickering black-and-white world where even the walls dance.",
   "uses": [
-   "Music videos",
-   "Sports and team films",
-   "Nature and festival openers"
+   "Food & drink",
+   "Retro ads",
+   "Kids"
   ],
-  "source": "lemo-opuscar",
+  "format": "promo",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "pixel-diorama",
+  "name": "2.5D Pixel Art",
+  "category": "Games",
+  "pitch": "Crisp pixel sprites walk through a deep diorama of pixel-textured layers, lit by warm lamps, soft bloom and a tilt-shift blur that makes the world feel tiny and precious.",
+  "uses": [
+   "Game trailers",
+   "Fantasy",
+   "Story films"
+  ],
+  "format": "music-led",
   "needs_images": false,
   "three_d": "none"
  },
  {
-  "slug": "silkscreen-poster",
-  "name_en": "Silkscreen Travel Poster",
-  "name_tr": "Serigrafi Seyahat Afişi",
-  "name_cn": "丝印旅行海报",
-  "category_en": "Print & Printmaking",
-  "category_tr": "Baskı & Gravür",
-  "pitch": "A traveller crosses the world one full-bleed screen print at a time, a ticket stub counting the distance from home, until the far side turns into the way back.",
+  "slug": "map-explainer",
+  "name": "3D Map Explainer",
+  "category": "Data & Maps",
+  "pitch": "A dark relief map lit by glowing data, where the camera dives from orbit, lanes ignite along their true course and the ground is cut open to show what lies beneath.",
   "uses": [
-   "Destination guides",
-   "Tourism",
-   "Event posters"
+   "News and geopolitics",
+   "Energy, trade and shipping",
+   "Rivers, borders and terrain"
   ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "sketchnote",
-  "name_en": "Sketchnote",
-  "name_tr": "Görsel Not",
-  "name_cn": "视觉笔记",
-  "category_en": "Sketch & Board",
-  "category_tr": "Eskiz & Tahta",
-  "pitch": "One bee makes 1/12 of a teaspoon of honey in her life; the pen follows one yellow drop from flower to jar until the whole page is a poster.",
-  "uses": [
-   "Lecture notes",
-   "Science explainers",
-   "One-page summaries"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "spreadsheet",
-  "name_en": "Spreadsheet Film",
-  "name_tr": "Tablo Filmi",
-  "name_cn": "表格动画",
-  "category_en": "Screens & Interfaces",
-  "category_tr": "Ekran & Arayüz",
-  "pitch": "The total says treatment B; unhide the stone-size columns and A wins every group. Simpson's paradox told in one sheet, 1 cell = 1 patient.",
-  "uses": [
-   "Data literacy",
-   "Finance & costs",
-   "Analytics explainers"
-  ],
-  "source": "lemo-opuscar",
+  "format": "narrated",
   "needs_images": false,
   "three_d": "A"
  },
  {
   "slug": "spy-titles",
-  "name_en": "60s Spy Title Sequence",
-  "name_tr": "60'lar Casus Jeneriği",
-  "name_cn": "60s 间谍片头",
-  "category_en": "Graphic & Type",
-  "category_tr": "Grafik & Tipografi",
-  "pitch": "Opening titles for an imaginary 1964 spy film: a chase for a stolen key until the shapes lock into the title.",
+  "name": "60s Spy Title Sequence",
+  "category": "Graphic & Type",
+  "pitch": "Paper-cut silhouettes chase through a city built from credit lines on flat mustard and vermilion grounds, cut to brass stabs and a walking bass.",
   "uses": [
    "Title sequences",
    "Event openers",
    "Trailers"
   ],
-  "source": "lemo-opuscar",
+  "format": "music-led",
   "needs_images": false,
   "three_d": "none"
  },
  {
-  "slug": "stained-glass",
-  "name_en": "Stained Glass",
-  "name_tr": "Vitray",
-  "name_cn": "彩色玻璃窗",
-  "category_en": "Traditional Crafts",
-  "category_tr": "Geleneksel Sanatlar",
-  "pitch": "Sunlight crosses a cathedral window from dawn to dusk, waking each pane of a knight-and-dragon tale.",
+  "slug": "cel-anime-80s",
+  "name": "80s Cel Anime",
+  "category": "Cartoons",
+  "pitch": "Hand-painted night cities, flat-shaded characters with hard shadow shapes and sweeping bands of neon light, played back through a warm, slightly worn video tape.",
   "uses": [
-   "Legends",
-   "Heritage",
-   "Holiday stories"
+   "Music videos",
+   "Game trailers",
+   "Nostalgia"
   ],
-  "source": "lemo-opuscar",
+  "format": "music-led",
   "needs_images": false,
   "three_d": "B"
  },
  {
-  "slug": "stick-explainer",
-  "name_en": "Stick-figure Explainer",
-  "name_tr": "Çöp Adam Anlatım",
-  "name_cn": "火柴人讲解",
-  "category_en": "Sketch & Board",
-  "category_tr": "Eskiz & Tahta",
-  "pitch": "A chain of hands from you to a stranger: tested with letters in 1967, explained by rings that outgrow the Earth, closed around the globe.",
+  "slug": "afrofuturist-collage",
+  "name": "Afrofuturist Collage",
+  "category": "Print & Printmaking",
+  "pitch": "A girl braids a star map into her hair, and her patterned city lifts into orbit, cut from textiles, chrome and cosmos.",
   "uses": [
-   "Science explainers",
-   "Networks & social ideas",
-   "Data comparisons"
+   "Music videos",
+   "Festival and culture idents",
+   "Tech-for-good campaigns",
+   "Art shorts"
   ],
-  "source": "lemo-opuscar",
+  "format": "music-led",
   "needs_images": false,
   "three_d": "none"
  },
  {
-  "slug": "swiss-motion",
-  "name_en": "Swiss Motion Graphics",
-  "name_tr": "İsviçre Hareketli Grafik",
-  "name_cn": "瑞士动态排版",
-  "category_en": "Graphic & Type",
-  "category_tr": "Grafik & Tipografi",
-  "pitch": "A concert poster lays itself out by five Swiss design rules; the fifth is to break just one.",
+  "slug": "aqua-gloss",
+  "name": "Aqua Gloss",
+  "category": "Screens & Interfaces",
+  "pitch": "One water drop falls from a glossy cloud through shining bubbles, over green hills and down a bright stream into a glass, in the sunny, shiny optimism of mid-2000s screens.",
   "uses": [
-   "Brand identity",
-   "Events",
-   "Design education"
+   "Water and wellness brands",
+   "App idents",
+   "Nostalgia music videos",
+   "Eco campaigns"
   ],
-  "source": "lemo-opuscar",
+  "format": "music-led",
   "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "archviz-light",
+  "name": "Architectural Light Walkthrough",
+  "category": "3D & Miniature",
+  "pitch": "Morning sun travels through an empty apartment as furniture appears room by room, from floor plan to lived-in home.",
+  "uses": [
+   "Property listings",
+   "Architecture studios",
+   "Before-and-after renovations",
+   "Hotel and co-working promos"
+  ],
+  "format": "promo",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "archive-lighttable",
+  "name": "Archive Light Table",
+  "category": "Instruments & Evidence",
+  "pitch": "Documents, glass negatives and photographs lie on a glowing table, and a loupe glides from one to the next so the viewer reads the evidence line by line.",
+  "uses": [
+   "Brand history",
+   "Archive stories",
+   "Museums"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "art-deco",
+  "name": "Art Deco",
+  "category": "Graphic & Type",
+  "pitch": "A gold-and-lacquer world of stepped arches, sunbursts and bulb signs where every scene opens like a pair of lift doors and the story is read off dials.",
+  "uses": [
+   "Luxury & hospitality",
+   "Galas",
+   "Invitations"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "assembly-line-diagram",
+  "name": "Assembly-Line Diagram",
+  "category": "Line Diagrams",
+  "pitch": "A cutaway factory floor drawn in clean ink, where one piece of cargo rides a belt through numbered stations that start up the moment it lands.",
+  "uses": [
+   "How a process works",
+   "Biology and medicine",
+   "Supply chains and pipelines"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "bauhaus-shapes",
+  "name": "Bauhaus Shapes",
+  "category": "Graphic & Type",
+  "pitch": "Circles, squares and triangles in three primaries roll, stack and lock on a visible grid, so an abstract idea becomes a small machine you can watch working.",
+  "uses": [
+   "Finance and economics explainers",
+   "Mechanisms and principles",
+   "Titles and chapter cards"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "pip-simulation",
+  "name": "Blob Simulation",
+  "category": "Data & Maps",
+  "pitch": "Soft round creatures hop around a clean board, eat, tire and multiply under simple rules, and the camera rises from one of them to the chart they all become.",
+  "uses": [
+   "Evolution and natural selection",
+   "Game theory and agent-based models",
+   "Epidemics, queues and markets"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "blueprint",
+  "name": "Blueprint",
+  "category": "Line Diagrams",
+  "pitch": "A footbridge draws itself on a deep-blue sheet in white line, layer by layer, while the title block quietly records every rejection until the stamp says yes.",
+  "uses": [
+   "Engineering",
+   "Hardware launches",
+   "Tech explainers"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "brick-toy",
+  "name": "Brick Toy",
+  "category": "3D & Miniature",
+  "pitch": "A world built from glossy interlocking plastic bricks clicks together piece by piece on a real tabletop, and every snap lands on the beat.",
+  "uses": [
+   "Toys & kids",
+   "Product builds",
+   "Space"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "news-package",
+  "name": "Broadcast News Package",
+  "category": "Edit & Documentary",
+  "pitch": "A television bulletin's graphics package opens with a sting, keeps one strap on screen, and moves through dated stories with maps, split-flap boards and verdict stamps.",
+  "uses": [
+   "News round-ups",
+   "Bulletins",
+   "Market updates"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "camcorder-tape",
+  "name": "Camcorder Home Tape",
+  "category": "Film & Tape",
+  "pitch": "A family's 1990s birthday tape, date stamp and tracking errors intact, turns into a 70th-birthday tribute.",
+  "uses": [
+   "Birthdays and tributes",
+   "Memorials and family archives",
+   "Retro ads",
+   "Analog-horror teasers"
+  ],
+  "format": "narrated",
+  "needs_images": true,
+  "three_d": "none"
+ },
+ {
+  "slug": "caption-news",
+  "name": "Caption News",
+  "category": "Edit & Documentary",
+  "pitch": "Footage cuts on a fast beat while huge captions slam in chunk by chunk, one word on a yellow block, so a news story lands in under a minute with the sound off.",
+  "uses": [
+   "Social news",
+   "Report explainers",
+   "Data shorts"
+  ],
+  "format": "narrated",
+  "needs_images": true,
+  "three_d": "none"
+ },
+ {
+  "slug": "centred-storybook",
+  "name": "Centred Pastel Storybook",
+  "category": "3D & Miniature",
+  "pitch": "A love story is told in dead-centred pastel dioramas, where flat sideways pans and chapter cards turn ordinary moments into a deadpan storybook.",
+  "uses": [
+   "Wedding save-the-dates",
+   "Love-story timelines",
+   "Anniversaries",
+   "Hotel and cafe promos"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "chalkboard",
+  "name": "Chalkboard",
+  "category": "Sketch & Board",
+  "pitch": "A teacher's hand chalks words, arrows and quick drawings onto a dusty green board, and every idea appears in the order you would explain it aloud.",
+  "uses": [
+   "Word origins",
+   "Myth-busting",
+   "Lessons"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "chiaroscuro-still-life",
+  "name": "Chiaroscuro Still Life",
+  "category": "Painting & Illustration",
+  "pitch": "Bread, a lemon, oysters and wine gather on a dark table, and one window of light turns the meal into a painting.",
+  "uses": [
+   "Restaurant and wine promos",
+   "Bakery launches",
+   "Menu reveals",
+   "Luxury goods"
+  ],
+  "format": "promo",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "ink-wash",
+  "name": "Chinese Ink Wash",
+  "category": "Traditional Crafts",
+  "pitch": "Black ink blooms into wet rice paper, mountains rise out of empty mist, and a whole story is told with a few decisive brush strokes and a great deal of white.",
+  "uses": [
+   "Wuxia",
+   "Cultural brands",
+   "Poetry"
+  ],
+  "format": "art",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "circuit-board",
+  "name": "Circuit Board",
+  "category": "Light & Lines",
+  "pitch": "A city, a supply chain or a signal re-routed as a glowing circuit board, where pulses of light travel copper traces and pads ignite on the beat.",
+  "uses": [
+   "Energy",
+   "Supply chains",
+   "Devices"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "city-symphony",
+  "name": "City Symphony",
+  "category": "Edit & Documentary",
+  "pitch": "A city's day is cut to a pulsing score, its traffic smeared into rivers of light and its crowds into fog, every cut landing on the beat.",
+  "uses": [
+   "City films",
+   "Music montages",
+   "Openers"
+  ],
+  "format": "music-led",
+  "needs_images": true,
+  "three_d": "none"
+ },
+ {
+  "slug": "fresco-mural",
+  "name": "Civic Fresco Mural",
+  "category": "Painting & Illustration",
+  "pitch": "A town's water story is painted along one long plaster wall, where monumental workers and engineers carry the river into homes.",
+  "uses": [
+   "Civic and infrastructure documentaries",
+   "Cooperative histories",
+   "Museum films",
+   "Nonprofit impact stories"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "clay-stop-motion",
+  "name": "Clay Stop-Motion",
+  "category": "3D & Miniature",
+  "pitch": "A clay snail runs a corner bakery: every thumbprint shows, and every move is shot on twos.",
+  "uses": [
+   "Kids' lessons",
+   "Mascots",
+   "Holiday greetings",
+   "Warm explainers"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "clear-line-odyssey",
+  "name": "Clear-Line Desert Odyssey",
+  "category": "Cartoons",
+  "pitch": "Two travellers ride a six-legged walking machine across a pastel desert of giant fossils, all drawn in one even ink line.",
+  "uses": [
+   "World-building films",
+   "Travel and adventure brands",
+   "Game art reveals",
+   "Album visuals"
+  ],
+  "format": "art",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "precise-mechanism",
+  "name": "Color-Coded Mechanism",
+  "category": "Line Diagrams",
+  "pitch": "A grey machine is cut open on a clean drafting sheet and its systems dye themselves one colour each, so the viewer can follow force and signal through the parts.",
+  "uses": [
+   "How machines work",
+   "Product and engineering explainers",
+   "Science teaching"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "colored-pencil",
+  "name": "Colored-Pencil Science Illustration",
+  "category": "Painting & Illustration",
+  "pitch": "A patient hand-drawn cutaway in coloured pencil on cream paper, where the hidden part of the world is drawn in stroke by stroke while you watch.",
+  "uses": [
+   "Natural-science cutaways",
+   "Picture-book explainers",
+   "Hidden structures and processes"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "comic-history",
+  "name": "Comic History Cartoon",
+  "category": "Cartoons",
+  "pitch": "Two paper-puppet islanders squabble over a sandbar on a printed map, and every claim is cut, slapped, torn or pasted like a page of a newspaper comic.",
+  "uses": [
+   "Territorial changes in history",
+   "Light explainers on geopolitics",
+   "Market share and turf-war stories"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "comic-teardown",
+  "name": "Comic Teardown",
+  "category": "Line Diagrams",
+  "pitch": "A real object comes apart on an inked workbench, its layers floating in hatched comic-book line while a calm voice counts what is inside.",
+  "uses": [
+   "Hardware explainers",
+   "Why-is-it-hard stories",
+   "Tech shorts (9:16)"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "kino-montage",
+  "name": "Constructivist Montage",
+  "category": "Edit & Documentary",
+  "pitch": "Diagonal red bands, slammed archive frames and stencilled numbers collide on every beat, so that a history of collective work feels like a machine starting up.",
+  "uses": [
+   "Industry histories",
+   "Milestones",
+   "Collective effort"
+  ],
+  "format": "music-led",
+  "needs_images": true,
+  "three_d": "none"
+ },
+ {
+  "slug": "engraving",
+  "name": "Copperplate Engraving",
+  "category": "Print & Printmaking",
+  "pitch": "A plate cut in swelling black lines prints onto cream paper, every shadow built from hatching, every part named by a letter in the margin.",
+  "uses": [
+   "Museum labels",
+   "Science explainers",
+   "Brand heritage"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "crayon-book",
+  "name": "Crayon Picture Book",
+  "category": "Painting & Illustration",
+  "pitch": "A child's waxy crayon drawing draws and colours itself on a cream page, boiling gently, while a soft voice reads the story aloud.",
+  "uses": [
+   "Picture books",
+   "Bedtime stories",
+   "Kids' learning"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "crayon-world",
+  "name": "Crayon World 3D",
+  "category": "3D & Miniature",
+  "pitch": "A whole 3D world drawn in wax crayon on rough paper, seen through someone's eyes as they move through it, with words printed in the patches the crayon left blank.",
+  "uses": [
+   "Short stories",
+   "Tributes",
+   "Journeys"
+  ],
+  "format": "art",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "ascii-crt",
+  "name": "CRT ASCII Terminal",
+  "category": "Film & Tape",
+  "pitch": "A curved glass tube glows green in a dark room, and every picture, face and word is built from typed characters that flicker, scroll and burn in.",
+  "uses": [
+   "Developer tools",
+   "Sci-fi",
+   "Tech brands"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "dark-keynote",
+  "name": "Dark Tech Launch",
+  "category": "Screens & Interfaces",
+  "pitch": "A product shown the way a launch-event stage shows it: one live element on a near-black screen, interfaces that snap into grids on the beat, and numbers that lock out of glyph noise.",
+  "uses": [
+   "Product launches",
+   "SaaS",
+   "Keynotes"
+  ],
+  "format": "promo",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "data-loom",
+  "name": "Data Loom",
+  "category": "Data & Maps",
+  "pitch": "Thirty years of rainfall woven row by row into a flatweave: one row of colour per year, and the missing records show as gaps.",
+  "uses": [
+   "Data stories",
+   "Annual reports",
+   "Climate and census explainers",
+   "Museum data films"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "data-physical",
+  "name": "Data Physicalization",
+  "category": "Data & Maps",
+  "pitch": "Numbers become real objects on a tabletop, stacked piece by piece under a slow camera so a viewer can count, compare and feel the size of a figure.",
+  "uses": [
+   "Annual reports",
+   "Investor decks",
+   "Energy data"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "dataviz",
+  "name": "Data Storytelling",
+  "category": "Data & Maps",
+  "pitch": "A chart is drawn live by a moving pencil, mark by mark, and the story of the numbers unfolds as the camera follows the newest point.",
+  "uses": [
+   "Data journalism",
+   "Reports",
+   "Climate & science"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "dot-loop",
+  "name": "Dot-Loop Threshold Drawing",
+  "category": "Line Diagrams",
+  "pitch": "A grid of dots on a morning doorstep becomes one unbroken white line, and the loops turn out to be an algorithm.",
+  "uses": [
+   "Maths, graph-theory and coding lessons",
+   "Morning and festival greetings",
+   "Craft and museum films"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "double-exposure",
+  "name": "Double Exposure",
+  "category": "Film & Tape",
+  "pitch": "A dark silhouette moves across a wide landscape, and inside its outline a second place drifts at its own speed, as if two film frames had been printed on one sheet.",
+  "uses": [
+   "Brand and city films",
+   "Documentary and series openings",
+   "Music video intros"
+  ],
+  "format": "art",
+  "needs_images": true,
+  "three_d": "none"
+ },
+ {
+  "slug": "duplicator-print",
+  "name": "Duplicator Print",
+  "category": "Print & Printmaking",
+  "pitch": "Grainy flat shapes in two bright inks overprint into a third colour, with slightly loose registration that makes each frame feel pulled off a stencil duplicator.",
+  "uses": [
+   "Indie brands",
+   "Zines",
+   "Lifestyle"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "enamel-savanna",
+  "name": "Enamel Savanna",
+  "category": "Painting & Illustration",
+  "pitch": "A giraffe, a tortoise and a weaver bird learn to share the last waterhole, painted in glossy enamel with flat bright grounds, patterned skins and animals packed edge to edge.",
+  "uses": [
+   "Kids' lessons",
+   "Environmental education",
+   "Picture-book films"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "briefing-board",
+  "name": "Engineering Briefing Board",
+  "category": "Instruments & Evidence",
+  "pitch": "Options are pinned side by side on a drafting board, a red pen rides each dimension line, and a stamped verdict closes the argument.",
+  "uses": [
+   "Engineering",
+   "Option comparisons",
+   "Briefings"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "event-aftermovie",
+  "name": "Event Aftermovie",
+  "category": "Edit & Documentary",
+  "pitch": "A three-day festival in forty seconds: crowd, light, hands and faces cut exactly on the beat of one track.",
+  "uses": [
+   "Conference and festival recaps",
+   "Wedding parties",
+   "Launch events",
+   "Next-year teasers"
+  ],
+  "format": "music-led",
+  "needs_images": true,
   "three_d": "none"
  },
  {
   "slug": "teardown",
-  "name_en": "Exploded Teardown",
-  "name_tr": "Patlatılmış Parça Görünüşü",
-  "name_cn": "产品拆解",
-  "category_en": "Line Diagrams",
-  "category_tr": "Çizgi Diyagramlar",
-  "pitch": "Half an open-source keyboard comes apart in one orbit, down to the chip, then closes with its real dimensions.",
+  "name": "Exploded Teardown",
+  "category": "Line Diagrams",
+  "pitch": "A product floats apart into its layers in calm, precise motion against a dark studio, each part labelled with an index, a name and one hard number.",
   "uses": [
    "Hardware launches",
    "Product pages",
    "Spec explainers"
   ],
-  "source": "lemo-opuscar",
+  "format": "narrated",
   "needs_images": false,
   "three_d": "A"
  },
  {
-  "slug": "telestrator",
-  "name_en": "Sports Telestrator",
-  "name_tr": "Spor Taktik Tahtası",
-  "name_cn": "体育战术板",
-  "category_en": "Edit & Documentary",
-  "category_tr": "Kurgu & Belgesel",
-  "pitch": "Down 3–0 at half-time, Fenerbahçe scored three in 12 minutes: freeze, draw, split screen, shot map.",
+  "slug": "felt-yarn-stop-motion",
+  "name": "Felt & Yarn Stop-Motion",
+  "category": "3D & Miniature",
+  "pitch": "A knitted fox tugs a loose red thread through a woolly winter village, and the yarn unknits fences and knits bridges as it goes.",
   "uses": [
-   "Sports analysis",
-   "Match recaps",
-   "Coaching"
+   "Kids' singalongs",
+   "Seasonal greetings",
+   "Cosy brand idents",
+   "Charity appeals"
   ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "none"
- },
- {
-  "slug": "text-flash-cuts",
-  "name_en": "Text Flash Cuts",
-  "name_tr": "Hızlı Metin Kesmeleri",
-  "name_cn": "文字闪切",
-  "category_en": "Graphic & Type",
-  "category_tr": "Grafik & Tipografi",
-  "pitch": "A letter, a phone call, a wall of windows, thirteen steps: the girl who told him not to look back is always one step closer, until she turns her head.",
-  "uses": [
-   "Suspense & drama trailers",
-   "Title sequences",
-   "Manifesto films"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": true,
-  "three_d": "none"
- },
- {
-  "slug": "thermal-camera",
-  "name_en": "Thermal Camera",
-  "name_tr": "Termal Kamera",
-  "name_cn": "热成像",
-  "category_en": "Instruments & Evidence",
-  "category_tr": "Cihaz & Kanıt",
-  "pitch": "A thermal camera circles an old apartment block on a snowy night: a leaking window, pipes inside the walls, a cat asleep on a warm bonnet, and the same block a year after its retrofit.",
-  "uses": [
-   "Building and energy inspection",
-   "Wildlife at night",
-   "Machines and electrics"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "tilt-shift",
-  "name_en": "Tilt-Shift Miniature",
-  "name_tr": "Tilt-Shift Minyatür",
-  "name_cn": "移轴微缩",
-  "category_en": "3D & Miniature",
-  "category_tr": "3D & Minyatür",
-  "pitch": "Morning rush hour in a town that looks like a model: traffic, trains and tiny people.",
-  "uses": [
-   "City promos",
-   "Real estate",
-   "Transport"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A+B"
- },
- {
-  "slug": "transit-map",
-  "name_en": "Transit Map",
-  "name_tr": "Metro Haritası",
-  "name_cn": "地铁线路图",
-  "category_en": "Data & Maps",
-  "category_tr": "Veri & Harita",
-  "pitch": "A printed metro map grows from one 6 km line in 1993 to 21 lines and 906 km.",
-  "uses": [
-   "Transport",
-   "Growth over time",
-   "Networks"
-  ],
-  "source": "lemo-opuscar",
-  "needs_images": false,
-  "three_d": "A"
- },
- {
-  "slug": "ukiyoe",
-  "name_en": "Ukiyo-e",
-  "name_tr": "Ukiyo-e Gravür",
-  "name_cn": "浮世绘",
-  "category_en": "Traditional Crafts",
-  "category_tr": "Geleneksel Sanatlar",
-  "pitch": "A traveller walks toward a distant mountain; every shot is a woodblock print, a great wave at the climax, the mountain and the whole scroll at the end.",
-  "uses": [
-   "Travel",
-   "Japanese culture",
-   "Poetry"
-  ],
-  "source": "lemo-opuscar",
+  "format": "music-led",
   "needs_images": false,
   "three_d": "B"
  },
  {
-  "slug": "urban-sketch",
-  "name_en": "Urban Sketch · Pen & Wash",
-  "name_tr": "Kent Eskizi · Kalem & Lavi",
-  "name_cn": "钢笔淡彩",
-  "category_en": "Painting & Illustration",
-  "category_tr": "Resim & İllüstrasyon",
-  "pitch": "A park that is only a pen sketch; wherever the wind carries her straw hat, colour follows.",
+  "slug": "firefly-pointillism",
+  "name": "Firefly Pointillism",
+  "category": "Light & Lines",
+  "pitch": "Thousands of tiny warm lights pour into a dark night, gather into creatures and landscapes, breathe, and scatter again on the wind.",
   "uses": [
-   "City & travel",
-   "Architecture",
-   "Lifestyle brands"
+   "Picture-book stories",
+   "Many becoming one",
+   "Night and nature lyric"
   ],
-  "source": "lemo-opuscar",
+  "format": "music-led",
   "needs_images": false,
   "three_d": "none"
  },
  {
-  "slug": "vintage-collage",
-  "name_en": "Vintage Engraving Collage",
-  "name_tr": "Eski Gravür Kolaj",
-  "name_cn": "复古版画拼贴",
-  "category_en": "Print & Printmaking",
-  "category_tr": "Baskı & Gravür",
-  "pitch": "A 1918 airmail sheet printed with its plane upside down: bought for $24, cut up and scattered, and number 66 is still missing.",
+  "slug": "floating-marbling",
+  "name": "Floating Colour Marbling",
+  "category": "Traditional Crafts",
+  "pitch": "Drops of pigment bloom on still water, are combed into waves and flowers, and are lifted onto paper as a single print.",
   "uses": [
-   "The history of an object",
-   "Magazine-style explainers on ideas and society",
-   "Archive and collecting stories"
+   "Meditative art shorts",
+   "Opening titles",
+   "Craft and stationery brands",
+   "Calm loops",
+   "Music visuals"
   ],
-  "source": "lemo-opuscar",
+  "format": "art",
   "needs_images": false,
   "three_d": "none"
  },
  {
-  "slug": "visual-investigation",
-  "name_en": "Visual Investigation",
-  "name_tr": "Görsel Soruşturma",
-  "name_cn": "视觉调查",
-  "category_en": "Edit & Documentary",
-  "category_tr": "Kurgu & Belgesel",
-  "pitch": "Newsreel, photos, testimony and the 1937 inquiry on one clock: five sources point to the same spot.",
+  "slug": "flow-field",
+  "name": "Flow-field Wind Lines",
+  "category": "Light & Lines",
+  "pitch": "Thousands of thin white lines stream across a dark map like combed hair, and when the wind crosses a threshold the lines turn amber and the danger becomes visible.",
   "uses": [
-   "Reconstructions",
-   "Fact-checks",
-   "Incident reports"
+   "Storms, monsoons and other weather",
+   "Ocean currents and river floods",
+   "Any flow measured against a threshold"
   ],
-  "source": "lemo-opuscar",
+  "format": "music-led",
   "needs_images": false,
   "three_d": "none"
  },
  {
-  "slug": "watercolor",
-  "name_en": "Watercolor Brush",
-  "name_tr": "Suluboya Fırça",
-  "name_cn": "水彩笔刷",
-  "category_en": "Painting & Illustration",
-  "category_tr": "Resim & İllüstrasyon",
-  "pitch": "Follow the rain from Australia's red desert heart to its green coast in one unbroken painted walk.",
+  "slug": "gilded-illumination",
+  "name": "Gilded Illumination",
+  "category": "Traditional Crafts",
+  "pitch": "A fable unfolds inside a hand-painted manuscript page, where burnished gold leaf lights up as the story touches it and the camera travels through foliate borders.",
   "uses": [
-   "Nature documentary",
-   "Travel",
+   "Fables and picture-book stories",
+   "Holiday and festival shorts",
+   "Brand and origin stories"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "glass-product",
+  "name": "Glass Product Render",
+  "category": "3D & Miniature",
+  "pitch": "A clear, precise object floats in a dark studio while light travels through it, bends in it and spills out of it as moving colour.",
+  "uses": [
+   "Product launches",
+   "Consumer tech",
+   "Beauty"
+  ],
+  "format": "promo",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "glazed-tile",
+  "name": "Glazed Tile Painting",
+  "category": "Traditional Crafts",
+  "pitch": "A wall of blank white tiles paints itself in cobalt, turquoise and coral red, flower by flower, until it becomes one garden.",
+  "uses": [
+   "Hotel, cafe and ceramic-brand films",
+   "Heritage-style openers",
+   "Art shorts",
+   "Wall-sized loops"
+  ],
+  "format": "art",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "grid-sunset",
+  "name": "Grid Sunset",
+  "category": "Light & Lines",
+  "pitch": "A night drive across an endless glowing grid toward a striped sun that never sets, with wireframe mountains, palm silhouettes and chrome lettering on the horizon.",
+  "uses": [
+   "Electronic music videos",
+   "Retro game trailers",
+   "Event visuals and idents"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "halftone-dossier",
+  "name": "Halftone Dossier",
+  "category": "Print & Printmaking",
+  "pitch": "Coarse halftone dots, off-register overprint and a rubber stamp turn a small household mystery into a mock case file.",
+  "uses": [
+   "Humour",
+   "Pet content",
+   "Social shorts"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "hand-block-print",
+  "name": "Hand Block Print",
+  "category": "Print & Printmaking",
+  "pitch": "Carved wooden blocks stamp a shirt fabric in three colours, one pass per beat, until the pattern runs off the table.",
+  "uses": [
+   "Fashion and textile launches",
+   "Home goods and stationery",
+   "Artisan stories"
+  ],
+  "format": "promo",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "impasto",
+  "name": "Impasto Oil Painting",
+  "category": "Painting & Illustration",
+  "pitch": "A world laid down in thick palette-knife oil, every ridge catching the light, where colour is repainted stroke by stroke as the story changes it.",
+  "uses": [
+   "Music videos",
+   "Art & culture",
+   "Emotional ads"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "inked-3d-comic",
+  "name": "Inked 3D Comic",
+  "category": "Cartoons",
+  "pitch": "A free-flying 3D city drawn in hand-inked contours and halftone shade, animated in punchy stepped frames, with colour plates slipping off register on every hit and sound words lettered into space.",
+  "uses": [
+   "Sneaker and sport launches",
+   "Game trailers",
+   "Energetic social promos"
+  ],
+  "format": "promo",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "instruction-manual",
+  "name": "Instruction Manual Art",
+  "category": "Line Diagrams",
+  "pitch": "Wordless flat-shaded line drawings on white paper, where arrows come first, parts follow them, and the one new piece is always yellow.",
+  "uses": [
+   "Assembly and set-up guides",
+   "Safety instructions",
+   "Product onboarding"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "iso-infographic",
+  "name": "Isometric Infographic",
+  "category": "Line Diagrams",
+  "pitch": "A whole process laid out on one isometric board, where a drawn route line leads the camera from station to station and every number is counted out in little identical icons.",
+  "uses": [
+   "Process explainers",
+   "Supply chains",
+   "Annual reports"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "isometric-picture-book",
+  "name": "Isometric People Scene",
+  "category": "3D & Miniature",
+  "pitch": "A soft isometric diorama where small calm people follow one everyday rule in order, and the key word is painted on the floor beside them.",
+  "uses": [
+   "Everyday rules",
+   "Queues",
+   "Comparisons"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "jazz-sleeve",
+  "name": "Jazz Record Sleeve",
+  "category": "Graphic & Type",
+  "pitch": "A late-night quintet plays one tune, and every chorus becomes a new square record sleeve: duotone photo, huge type, one bold colour.",
+  "uses": [
+   "Jazz and live-music promos",
+   "Podcast and album visuals",
+   "Club nights",
+   "Cafe brands"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "lidar-survey",
+  "name": "LiDAR Survey",
+  "category": "Instruments & Evidence",
+  "pitch": "A laser sweep paints a forest in millions of coloured points, then strips the trees away to show the shape of the ground beneath.",
+  "uses": [
+   "Heritage",
+   "Environment",
+   "Site surveys"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "liminal-footage",
+  "name": "Liminal Found Footage",
+  "category": "Film & Tape",
+  "pitch": "A found camcorder tape walks through empty fluorescent rooms where the notices slowly stop making sense and the timestamp is the only witness.",
+  "uses": [
+   "Horror",
+   "Mystery & ARG",
+   "Game teasers"
+  ],
+  "format": "art",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "hardcore-info",
+  "name": "Line-Art Cutaway",
+  "category": "Line Diagrams",
+  "pitch": "A machine drawn in fine grey line on white is sliced open by a moving section plane, and one accent colour travels its real path from source to work.",
+  "uses": [
+   "Hardware explainers",
+   "Product engineering",
+   "Science education"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "liquid-chrome",
+  "name": "Liquid Chrome",
+  "category": "3D & Miniature",
+  "pitch": "A fragrance bottle melts into liquid silver, flows into letters and cools into brushed steel.",
+  "uses": [
+   "Fragrance and cosmetics launches",
+   "Fashion and jewellery",
+   "Single covers"
+  ],
+  "format": "promo",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "countdown",
+  "name": "Live Countdown Split-screen",
+  "category": "Edit & Documentary",
+  "pitch": "Four live panels share one clock, each feed tightens as the numbers fall, and at zero the grid breaks open into a single full frame.",
+  "uses": [
+   "Launches",
+   "Countdowns",
+   "Live events"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "lowpoly-island",
+  "name": "Low-poly Isometric Island",
+  "category": "3D & Miniature",
+  "pitch": "A tiny faceted island floats in an orthographic view and builds itself piece by piece, every tile, floor and tree landing with a bounce and a note.",
+  "uses": [
+   "Game trailers",
+   "World building",
+   "Calm content"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "manga-panels",
+  "name": "Manga Panels",
+  "category": "Cartoons",
+  "pitch": "Black ink, screentone dots and slanted panel borders explode across white paper as the camera races from panel to panel to a pounding guitar riff.",
+  "uses": [
+   "Music videos",
+   "Product launches",
+   "Anime openings"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "marker-paper",
+  "name": "Marker on Paper",
+  "category": "Sketch & Board",
+  "pitch": "Felt-tip markers work a problem out on white paper in black, then blue, then red, the drawing gently boiling as the pen thinks aloud.",
+  "uses": [
+   "Worked problems",
+   "Science explainers",
+   "Lessons"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "living-screencast",
+  "name": "Mascot Screencast",
+  "category": "Screens & Interfaces",
+  "pitch": "A real app screen is recorded in one smooth take while a small pixel mascot hops along the interface, riding the cursor and pointing at what matters.",
+  "uses": [
+   "Product tutorials",
+   "Feature launches",
+   "Onboarding"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "match-day-hype",
+  "name": "Match-Day Hype",
+  "category": "Edit & Documentary",
+  "pitch": "A local team's season in thirty seconds, cut on the kick drum, with speed ramps, outlined freeze-frame cut-outs, slammed-in stats and a silent final whistle before the roar.",
+  "uses": [
+   "Club and school sport recaps",
+   "Athlete profiles",
+   "Match-day posters in motion"
+  ],
+  "format": "promo",
+  "needs_images": true,
+  "three_d": "none"
+ },
+ {
+  "slug": "memphis-diorama",
+  "name": "Memphis Diorama",
+  "category": "3D & Miniature",
+  "pitch": "A tiny street of candy-coloured geometric buildings sits on a round plinth and breathes through days and seasons in a seamless, endlessly calm loop.",
+  "uses": [
+   "Web heroes",
+   "Ambient loops",
+   "Seasons"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "microgame",
+  "name": "Microgame Frenzy",
+  "category": "Games",
+  "pitch": "A game-show stage throws the viewer into a run of three-second games, each drawn in a different medium, faster every round.",
+  "uses": [
+   "Game trailers",
+   "Onboarding",
+   "Social shorts"
+  ],
+  "format": "promo",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "midcentury-toon",
+  "name": "Midcentury Toon",
+  "category": "Cartoons",
+  "pitch": "Flat paper-cut characters snap between crisp poses on bold colour fields, their fills printed a hair off their ink, while a deadpan narrator explains the modern world one wry gag at a time.",
+  "uses": [
+   "Product explainers",
+   "City and public-service notices",
+   "Onboarding and how-to films",
+   "Kids education",
+   "Brand stories with a wink"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "mythic-saga",
+  "name": "Mythic Quest Saga",
+  "category": "Painting & Illustration",
+  "pitch": "A lone traveller crosses fog-drowned mountain ranges, from an ink map lit by one candle to a golden-hour summit, and the land is so large she is a speck in it.",
+  "uses": [
+   "Fantasy book and game trailers",
+   "Tabletop campaign intros",
+   "Epic event openers",
+   "Origin stories"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "neon-tubes",
+  "name": "Neon Tubes",
+  "category": "Light & Lines",
+  "pitch": "Bent glass tubes buzz to life one by one on a dark brick wall, glowing letters and a looping mascot reflected in a rain-wet street.",
+  "uses": [
+   "Shop openings and mascot stories",
+   "Nightlife and city-pop music videos",
+   "City and festival night idents"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "one-line",
+  "name": "One-line Drawing",
+  "category": "Sketch & Board",
+  "pitch": "A single unbroken ink line that draws, morphs and keeps travelling, so a whole life or a whole process reads as one stroke of the pen.",
+  "uses": [
+   "Brand stories",
+   "Life milestones",
+   "Minimal ads"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "oscilloscope-math",
+  "name": "Oscilloscope Math",
+  "category": "Light & Lines",
+  "pitch": "A green phosphor beam writes mathematics on dark glass, curves glowing and fading while live readouts follow every move.",
+  "uses": [
+   "Maths and physics lessons",
+   "Signals and electronics",
    "Science explainers"
   ],
-  "source": "lemo-opuscar",
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "overhead-kitchen",
+  "name": "Overhead Kitchen",
+  "category": "Edit & Documentary",
+  "pitch": "Seen straight down over a wooden board, hands chop, pour and stir at speed while small labels name each quantity and a meal comes together in half a minute.",
+  "uses": [
+   "Recipes",
+   "Food brands",
+   "Cooking lessons",
+   "Menu explainers",
+   "Nutrition education"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "painted-3d",
+  "name": "Painted 3D",
+  "category": "Painting & Illustration",
+  "pitch": "Two sisters cross a lantern market on a canal at dusk, modelled in 3D but painted stroke by stroke, with light laid down like oil.",
+  "uses": [
+   "Art shorts",
+   "Game cinematics",
+   "Music-video interludes",
+   "Gallery loops"
+  ],
+  "format": "art",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "truck-ornament",
+  "name": "Painted Road Ornament",
+  "category": "Traditional Crafts",
+  "pitch": "A long-haul lorry's hand-painted panels come alive on a mountain road: a peacock fans out, mirror inlay flashes and the chain fringe swings to the drum.",
+  "uses": [
+   "Music videos",
+   "Road and travel films",
+   "Street-food and festival promos",
+   "Idents"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "paper-popup",
+  "name": "Paper Pop-up Book",
+  "category": "3D & Miniature",
+  "pitch": "A cardstock book opens on a real desk and its scenes spring up layer by layer, worked by pull-tabs, strings and hinges.",
+  "uses": [
+   "Children's books",
+   "Game trailers",
+   "Story films"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "paper-lantern",
+  "name": "Paper-cut Lightbox",
+  "category": "Traditional Crafts",
+  "pitch": "Layers of cut paper stand one behind another inside a dark box, and a single warm light behind them turns the silhouettes into a glowing, deep little world.",
+  "uses": [
+   "Journeys and travel",
+   "Farewells and anniversaries",
+   "Places and their stories"
+  ],
+  "format": "art",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "pastoral-gouache",
+  "name": "Pastoral Gouache Anime",
+  "category": "Cartoons",
+  "pitch": "Summer wind runs over a gouache-painted hillside under towering cumulus as a girl races a cloud's shadow to her grandmother's kitchen.",
+  "uses": [
+   "Tribute and family stories",
+   "Slow-living brands",
+   "Calm loops",
+   "Music interludes"
+  ],
+  "format": "art",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "pen-plotter",
+  "name": "Pen Plotter",
+  "category": "Line Diagrams",
+  "pitch": "A small machine drags fineliner pens across a single sheet, line after constant line, until contours, hatching and numbers add up to a drawing.",
+  "uses": [
+   "Maps and terrain",
+   "Measurements and records",
+   "Generative and data drawings"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "pictogram-motion",
+  "name": "Pictogram Motion",
+  "category": "Graphic & Type",
+  "pitch": "Bold sign-style figures perform one action per card on flat colour fields, card after card on the beat, until a whole family of signs fills the screen.",
+  "uses": [
+   "Public services and city stories",
+   "Brand and event identity films",
+   "Explainers told through signs and objects"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "polygon-fog",
+  "name": "Polygon Fog",
+  "category": "Games",
+  "pitch": "A night-shift attendant at a mountain petrol station rendered in wobbling low polygons, where thick fog swallows the world twenty metres out.",
+  "uses": [
+   "Indie game teasers",
+   "Eerie art shorts",
+   "Nostalgia pieces",
+   "Music-video interludes"
+  ],
+  "format": "art",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "pop-art",
+  "name": "Pop Art",
+  "category": "Print & Printmaking",
+  "pitch": "Everyday objects printed as loud screen prints with coin-sized halftone dots, off-register colour plates and walls of stamped copies.",
+  "uses": [
+   "Everyday-object explainers",
+   "Brand and product posters",
+   "Small data stories"
+  ],
+  "format": "narrated",
   "needs_images": false,
   "three_d": "none"
  },
  {
   "slug": "white-model",
-  "name_en": "Projection-Mapped Model",
-  "name_tr": "Projeksiyonlu Maket",
-  "name_cn": "白模投影",
-  "category_en": "Data & Maps",
-  "category_tr": "Veri & Harita",
-  "pitch": "A projector paints Rotterdam's white model layer by layer, from the 1940 gap to today's towers.",
+  "name": "Projection-Mapped Model",
+  "category": "Data & Maps",
+  "pitch": "A pure white architectural model of a city sits in a dark room, and projected light paints data onto its roofs and facades layer by layer.",
   "uses": [
    "Urban planning",
    "Exhibitions",
    "City data"
   ],
-  "source": "lemo-opuscar",
+  "format": "narrated",
   "needs_images": false,
   "three_d": "A"
  },
  {
+  "slug": "dark-documentary",
+  "name": "Radar Sweep Documentary",
+  "category": "Instruments & Evidence",
+  "pitch": "A rotating beam paints a dark field in fading green, and every return it finds becomes a clue in a slow, serious investigation.",
+  "uses": [
+   "History of science and engineering",
+   "Archaeology, sites and reconstructions",
+   "Astronomy, deep space and survey"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "papercut-red",
+  "name": "Red Paper-cut",
+  "category": "Traditional Crafts",
+  "pitch": "Folded red paper is snipped once and opens into a lace of blossoms, fish and lanterns that glows when lamplight shines through its holes.",
+  "uses": [
+   "Lunar New Year",
+   "Festive greetings",
+   "Folk tales"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "reed-pen-calligraphy",
+  "name": "Reed-Pen Calligraphy",
+  "category": "Graphic & Type",
+  "pitch": "An original four-line poem is written right to left in ink, each letter swelling with the reed pen's angle while the oud answers.",
+  "uses": [
+   "Lyric and poetry films",
+   "Secular holiday greetings",
+   "Cultural events",
+   "Titles for right-to-left brands"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "reef-caustics",
+  "name": "Reef Caustics",
+  "category": "Instruments & Evidence",
+  "pitch": "Sunlight ripples over a reef as one parrotfish grinds coral into the white sand of a beach.",
+  "uses": [
+   "Nature documentaries",
+   "Ocean science lessons",
+   "Eco-tourism",
+   "Marine charity appeals"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "refractive-glass",
+  "name": "Refractive Interface Glass",
+  "category": "Screens & Interfaces",
+  "pitch": "An app's panels are thick sheets of clear glass that bend the photo behind them, and their edges catch light as the phone tilts.",
+  "uses": [
+   "App and feature launches",
+   "UI keynote segments",
+   "SaaS onboarding"
+  ],
+  "format": "promo",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "game-show",
+  "name": "Rhythm Game Show",
+  "category": "Games",
+  "pitch": "A bright rhythm-game stage where every fact is a round, every hit lands on the beat, and outlined words pop at an angle when a round is won.",
+  "uses": [
+   "Tech timelines",
+   "Year in review",
+   "Variety shows"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "satellite-briefing",
+  "name": "Satellite Briefing",
+  "category": "Instruments & Evidence",
+  "pitch": "The camera falls from orbit onto one place, swipes between dated passes, and false colour makes change on the ground impossible to miss.",
+  "uses": [
+   "Climate",
+   "News explainers",
+   "Geography"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "flat-space-explainer",
+  "name": "Scale Zoom Explainer",
+  "category": "Graphic & Type",
+  "pitch": "A small one-eyed probe guides the viewer down (or up) the orders of magnitude in one unbroken zoom, each level a flat, clean illustration entered through a ring.",
+  "uses": [
+   "Science explainers",
+   "Scale and size",
+   "Classroom"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "hologram-hud",
+  "name": "Sci-fi Hologram HUD",
+  "category": "Screens & Interfaces",
+  "pitch": "A product is scanned into a glowing wireframe, locked by targeting boxes, opened part by part and labelled with rolling numbers on a dark heads-up display.",
+  "uses": [
+   "Spec walkthroughs",
+   "Launch videos",
+   "Trade shows"
+  ],
+  "format": "promo",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "scifi-toon",
+  "name": "Sci-Fi Sitcom Toon",
+  "category": "Cartoons",
+  "pitch": "Two mismatched characters jump through portals into absurd parallel worlds, drawn in thick wobbly outlines and flat colour, with the joke living in their faces.",
+  "uses": [
+   "Comedy",
+   "Tech brands",
+   "Social shorts"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "scratch-film",
+  "name": "Scratch Film",
+  "category": "Film & Tape",
+  "pitch": "Glowing lines cut by hand into black film emulsion, trembling on every frame, where light is hatching and a single scratched mark can pull back into a whole glowing world.",
+  "uses": [
+   "Things that happen in the dark",
+   "One mark to a whole system",
+   "Small adventures told in light and shadow"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "printed-long-take",
+  "name": "Scratchboard Long Take",
+  "category": "Print & Printmaking",
+  "pitch": "One unbroken camera move travels through a world scraped in white lines out of black, where hatch density is the only light and a single red mark wakes up at the end.",
+  "uses": [
+   "Journeys",
+   "Wildlife",
+   "Landscapes"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "security-xray",
+  "name": "Security X-ray",
+  "category": "Instruments & Evidence",
+  "pitch": "Bags glide through a scanner and appear as glowing false-colour shadows, orange for organic, green for mixed and blue for metal, while an operator zooms in to judge what is inside.",
+  "uses": [
+   "Airport and customs screening",
+   "Parcel and cargo inspection",
+   "Product internals"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "shadow-puppet",
+  "name": "Shadow Puppetry",
+  "category": "Traditional Crafts",
+  "pitch": "Carved, dyed-hide figures on rods glow through a lamp-lit cloth screen, trembling with the hands that hold them as drums and a bowed string tell an old tale.",
+  "uses": [
+   "Myths & folklore",
+   "Heritage",
+   "Festivals"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "silhouette-rhythm",
+  "name": "Silhouette Rhythm",
+  "category": "Graphic & Type",
+  "pitch": "Black figures against a huge low sun move in perfect time with the beat, every footfall and wingbeat landing on the music while the sky keeps sinking toward night.",
+  "uses": [
+   "Music videos",
+   "Sports and team films",
+   "Nature and festival openers"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "silkscreen-poster",
+  "name": "Silkscreen Travel Poster",
+  "category": "Print & Printmaking",
+  "pitch": "A travel poster is pulled ink by ink, flat colour on warm paper, until the place stands complete and the facts print last.",
+  "uses": [
+   "Destination guides",
+   "Tourism",
+   "Event posters"
+  ],
+  "format": "promo",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "sketchnote",
+  "name": "Sketchnote",
+  "category": "Sketch & Board",
+  "pitch": "A notebook page fills itself with hand-drawn icons, bold lettering and one yellow highlighter thread as the camera rides the pen from idea to idea.",
+  "uses": [
+   "Lecture notes",
+   "Science explainers",
+   "One-page summaries"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "telestrator",
+  "name": "Sports Telestrator",
+  "category": "Edit & Documentary",
+  "pitch": "A match moment is frozen, spotlit and drawn over in glowing marker lines, so one run or one pass becomes readable in seconds.",
+  "uses": [
+   "Sports analysis",
+   "Match recaps",
+   "Coaching"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "spreadsheet",
+  "name": "Spreadsheet Film",
+  "category": "Screens & Interfaces",
+  "pitch": "The camera flies through a living grid where a typed number ripples through formulas, fills down a column and rises into a chart.",
+  "uses": [
+   "Data literacy",
+   "Finance & costs",
+   "Analytics explainers"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "stained-glass",
+  "name": "Stained Glass",
+  "category": "Traditional Crafts",
+  "pitch": "Coloured glass held in dark lead lines comes alive only when light passes through it, so a story is told by light itself, one window panel at a time.",
+  "uses": [
+   "Wordless story films",
+   "Heritage and craft stories",
+   "Seasonal and holiday greetings",
+   "Music videos",
+   "Museum and festival openers"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "star-lattice",
+  "name": "Star Lattice Geometry",
+  "category": "Line Diagrams",
+  "pitch": "With only a compass and a straight edge, one circle grows into a ten-point star pattern that covers a dome.",
+  "uses": [
+   "Maths and symmetry lessons",
+   "Architecture explainers",
+   "Museum films",
+   "Design education"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "stick-explainer",
+  "name": "Stick-figure Explainer",
+  "category": "Sketch & Board",
+  "pitch": "Springy line people pop out of a ground line, reach, clasp hands and form chains, rings and bar charts that make an abstract idea physical.",
+  "uses": [
+   "Science explainers",
+   "Networks & social ideas",
+   "Data comparisons"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "sunlit-plein-air",
+  "name": "Sunlit Plein-Air",
+  "category": "Painting & Illustration",
+  "pitch": "A painter's small oil sketches catch one summer day in the bush, with heat haze shimmering through broken colour.",
+  "uses": [
+   "Travel and destination films",
+   "Wine and outdoor brands",
+   "Art shorts",
+   "Calm loops"
+  ],
+  "format": "art",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "swiss-motion",
+  "name": "Swiss Motion Graphics",
+  "category": "Graphic & Type",
+  "pitch": "Bold sans-serif type, a strict grid and a single red block snap into place on the beat, so the message is clear, rhythmic and confident.",
+  "uses": [
+   "Brand identity",
+   "Events",
+   "Design education"
+  ],
+  "format": "promo",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "tablet-sketch",
+  "name": "Tablet Sketch Explainer",
+  "category": "Sketch & Board",
+  "pitch": "A stylus sketches an idea live on a cream digital page, grainy pencil lines first and offset blocks of flat colour after, while the camera pinches and pushes across one sheet.",
+  "uses": [
+   "Food & drink explainers",
+   "Craft and how-to",
+   "Lifestyle science"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "desktop-flythrough",
+  "name": "Tabletop App Flythrough",
+  "category": "Screens & Interfaces",
+  "pitch": "A camera glides low over a desk of printed app screens where tiny voxel characters pop out of stickers, hop between cards and carry the work along.",
+  "uses": [
+   "App explainers",
+   "Workflows",
+   "Products"
+  ],
+  "format": "promo",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "text-flash-cuts",
+  "name": "Text Flash Cuts",
+  "category": "Graphic & Type",
+  "pitch": "Giant words slam onto red, black and white cards for a few frames at a time, cut hard against symmetric architecture, so the edit itself becomes the suspense.",
+  "uses": [
+   "Suspense & drama trailers",
+   "Title sequences",
+   "Manifesto films"
+  ],
+  "format": "promo",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "thermal-camera",
+  "name": "Thermal Camera",
+  "category": "Instruments & Evidence",
+  "pitch": "A heat camera reveals what the eye misses: false-colour warmth, cool shadows, live spot readings and the heat that lingers after people leave.",
+  "uses": [
+   "Building and energy inspection",
+   "Wildlife at night",
+   "Machines and electrics"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "tilt-shift",
+  "name": "Tilt-Shift Miniature",
+  "category": "3D & Miniature",
+  "pitch": "A whole town seen from a high angle turns into a toy model under a narrow band of focus, its traffic stuttering in time-lapse until one small moment drops to real time.",
+  "uses": [
+   "City promos",
+   "Real estate",
+   "Transport"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "tissue-banners",
+  "name": "Tissue Banners",
+  "category": "Traditional Crafts",
+  "pitch": "Strings of cut-tissue banners flutter over a street as a neighbourhood gets ready for a wedding, each banner wiping to the next scene.",
+  "uses": [
+   "Weddings",
+   "Birthdays",
+   "Community festivals",
+   "Restaurant openings",
+   "Invitations"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "transit-map",
+  "name": "Transit Map",
+  "category": "Data & Maps",
+  "pitch": "Coloured lines grow across a schematic city at 45-degree angles, station by station, year by year, until a whole network hums together.",
+  "uses": [
+   "Transport",
+   "Growth over time",
+   "Networks"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "translucent-anatomy",
+  "name": "Translucent Anatomy",
+  "category": "Instruments & Evidence",
+  "pitch": "A runner's knee turns to frosted glass mid-stride, showing how ligaments and cartilage take each step.",
+  "uses": [
+   "Patient education",
+   "Physiotherapy",
+   "Biology lessons",
+   "Medical-device explainers"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "ukiyoe",
+  "name": "Ukiyo-e",
+  "category": "Traditional Crafts",
+  "pitch": "A series of woodblock-print views prints itself colour by colour on fibrous paper, and a handscroll slide carries the viewer from one quiet scene to the next.",
+  "uses": [
+   "Travel",
+   "Japanese culture",
+   "Poetry"
+  ],
+  "format": "art",
+  "needs_images": false,
+  "three_d": "B"
+ },
+ {
+  "slug": "microscope",
+  "name": "Under the Microscope",
+  "category": "Instruments & Evidence",
+  "pitch": "One continuous dive takes the viewer from a glass slide in the hand down to a single cell, and every reading on the way is measured live on the stained tissue.",
+  "uses": [
+   "Biomedicine",
+   "Materials science",
+   "Skincare science"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "A"
+ },
+ {
+  "slug": "urban-sketch",
+  "name": "Urban Sketch · Pen & Wash",
+  "category": "Painting & Illustration",
+  "pitch": "A travel sketchbook page comes alive: a fine pen draws a street in its true stroke order, loose watercolour washes bloom in after it, and the margin fills with handwritten notes.",
+  "uses": [
+   "City & travel",
+   "Architecture",
+   "Lifestyle brands"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "vintage-collage",
+  "name": "Vintage Engraving Collage",
+  "category": "Print & Printmaking",
+  "pitch": "Cut-out engravings of hands, machines and animals slide across old cream paper, jumping like a misregistered print, to tell the life story of an everyday object.",
+  "uses": [
+   "The history of an object",
+   "Magazine-style explainers on ideas and society",
+   "Archive and collecting stories"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "visual-investigation",
+  "name": "Visual Investigation",
+  "category": "Edit & Documentary",
+  "pitch": "An evidence-led reconstruction on black panels: frames frozen with a flash, details circled in red, and every source synced to one decisive instant.",
+  "uses": [
+   "Reconstructions",
+   "Fact-checks",
+   "Incident reports"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
+  "slug": "watercolor",
+  "name": "Watercolor Brush",
+  "category": "Painting & Illustration",
+  "pitch": "A nature-journal world paints itself in on cold-press paper, washes blooming at their edges as the camera drifts along one continuous page.",
+  "uses": [
+   "Nature documentary",
+   "Travel",
+   "Science explainers"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "three_d": "none"
+ },
+ {
   "slug": "whiteboard",
-  "name_en": "Whiteboard Explainer",
-  "name_tr": "Beyaz Tahta Anlatım",
-  "name_cn": "白板讲解",
-  "category_en": "Sketch & Board",
-  "category_tr": "Eskiz & Tahta",
-  "pitch": "How your phone knows where you are: GPS, atomic clocks, and the 38 microseconds relativity adds every day.",
+  "name": "Whiteboard Explainer",
+  "category": "Sketch & Board",
+  "pitch": "A marker writes an explanation stroke by stroke on a clean board, finishing each word as the narrator says it, while the camera rides the pen.",
   "uses": [
    "Explainers",
    "Online courses",
    "Science"
   ],
-  "source": "lemo-opuscar",
+  "format": "narrated",
   "needs_images": false,
   "three_d": "none"
  },
  {
   "slug": "woodcut",
-  "name_en": "Woodcut Print",
-  "name_tr": "Ağaç Baskı",
-  "name_cn": "木刻版画",
-  "category_en": "Print & Printmaking",
-  "category_tr": "Baskı & Gravür",
-  "pitch": "A village spends a whole winter casting one bell; the first time it rings, the snow stops.",
+  "name": "Woodcut Print",
+  "category": "Print & Printmaking",
+  "pitch": "Black ink pulled from a carved block forms a world of gouged white lines, and each new shot lands like a fresh impression on rough paper.",
   "uses": [
    "Folk tales",
    "Craft brands",
    "Book trailers"
   ],
-  "source": "lemo-opuscar",
+  "format": "art",
   "needs_images": false,
   "three_d": "none"
  }

@@ -69,10 +69,16 @@ describe("MockMcpClient (recorded answers)", () => {
   });
   it("filters styles and sounds offline with the server's rules", async () => {
     const all = parseStyles(await m.callTool("list_styles", {}));
-    expect(all.length).toBe(100);
+    expect(all.length).toBe(135);
+    expect(Object.keys(all[0]!).sort()).toEqual(["category", "format", "name", "needs_images", "pitch", "slug", "three_d", "uses"]);
     const maps = parseStyles(await m.callTool("list_styles", { filter: "map" }));
     expect(maps.length).toBeGreaterThan(0);
     expect(maps.length).toBeLessThan(all.length);
+    // an exact format wins over a word match ("art" is not "Art Deco")
+    const art = parseStyles(await m.callTool("list_styles", { filter: "art" }));
+    expect(art.length).toBeGreaterThan(0);
+    expect(art.every(s => s.format === "art")).toBe(true);
+    expect(parseStyles(await m.callTool("list_styles", { filter: "Line Diagrams" })).every(s => s.category === "Line Diagrams")).toBe(true);
     const hits = parseSfx(await m.callTool("search_sfx", { role: "IMPACT/HIT", limit: 3 }), "http://localhost");
     expect(hits.length).toBeGreaterThan(0);
     expect(hits.every(h => h.role === "IMPACT/HIT" && h.url?.startsWith("/sfx_library/files/"))).toBe(true);

@@ -37,9 +37,6 @@ benzer yasaları kapsamında hukuki ve cezai sorumluluk doğurabilir.
 
 ## Third-party material
 
-- Style texts under `styles/` are derived from lemo-opuscar's Markdown, © 2026 Lemomo (LemoLab), licensed
-  CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/, https://github.com/lemomo-ai/lemo-opuscar);
-  the credit is kept at the top of each STYLE.md, and the Stylist layer added to each is ours.
 - The sample films shown in the web UI (`site/`, built by `tools/previews/`) are lemo-opuscar demo films, © 2026
   Lemomo (LemoLab), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changed by Stylist: re-encoded to
   720p, a 6 s excerpt and a poster frame cut from each, and where the film speaks, the voice replaced by a Turkish

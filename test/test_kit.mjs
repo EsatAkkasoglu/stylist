@@ -70,3 +70,27 @@ assert.ok(shader.vertexShader.includes("posePos(position)") && shader.uniforms.u
 sr.update(3.5); assert.equal(shader.uniforms.uTime.value, 3.5);
 
 console.log("ok: motion_pro, procedural_rig");
+
+// render.mjs: --workers splits the frames over child processes and encodes once; the master is tagged BT.709 in full
+{
+  const { existsSync, mkdtempSync, writeFileSync, readdirSync } = await import("node:fs");
+  const { spawnSync } = await import("node:child_process");
+  const { join } = await import("node:path"); const { tmpdir } = await import("node:os"); const { fileURLToPath } = await import("node:url");
+  const site = fileURLToPath(new URL("../site", import.meta.url));   // playwright lives in the site's node_modules
+  if (!existsSync(join(site, "node_modules", "playwright"))) console.log("skip: render.mjs (no playwright in site/node_modules)");
+  else {
+    const film = mkdtempSync(join(tmpdir(), "rend-")), out = join(film, "out");
+    writeFileSync(join(film, "index.html"), `<canvas id="c"></canvas><script>const q = new URLSearchParams(location.search), c = document.getElementById("c");
+c.width = +q.get("w"); c.height = +q.get("h"); const x = c.getContext("2d"); window.frames = 12;
+window.renderFrame = f => { x.fillStyle = "#123"; x.fillRect(0, 0, c.width, c.height); x.fillStyle = "#fc4"; x.fillRect(f * 10, 20, 30, 30); };
+window.ready = true;</script>`);
+    const r = spawnSync(process.execPath, [fileURLToPath(new URL("../kit/render/render.mjs", import.meta.url)), film, out, "--w", "160", "--h", "90", "--workers", "3"], { cwd: site, encoding: "utf8" });
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.ok(/3 workers rendered frames 0-11/.test(r.stdout) && (r.stdout.match(/master /g) || []).length === 1, r.stdout);
+    assert.equal(readdirSync(join(out, "frames")).length, 12);
+    const p = spawnSync("ffprobe", ["-v", "error", "-show_entries", "stream=nb_frames,r_frame_rate,color_range,color_space,color_transfer,color_primaries", "-of", "json", join(out, "master.mp4")], { encoding: "utf8" });
+    const s = JSON.parse(p.stdout).streams[0];
+    assert.deepEqual([s.color_space, s.color_primaries, s.color_transfer, s.color_range, s.r_frame_rate, s.nb_frames], ["bt709", "bt709", "bt709", "tv", "24/1", "12"], JSON.stringify(s));
+    console.log("ok: render.mjs --workers 3, BT.709 master");
+  }
+}

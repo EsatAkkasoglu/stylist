@@ -9,6 +9,7 @@ import { connect, hashParam, useStore } from "../../state/store";
 import { parseStyles, resultText } from "../../mcp/parse";
 import type { StyleSummary } from "../../mcp/types";
 import { paletteOf } from "../../data/palettes";
+import { categoryLabel, formatLabel } from "../../data/categories";
 import { cn } from "../../lib/cn";
 import { applyFilters, categoryCounts, EMPTY_FILTERS, hexA, indexStyles, threeDLabel, threeDModes, type Filters, type SortKey } from "./catalog";
 import { PaletteField } from "./PaletteField";
@@ -72,7 +73,7 @@ export default function Styles() {
     body = (
       <EmptyState className="surface" icon={<Unplug className="size-5" />} title="Yönlendiriciye bağlı değil"
         action={<div className="flex flex-wrap justify-center gap-2"><Button size="sm" variant="primary" onClick={() => connect("live")} icon={<RotateCcw className="size-3.5" />}>Yeniden bağlan</Button><Button size="sm" onClick={() => connect("mock")}>Kayıtlı yanıtlarla aç</Button></div>}>
-        Katalog list_styles aracından gelir. Bağlantı kurulunca 100 stil burada listelenir.
+        Katalog list_styles aracından gelir. Bağlantı kurulunca stiller burada listelenir.
       </EmptyState>
     );
   } else if (record?.error) {
@@ -110,7 +111,7 @@ export default function Styles() {
   } else {
     body = (
       <ul className="grid grid-cols-1 gap-4 @xl:grid-cols-2 @xl:gap-5 @3xl:grid-cols-3 @6xl:grid-cols-4">
-        {list.map(s => <StyleCard key={s.slug} s={s} onOpen={openStyle} onPlay={playFilm} />)}
+        {list.map((s, i) => <StyleCard key={s.slug} s={s} eager={i < 4} onOpen={openStyle} onPlay={playFilm} />)}
       </ul>
     );
   }
@@ -118,7 +119,7 @@ export default function Styles() {
   return (
     <div className="@container">
       <SectionHeading title="Her stilin kendi paleti, kendi kamerası">
-        100 film stili, her biri kendi renkleri ve kamera diliyle. Birini açın: paleti, kuralları ve tam STYLE.md'yi görün,
+        {total > 0 ? `${total} film stili` : "Film stilleri"}, her biri kendi renkleri ve kamera diliyle. Birini açın: paleti, kuralları ve tam STYLE.md'yi görün,
         sonra o stille brif oluşturun.
       </SectionHeading>
 
@@ -151,7 +152,7 @@ function Toolbar({ f, set, setF, cats, modes, total, shown, dirty }: {
           <label htmlFor="style-q" className="sr-only">Stil ara</label>
           <input
             id="style-q" type="search" value={f.q} onChange={e => set("q", e.target.value)} autoComplete="off" spellCheck={false}
-            placeholder="Stil ara… örn. harita, mürekkep, keynote"
+            placeholder="Stil ara… örn. harita, ink, keynote"
             className="h-10 w-full rounded-[10px] border border-line-strong bg-ink-1 pr-3 pl-9 text-[15px] text-bone placeholder:text-bone-3 transition-colors hover:border-bone-3/50 focus:border-signal focus:ring-2 focus:ring-signal/25 focus:outline-none focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
           />
           {f.q && (
@@ -196,7 +197,7 @@ function Toolbar({ f, set, setF, cats, modes, total, shown, dirty }: {
       <div className="relative -mx-2.5">
         <div role="group" aria-label="Kategori" className="no-scrollbar flex gap-2 overflow-x-auto px-2.5 [mask-image:linear-gradient(90deg,transparent,#000_10px,#000_calc(100%-24px),transparent)]">
           <Chip on={f.category === null} onClick={() => set("category", null)} label="Tümü" count={total} />
-          {cats.map(([c, n]) => <Chip key={c} on={f.category === c} onClick={() => set("category", f.category === c ? null : c)} label={c} count={n} />)}
+          {cats.map(([c, n]) => <Chip key={c} on={f.category === c} onClick={() => set("category", f.category === c ? null : c)} label={categoryLabel(c)} count={n} />)}
         </div>
       </div>
     </div>
@@ -213,11 +214,11 @@ function Chip({ on, onClick, label, count }: { on: boolean; onClick: () => void;
   );
 }
 
-// The whole card is the action (the title button stretches over it); no per-card button, so a hundred cards stay calm.
-const StyleCard = memo(function StyleCard({ s, onOpen, onPlay }: {
-  s: StyleSummary; onOpen: (slug: string, el: HTMLElement) => void; onPlay: (p: Preview, name: string) => void;
+// The whole card is the action (the title button stretches over it); no per-card button, so a grid of cards stays calm.
+const StyleCard = memo(function StyleCard({ s, eager, onOpen, onPlay }: {
+  s: StyleSummary; eager: boolean; onOpen: (slug: string, el: HTMLElement) => void; onPlay: (p: Preview, name: string) => void;
 }) {
-  const tint = paletteOf(s.slug, s.category_en).tint;
+  const tint = paletteOf(s.slug).tint;
   const p = previewOf(s.slug);
   const [hover, setHover] = useState(false);
   return (
@@ -227,17 +228,18 @@ const StyleCard = memo(function StyleCard({ s, onOpen, onPlay }: {
       {/* the ring sits inside the card: content-visibility's paint containment clips anything drawn outside the li */}
       <TiltCard max={3} glow={hexA(tint, 0.12)} className="flex flex-col has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-signal">
         {p
-          ? <PreviewMedia p={p} slug={s.slug} category_en={s.category_en} name={s.name_tr} armed={hover} onPlay={() => onPlay(p, s.name_tr)} />
-          : <PaletteField slug={s.slug} category_en={s.category_en} layoutId={`pal-${s.slug}`} className="m-2 mb-0 h-32 shrink-0 rounded-[11px]" />}
+          ? <PreviewMedia p={p} slug={s.slug} name={s.name} armed={hover} eager={eager} onPlay={() => onPlay(p, s.name)} />
+          : <PaletteField slug={s.slug} layoutId={`pal-${s.slug}`} className="m-2 mb-0 h-32 shrink-0 rounded-[11px]" />}
         <div className="flex flex-1 flex-col px-5 pt-4 pb-5">
           <h3 className="text-lg leading-snug font-semibold tracking-[-0.01em] text-bone">
-            <button type="button" aria-haspopup="dialog" onClick={e => onOpen(s.slug, e.currentTarget)} className="text-left after:absolute after:inset-0 after:z-[1] focus-visible:outline-none">
-              {s.name_tr}
+            <button type="button" lang="en" aria-haspopup="dialog" onClick={e => onOpen(s.slug, e.currentTarget)} className="text-left after:absolute after:inset-0 after:z-[1] focus-visible:outline-none">
+              {s.name}
             </button>
           </h3>
-          <p className="mt-0.5 truncate text-sm text-bone-2">{s.name_en}</p>
+          <p lang="en" className="mt-1 line-clamp-2 text-sm text-bone-2">{s.pitch}</p>
           <div className="mt-auto flex items-center gap-2 pt-4 text-xs text-bone-3">
-            <span className="truncate">{s.category_tr}</span>
+            <span className="truncate">{categoryLabel(s.category)}</span>
+            <Badge className="shrink-0">{formatLabel(s.format)}</Badge>
             {s.needs_images && <Badge tone="think" className="ml-auto shrink-0" title="Kullanıcının makinesinde görsel üretici ister">görsel üretici</Badge>}
           </div>
         </div>

@@ -1,0 +1,69 @@
+{
+  "slug": "match-day-hype",
+  "name": "Match-Day Hype",
+  "category": "Edit & Documentary",
+  "pitch": "A local team's season in thirty seconds, cut on the kick drum, with speed ramps, outlined freeze-frame cut-outs, slammed-in stats and a silent final whistle before the roar.",
+  "uses": [
+    "Club and school sport recaps",
+    "Athlete profiles",
+    "Match-day posters in motion"
+  ],
+  "format": "promo",
+  "needs_images": true,
+  "film": {
+    "title": "Otters Season Reel",
+    "logline": "The invented club Riverside Otters tape an ankle in the changing room, a speed ramp hits a tackle, a frozen outlined striker gets 14 GOALS slammed beside her, the final whistle blows into a bar of silence, the crowd roars, and a poster card reads Saturday 15:00."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "IMPACT/HIT",
+        "query": "impact"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "crowd"
+      },
+      {
+        "role": "MISC",
+        "query": "whistle"
+      },
+      {
+        "role": "FOLEY/MECHANICAL",
+        "query": "camera shutter"
+      }
+    ],
+    "motion": {
+      "cuts": "cut on the kick, speed ramps on contact",
+      "rig": "handheld",
+      "move_frames": [
+        3,
+        6
+      ],
+      "ease": "snapSettle",
+      "reveal": "wipe",
+      "mblur": true
+    },
+    "three_d": "none",
+    "score": {
+      "genre": "cinematic-pulse",
+      "band": {
+        "lead": "horn",
+        "counter": "violins",
+        "pad": "violas",
+        "pulse": "timpani",
+        "bass": "electric_bass",
+        "sparkle": "glockenspiel"
+      },
+      "space": "vintage-hall",
+      "key": "C",
+      "mode": "minor"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: taiko-style ensemble drums on timpani and low toms, string ostinato, drum-machine-style sub with pitch drops (electric_bass is the sampler fallback); one bar of silence before the drop. About 140 BPM, half-time feel."
+  }
+}

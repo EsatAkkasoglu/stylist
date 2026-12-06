@@ -10,13 +10,13 @@ const tree = buildTree(entries);
 
 describe("kit tree", () => {
   it("groups the recorded get_kit list by top-level folder, folders first", () => {
-    expect(tree.map(n => n.name)).toEqual(["audio", "blender", "cartoon-short", "gates", "motion", "three", "setup_server.sh"]);
+    expect(tree.map(n => n.name)).toEqual(["audio", "blender", "cartoon-short", "gates", "motion", "render", "three", "setup_server.sh"]);
     expect(tree.reduce((s, n) => s + countFiles(n), 0)).toBe(entries.length);
   });
 
   it("builds nested folders under cartoon-short", () => {
     const cs = tree.find(n => n.name === "cartoon-short")!;
-    expect(cs.children.filter(c => c.kind === "dir").map(c => c.path)).toEqual(["cartoon-short/engine", "cartoon-short/example", "cartoon-short/tools"]);
+    expect(cs.children.filter(c => c.kind === "dir").map(c => c.path)).toEqual(["cartoon-short/engine", "cartoon-short/example", "cartoon-short/tools", "cartoon-short/vendor"]);
     const soldier = cs.children.find(c => c.name === "example")!.children[0]!;
     expect(soldier.path).toBe("cartoon-short/example/soldier");
     expect(soldier.children.map(c => c.name)).toEqual(["audio.py", "story.js"]);

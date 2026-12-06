@@ -1,0 +1,68 @@
+{
+  "slug": "fresco-mural",
+  "name": "Civic Fresco Mural",
+  "category": "Painting & Illustration",
+  "pitch": "A town's water story is painted along one long plaster wall, where monumental workers and engineers carry the river into homes.",
+  "uses": [
+    "Civic and infrastructure documentaries",
+    "Cooperative histories",
+    "Museum films",
+    "Nonprofit impact stories"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "film": {
+    "title": "Water Comes to Selwyth",
+    "logline": "Along one cracked plaster wall, a fictional town carries water in buckets, digs a channel and finally pours clean tap water into a child's hands."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "AMBIENCE",
+        "query": "water"
+      },
+      {
+        "role": "FOLEY/PAPER",
+        "query": "brush"
+      },
+      {
+        "role": "IMPACT/HIT",
+        "query": "stone"
+      },
+      {
+        "role": "MISC",
+        "query": "trowel"
+      }
+    ],
+    "motion": {
+      "cuts": "one continuous lateral track along the wall; push-ins only",
+      "rig": "calm",
+      "move_frames": [
+        18,
+        28
+      ],
+      "ease": "softLand",
+      "reveal": "wipe",
+      "mblur": true
+    },
+    "three_d": "none",
+    "score": {
+      "genre": "folk-acoustic",
+      "band": {
+        "lead": "guitar_nylon",
+        "counter": "marimba",
+        "pad": "cellos",
+        "pulse": "acoustic_guitar",
+        "bass": "contrabass",
+        "sparkle": null
+      },
+      "space": "vintage-hall"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: 3/4, A minor, ends on A major. About 84 BPM."
+  }
+}

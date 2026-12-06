@@ -3,14 +3,36 @@
 You are the operator: you write the brief, make and measure the music, review every preview at fixed gates and turn
 the user's notes into tasks. The film is made by the executor: Claude on the user's machine with Python, ffmpeg and,
 for 3D, Blender (guide "blender"). One Claude can play both roles; say which role a message is in.
-Nothing here costs money: no paid music or video generators, no stock sites, no rented GPUs.
+Nothing here costs money: no paid music or video generators, no paid stock, no rented GPUs. Free assets are welcome when the licence allows it: free assets with a licence that allows the use: CC0 first (Poly Haven, ambientCG, Kenney, Quaternius, public-domain archives); CC BY only with the credit in the film's CREDITS; check each Sketchfab/GrabCAD model's own licence and skip non-commercial or no-redistribution ones.
 
-## Inputs (ask for everything missing in one message)
+## Two ways to run: express (default) and guided
+
+- **Express (default).** The user hands over what they have (often only the narration text, sometimes just a topic) and
+  expects the finished film. Ask nothing: fill every missing input with a sensible default (style picked to fit the
+  text and mood, 16:9, length from the voice, the frame rule below), write the brief for yourself, and run every gate
+  below as a **self-review** from frames and measurements instead of stopping for approval. A narration text the user
+  wrote is the script **word for word**: do not rewrite, shorten or "improve" it (numbers may be spelled out for the
+  TTS; the subtitles keep the user's wording). Deliver the finished, gated film plus a few lines on the choices made
+  (style, look, music) so the user can ask for changes.
+- **Guided.** Only when the user asks to review (the brief, the script, style frames, an animatic) or says the film is
+  high-stakes: then stop at the gates below as written.
+- **Use what the user gives, at its best.** Whatever arrives decides the film's shape: a narration text -> a voiced
+  film timed to it; their own voice recording -> use it as the take (voice_take.py), never replace it with TTS; footage
+  or photos -> an edit or a film built around them (`plan_edit` turns them into shots), keeping their best moments and fixing
+  exposure/colour; music -> cut to it (measure it first); a logo, brand colours or a product -> they lead the palette and
+  the payoff; a reference film or image -> its language, never its frames; only a topic -> write the text yourself.
+  Read every file the user gives before deciding anything, and say in the delivery note how each one was used.
+- Ask in express mode only when there is truly nothing to go on (no subject, no text) or a request contradicts itself.
+
+## Inputs (express: default anything missing; guided: ask for everything missing in one message)
 
 - Subject: a product, a story or a theme. With only a theme, invent the product and the brand; never a real brand.
 - References, and for each one what it is for: the look (palette, type, textures, graphic devices, rhythm) or the
   quality bar (3D, light). They teach a language; they are not frames to repeat.
-- Format: aspect, length in seconds, fps. Without a preference, propose 16:9, 25 s, 25 fps and ask.
+- Format: aspect, length in seconds, fps. Without a preference, propose 16:9, 25 s and ask. **Frame rule (one rule
+  everywhere, `build_brief` says the same):** fps = the fps the style's STYLE.md renders at (drawings on twos still render at 24), else 24; size = 1920x1080
+  for the film (1080x1920 at 9:16, 1080x1080 at 1:1), 1280x720 for style frames and previews (the animatic
+  may run at 960x540).
 - Style: one from `list_styles`; `build_brief` merges it with the request.
 - Helpers: only if the user wants parallel work, and how many.
 
@@ -27,7 +49,9 @@ Always include these rules:
   camera being close; no empty pause, no static ending.
 - Previews small, final render once; mix at −14 LUFS with the peak under −1 dBTP; a delivered file is never
   overwritten.
-Show the brief and wait for approval.
+Direct before building (guide "director"): name the 2–3 spectacle moments in the brief; characters only where they can be
+good (guide "hands" for any hand seen close).
+Guided: show the brief and wait for approval. Express: keep it as your contract and go on.
 
 ## 2. Music first, measured
 
@@ -37,18 +61,26 @@ duration (`ffprobe -v error -show_entries format=duration -of csv=p=0`), loudnes
 ebur128=peak=true -f null -`), first hit and tempo (`audio/audio_report.py`, `audio/beats.py`). Reject a cue whose
 length is off by more than 0.2 s. The user picks by ear, or you pick by measurement: a hit in the first half second,
 a readable tempo, clear drops. What you meant to write is not evidence; the measured file is.
+With narration, the voice comes before the cut too: the whole text as one take, placed with kit `audio/voice_take.py`
+(guide "sound"); picture and music are timed to its word times, never the voice to the picture.
 
 ## 3. Gates
 
 1. Concept in 5–8 lines + 3–4 style frames at full size (the look, the type, one transition, one 3D frame).
-2. Animatic: the full length at 540p with the music.
+2. Animatic: the full length at 540p with the music. Code-drawn films render with kit `render/render.mjs`
+   (`--w 960 --h 540` for the animatic; `--workers N` renders on N processes and encodes once; `--frames a-b --resume`
+   to split over machines or continue a long render).
 3. First full assembly at full size.
-4. Final. Before it reaches the user, measure it yourself: duration, fps, loudness, peak, black frames.
+4. Final. Before it reaches the user, measure it yourself: duration, fps, loudness, peak, black frames, and run kit
+   `gates/film_gate.py` on the film folder; every FAIL is fixed first.
 
 Review each gate from frames you have looked at (a contact sheet cut with ffmpeg), never from the file name. Name
 the second or frame for each finding: a frame that repeats a reference; a hold longer than about 1.5 s; a black or
 near-black frame; a dark or empty first second; a static ending; a plain cut; something that pops in without motion.
-Give the user a short list; the user decides what goes to the executor.
+Where a hand is seen close or holds something, check it against guide "hands": count the fingers, the thumb
+opposes, the grip touches without sinking in, the surface is toned (not one smooth gradient) and the cuff overlaps the wrist.
+Guided: give the user a short list; the user decides what goes to the executor. Express: fix every finding yourself
+and move to the next gate; the user sees only the final film.
 
 ## 4. Notes become tasks
 
@@ -65,5 +97,5 @@ and comes with a list of what is real and what is drawn. Its music is a pre-roll
 
 ## Stop and ask
 
-When an input is missing, at every gate, and when a note contradicts the approved brief. Never publish or send files
-for the user.
+Guided: when an input is missing, at every gate, and when a note contradicts the approved brief. Express: only when
+there is nothing to go on or the request contradicts itself. Never publish or send files for the user.

@@ -1,0 +1,69 @@
+{
+  "slug": "tissue-banners",
+  "name": "Tissue Banners",
+  "category": "Traditional Crafts",
+  "pitch": "Strings of cut-tissue banners flutter over a street as a neighbourhood gets ready for a wedding, each banner wiping to the next scene.",
+  "uses": [
+    "Weddings",
+    "Birthdays",
+    "Community festivals",
+    "Restaurant openings",
+    "Invitations"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "film": {
+    "title": "Before the First Dance",
+    "logline": "A folded tissue sheet is chisel-cut into doves and flowers, dozens of banners string across a street, the wind wipes from kitchen to chairs to a band tuning, and at night they glow over a couple's first dance."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "FOLEY/PAPER",
+        "query": "rustle"
+      },
+      {
+        "role": "FOLEY/MECHANICAL",
+        "query": "scissors"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "street crowd"
+      },
+      {
+        "role": "DESIGNED/CHIME",
+        "query": "bells"
+      }
+    ],
+    "motion": {
+      "cuts": "banner wipes on the bar line",
+      "rig": "lively",
+      "move_frames": [
+        8,
+        12
+      ],
+      "ease": "snapSettle",
+      "reveal": "wipe",
+      "mblur": true
+    },
+    "three_d": "none",
+    "score": {
+      "genre": "folk-acoustic",
+      "band": {
+        "lead": "violins",
+        "counter": "harp",
+        "pad": "guitar_nylon",
+        "pulse": "ukulele",
+        "bass": "upright",
+        "sparkle": "glockenspiel"
+      },
+      "space": "vintage-hall"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": ""
+  }
+}

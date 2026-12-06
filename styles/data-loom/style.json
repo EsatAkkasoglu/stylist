@@ -1,0 +1,67 @@
+{
+  "slug": "data-loom",
+  "name": "Data Loom",
+  "category": "Data & Maps",
+  "pitch": "Thirty years of rainfall woven row by row into a flatweave: one row of colour per year, and the missing records show as gaps.",
+  "uses": [
+    "Data stories",
+    "Annual reports",
+    "Climate and census explainers",
+    "Museum data films"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "film": {
+    "title": "The Farm Diary Rug",
+    "logline": "A shuttle weaves thirty years of rainfall from a fictional valley farm's diary, one row per year, blue for wet and ochre for dry, leaves three slits for the years the diary went missing, and the finished rug shows a drought stepping in as an ochre diagonal before the blues return."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "FOLEY/MECHANICAL",
+        "query": "wood"
+      },
+      {
+        "role": "IMPACT/HIT",
+        "query": "thump"
+      },
+      {
+        "role": "FOLEY/MECHANICAL",
+        "query": "creak"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "room"
+      }
+    ],
+    "motion": {
+      "cuts": "continuous camera following the shuttle, final pull-out to the rug",
+      "rig": "calm",
+      "move_frames": [
+        12,
+        18
+      ],
+      "ease": "softLand",
+      "reveal": "wipe",
+      "mblur": true
+    },
+    "three_d": "none",
+    "score": {
+      "genre": "folk-acoustic",
+      "band": {
+        "lead": "guitar_nylon",
+        "counter": "marimba",
+        "pad": "cellos",
+        "bass": "contrabass_pizz"
+      },
+      "space": "vintage-hall",
+      "drums": "wood"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: D minor, 4/4 at 92 bpm, one weft row per bar, then per beat; thoughtful."
+  }
+}

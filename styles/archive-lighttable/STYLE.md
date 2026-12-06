@@ -1,132 +1,122 @@
-<!-- Stylist edition of lemo-opuscar `archive-lighttable` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Archive Light Table — Style Prompt
+# Archive Light Table
 
-> Real archive objects (glass negatives, slides, letters, telegrams, clippings, drawings) lie on a cool, backlit light table. A loupe comes down on one of them, and inside the glass the object comes alive: a negative turns positive, a line of type lights up, a number lifts off the page, a photograph opens into depth. Precise catalogue numbers, dates and readings are pinned to the objects. Clean, modern and quiet, with no vintage filter.
-> References (grammar only): archive documentaries that push into still photographs; visual investigations that annotate real imagery (one line, one reading, one source per screen); product macro films (glass edges, transmitted light). Copy none of their layouts, typefaces, shots or music, and never name them in the film.
+> Documents, glass negatives and photographs lie on a glowing table, and a loupe glides from one to the next so the viewer reads the evidence line by line.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-- **The objects are real**: scans of public-domain or licensed archive items, at their true proportions, with their real damage (broken corners, emulsion edges, folds, pencil marks). Nothing in them is drawn or generated.
-- **Light comes from below**: the table glows a near-white cool grey; film and glass transmit it, paper glows warm at its edges, opaque things read darker than the table.
-- **The loupe is the camera's door**: every dive into an object goes through a loupe that lands on it. The inside of the lens is where the object changes state.
-- **Catalogue truth**: every object carries its real identifier, date and title from its holder; numbers on screen come from the record.
-- **One signal colour** for marks, readings and anchors; everything else is the archive's own greys and paper tones.
+The film is an archivist's desk seen from above: a backlit table, a few physical records, and one magnifying
+loupe that does all the editing. The feeling is patient attention, the pleasure of finding the line that proves it.
+Every claim is shown on its own source before it is said aloud.
 
-**Sources and licences.** Open collections with masters and catalogue records: the Library of Congress (files on `tile.loc.gov`; records from its SRU server `lx2.loc.gov:210/lcdb` when loc.gov pages are blocked), Smithsonian Open Access (CC0), the Rijksmuseum (CC0), NARA, Europeana (check each item's rights statement). CC0, public domain and CC BY (credited) are fine. "No known restrictions", CC BY-SA and other terms are not CC0: name the terms to the user and ask. For brand history, ask the user for their scans, archive numbers and right to use them. Never stand a generated image in for an archive object. Keep a `FACTS.md` in the project folder (claim, source URL, quoted wording, or how a figure was derived) and deliver it with the film.
+It is not a scrapbook collage (no torn edges, no stickers, no playful overlap) and not a forensic crime board
+(no red string, no pinned mugshots, no alarm). Objects are handled with care, laid square, and rarely moved.
 
-Not Halftone Dossier (no newsprint dots, no aged-paper grade), not Satellite Briefing (objects on a table, not the ground from orbit), not Data Storytelling (no charts; the numbers live on the objects), not a keynote (no slides or header bars).
+## 2. Materials and rendering
 
-## 2. Materials & rendering
+- The table: a matte opal glass sheet lit from below, a soft radial falloff from centre (100 %) to corners (70 %),
+  framed by a dark wooden or anodised rim 3-5 % of frame width. A faint dust layer (sparse 1-2 px specks, 4 % alpha).
+- Paper: off-white sheets with a fibre noise texture (two octaves of value noise, 3 % contrast), soft contact
+  shadow (8 px blur, 25 % alpha) where it meets the glass. Backlight shows through thin paper: a 6 % lighter
+  halo near edges and a faint ghost of type from the reverse side.
+- Glass negatives and slides: inverted tones, a cool cast, a dark emulsion border with a chipped corner,
+  backlit so they glow more than paper does.
+- Photographs: paper prints with a 4 px white border and slightly lifted corners (a 1-2 degree perspective tilt).
+- The loupe: a circular lens with a black rim 6-8 px, a thin bright inner ring, 1.6-2.5x magnification inside,
+  a gentle barrel distortion near the rim and a soft specular crescent at top left.
+- Depth: the table is a flat plane; objects in three.js are thin boxes (A mode). Inside a photograph, a 3-4 layer
+  parallax stack gives depth only when the loupe carries us in.
 
-- **One world, one camera**: every object is a textured quad on the table with a centre, rotation and scale (texture px → world units at true size). The camera is a 2D centre, zoom and roll; the table and every mark go through the same world → screen function.
-- **The light table**: an emissive surface (≈ 0.97 white, slightly cool), soft falloff, diffuser noise, an aluminium frame and a dark desk beyond. It can be switched off (ambient ≈ 0.04) and flicker on.
-- **Glass negatives**: transmission from the scan's positive, `T = 0.035 + 0.9 · (1 − pos)^1.25`, with a warm silver-gelatin tint; the emulsion mask comes from the scan (white margin touching the border = no glass), so broken corners show the table. Dust and scratches are procedural, anchored to the table.
-- **Paper**: backlit, its colour is transmission (paper tone × light); lit lines get darker ink and brighter paper; unlit text can dim to bring one line forward.
-- **The loupe**: inside the lens each pixel maps back to the table through the magnification (≈ 2.5×) with a pincushion term (k ≈ 0.16 at the rim), slightly different per RGB channel for colour fringes. Around it: a black ring with a bevel highlight and a clear acrylic skirt that refracts the table and glows at its foot. Landing and lifting, it scales by about 1.35× and casts a soft shadow.
-- **The photograph space**: after the push the lens stops being a lens. A photo gains depth from a ground-plane nearness map (zero at the horizon, linear in the row below it), cut-out layers for upright subjects and a filled background; a dolly and a lateral shift drive parallax, and a subject layer may drift. Things left on the ground plane lean: centre the dolly between them.
-- **Sampling**: all texture reads inside the branching lens code use explicit gradients (`textureGrad`), otherwise quads that cross a branch pick a wrong mip level and leave dashed seams.
-- **Marks** live on a 2D canvas above the picture: hairlines 1.5–3 px, rings, crop corners, underlines, leaders. Table marks are clipped out under the loupe; marks inside a photograph use its forward mapping, parallax included.
-- **Post**: a light vignette and fine moving grain (heavier inside photographs). No film damage, no sepia, no halftone.
+## 3. Colour
 
-## 3. Colour logic
+| Role | Hex |
+| --- | --- |
+| Table glow | #F4EEDC |
+| Table rim and shadows | #1B1A17 |
+| Paper | #E8DDC4 |
+| Ink and type on records | #2A2620 |
+| Signal accent (leaders, highlights, rings) | #E39B2D |
+| Negative cool cast | #9FB4BF |
+| Caption plate | #121417 |
+| Sepia print tone | #8A6A45 |
 
-- Neutral ground: the light table (near-white, cool) and the archive's own tones (silver greys, paper tans). Do not regrade the archive into a colour scheme.
-- **One signal colour** (e.g. a signal orange) for marks, readings, anchors and the verdict; never as a fill behind pictures, never for decoration.
-- Text is ink (near-black) on light areas and paper-white on dark caption plates; choose the contrast by the ground, never colour on colour.
-- Positives inside the lens may be gently levelled (black and white points) so a weak scan reads; negatives stay as the glass gives them.
+- The records keep their own colours; the film adds only the amber signal colour, and only for marks it makes
+  (rings, leaders, underlines, a develop edge).
+- Never tint the whole frame. Never use a second accent.
 
-Example (our demo): table #F7F9FB, ink #15171A, signal #FF5A1F, caption plates rgba(14,15,17,0.74).
+## 4. Type and on-screen text
 
-## 4. Type & subtitles
+- Identifiers, dates and readings: Space Mono or DM Mono, 17-34 px; a hero reading 74-120 px.
+- Labels: Inter, 21-36 px, medium weight.
+- Titles and the single name a photograph carries: a text serif such as Fraunces or Libre Caslon, 60-76 px.
+- Labels attach to objects with an amber anchor dot, a ring and a vertical leader; text wipes in from the leader.
+- Subtitles: bottom centre on a dark caption plate with a 3 px amber top edge, Inter 30 px, held at least
+  max(1.8 s, speech + 0.6 s).
+- Quote the record when possible: crop the actual line rather than retyping it.
 
-- **Roles**: a monospace for identifiers, dates and readings (e.g. IBM Plex Mono, 17–34 px; readings 74–120 px); a sans for labels in the film's language (e.g. Noto Sans SC or Inter, 21–36 px); a serif only for titles and the one name a photograph carries (60–76 px). OFL, self-hosted, CJK subset when needed.
-- **Labels attach to objects**: an anchor dot and ring, a vertical leader, then the text. A reading sits in a dark caption plate with a small label above and the source (the catalogue number or the original wording) below.
-- **Subtitles** are a caption strip at the bottom centre, on a dark plate with a 3 px signal-coloured edge. If the film is bilingual, the film's language goes on top. Hold ≥ max(1.8 s, speech + 0.6 s).
-- **Quote the source when you can**: a crop of the actual line, or the record's wording in quotation marks, beats a paraphrase.
+## 5. Motion
 
-## 5. Motion quality
+- 24 fps, on ones. Camera parameters move on smooth, monotone curves with no overshoot.
+- The loupe lands with a fast ease-out (about 0.4 s) and lifts the same way.
+- Leaders draw in 0.3-0.6 s; text wipes in after the leader reaches its end; numbers count up and land on the word.
+- Holds are for reading: a held record stays 2.5-4 s.
+- What never moves: the table, and the content of a record outside a photograph space. Papers are placed
+  once and stay put.
 
-- 24 fps on ones; every camera parameter on smooth monotone curves through keys (no overshoot, no stepping).
-- The camera glides across the table, slows to let the loupe land, then pushes. Speed lives in the glides and pushes; holds are for reading.
-- The loupe lands with a fast ease-out (≈ 0.4 s), lifts the same way. Lines draw on in 0.3–0.6 s; text wipes in from its leader side; numbers count up and land with the voice.
-- What never moves: the archive's own content outside a photograph space, and the table itself.
+## 6. Camera
 
-## 6. Camera grammar
+- Table glide (slow pan with a slight roll): moving to the next piece of evidence.
+- Loupe landing, then push into the lens: choosing one object.
+- Tracking along a line inside the lens: reading.
+- Dolly with parallax inside a photograph: being there.
+- Rise out of the lens: the evidence is noted.
+- Pull back to the whole table: everything at once, the closing index.
+- No cuts, fades to black or page turns between objects; the loupe and the glide are the transitions.
 
-| Move | What it expresses | Can serve |
-|---|---|---|
-| table glide (pan and roll) | surveying; moving to the next piece of evidence | a timeline of documents; a product family; an album |
-| loupe landing + push into the lens | choosing one object; "look closer" | the claim; the key photograph; a signature |
-| inside the lens: tracking along a line | reading | a letter, a ledger line, a caption, a spec |
-| photograph space: dolly + parallax | being there | the event itself; the founding moment; the place |
-| rise out of the lens | stepping back, the evidence noted | a transition; a summary |
-| pull back to the whole table | scale; everything at once | an index, a timeline, a closing |
+## 7. Music
 
-Framing: at a reading moment the subject fills at least a third of the frame height; readings and labels stay clear of the subtitle strip (bottom 140 px). Transitions are made by the loupe (land, push, rise, lift) and the glide; no cuts, fades to black or page turns between objects.
+- Format is narrated; the score sits under the voice and breathes in the holds.
+- Felt piano lead, sustained cellos as pad, soft vibraphone pulse, a glass sparkle when something is seen.
+- 66-72 bpm, slow harmonic rhythm (one chord per bar or two), minor or modal colour that lifts to major at the find.
+- Arc: quiet survey, a small rise toward the key record, one bar of silence just before the reveal, warm resolve
+  on the pull-back.
 
-## 7. Sound palette
+## 8. Sound
 
-- **Ambience**: the light table's ballast hum (100 Hz and harmonics), starter clicks, room tone. Inside a photograph the hum gives way to that place's air.
-- **Foley**: the loupe on glass (a clack with a high ring), paper sweeps for glides and lit lines, ticks for scales and counters, a pen stroke for a verdict, soft clicks as labels land.
-- **Music**: restrained and small: a felt piano, a few strings, glass or bowed metal for the moments of seeing. Build by subdivision and register, not by drums. Leave real silences before a reveal or a verdict; the first sound after them should be the loupe, the place or the verdict.
-- **Voice**: a calm narrator, short sentences that state what the object says. Music about 10 dB under the voice, ducked while it speaks; −14 LUFS.
+- Room tone of a quiet archive at -38 LUFS: a ventilation hush, a distant clock.
+- Paper slides and lifts, the soft click of the loupe touching glass, a faint metal tick when a reading lands.
+- Effects sit 8-12 dB under the voice; no impacts, no risers.
 
-## 8. Native moves
+## 9. Signature moves
 
-- **Negative to positive under the loupe.** A develop front spreads from the lens centre with a thin warm edge, turning the glass negative into its positive only inside the lens. *Fits content like:* a founder's portrait plate; a factory on a lantern slide; an X-ray film becoming the product inside.
-- **The line lights up.** On paper inside the lens one line of type brightens while the rest dims, an underline draws under it, and one word or number lifts out into a reading card. *Fits content like:* a ledger entry; a patent claim; the first order on an invoice.
-- **Into the photograph.** The lens rim grows past the frame while the view inside widens; the photograph gains layered depth and a subject drifts. *Fits content like:* the first shop front; a launch day crowd; an expedition camp.
-- **Measuring on the photograph.** A ruler laid on the ground plane in perspective, with ticks that crowd toward the horizon and a counter that lands on the recorded figure, marked as a schematic when it is one. *Fits content like:* a race distance; a bridge span; a building's height.
-- **Two records, held side by side.** Two caption cards, each with a crop of its source, held still until both are read before one is struck. *Fits content like:* a misprinted date; two versions of a founding story; specification against delivery.
-- **The table becomes the index.** Pull back to the whole table; each object's tag flies into one list with its identifier and its reading. *Fits content like:* a company timeline; a collection catalogue; a product family.
+- Negative to positive under the loupe: a develop front spreads from the lens centre with a thin warm edge.
+- The line lights up: one line of type brightens while the rest dims, then one word lifts out into a reading card.
+- Into the photograph: the lens rim grows past the frame and the print gains layered depth.
+- Measuring on the photograph: a perspective ruler with ticks crowding toward the horizon lands on the recorded figure.
+- Two records side by side: two cropped sources held until both are read before one is struck.
+- The table becomes the index: each object's tag flies into one list on the closing pull-back.
 
-## 9. Pitfalls of the medium
+## 10. Pitfalls
 
-- **Over-magnifying a weak scan**: keep the lens interior under about 1.5 screen px per scan px; choose items by scan size.
-- **The loupe sweeping over empty table**: lay objects close together, land the loupe straight onto the object (drop in, don't slide in), and glide the camera over objects, not gaps.
-- **Shear in the photograph space**: one depth map for a photo with people or machines in it tears them apart. Cut upright subjects into layers, fill behind them, and keep 2.5D moves small enough that the fill is barely seen.
-- **Labels that scroll away**: a label on a moving table leaves the frame before it is read; hold the camera, or fix the caption on screen.
-- **Vintage creep**: no sepia, no halftone, no paper-ageing overlay. The age is in the objects, not the grade.
+- Fake ageing: coffee rings, burnt edges and heavy sepia on everything read as a theme-park prop.
+- Moving the records around to fill time; the camera moves, the evidence stays.
+- Claims with no visible source line.
+- Loupe magnification above 3x, which turns paper fibre to mush.
+- Neon or saturated accents on archival material.
 
-## 10. Engine
+## 11. Building it
 
-- `demo/film.js`: `IT` (objects: centre, rotation, scale), `toW()` / `toT()` (texture ↔ world), `CAM` keys and `w2s()`, `dive()` (loupe point, land/lift times, lens interior as tracks), `shot(t)`, `int2s()` (photograph → screen for marks), the shader (`lightTable`, `paper`, `negative`, `parallax`, rim and skirt), the overlay (`annot`, `measure`, `compare`, `indexPanel`).
-- `demo/tools/prep.py`: emulsion masks from scans, difference matting of a subject against a smooth sky, ground-only cuts, push-pull fill.
-- Minimal example, not in the demo: put one 35 mm slide (`IT.slide = {c, r, k, size}`), a loupe landing with `dive(toW(IT.slide, p), t0, t1, keysS, keysC)`, and light one line with `band()`.
-- **Extra packages and packs**: none beyond `setup.sh deps voice music` (numpy, scipy, Pillow, soxr are in the core tier). A score in this palette needs sample libraries: `sh tools/fetch.sh instruments salamander` (piano), `vsco2ce` (strings), `vcsl` (glass, bowed vibraphone). Anything else a film needs goes into a private venv or `node_modules` in the project folder, never into `$LIB/.venv`.
+- three.js, orthographic-leaning perspective camera (fov 20-28) above a plane; each record a thin box with a
+  canvas texture (type set in canvas, then noise and shadow applied).
+- The loupe is a second render target sampled through a circular mask with barrel distortion in a fragment shader.
+- The develop effect is a shader mixing negative and positive textures by a radial distance field from the lens centre.
+- A photograph space is a separate scene of 3-4 parallax planes rendered into the lens target.
+- Assets: the user's own scans are best; otherwise draw invented documents in canvas. Paper textures from
+  ambientCG (CC0).
 
-## 11. Variation space
+## 12. Range
 
-The agent decides the objects, their order, the story, which native moves to spend and where, the camera path, the subject of the photograph space, and the signal colour.
-
-- **Three structures**: a company's founding told as five objects in date order, each dive revealing one person; a single photograph explored in three dives (the place, the people, the date on the back); a before/after pair of plans and photographs of one building.
-- **Three openings**: the table switching on in the dark; a loupe already on a plate, rising to reveal the table; a hand-written date on an envelope filling the frame.
-- **Three endings**: the index of everything on the table; the last photograph held in depth with one line of text; the light table switching off, leaving one object glowing.
-
----
-
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/archive-lighttable/DEMO.md). Read it after your treatment exists.
-
-
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `AMBIENCE` — search word "ambience"
-- `UI/CLICK` — search word "clicks"
-- `FOLEY/PAPER` — search word "paper"
-- `FOLEY/MECHANICAL` — search word "metal"
-
-**Motion profile**: camera rig `editorial` (kit `motion/motion_pro.js` `RIGS`); instrument sweeps, slide between readings; typical move 10–16 frames; default curve `softLand`, never linear; text reveal `wipe` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: restrained: felt piano, a few strings, glass for seeing. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead piano (GM 0), pad cellos (GM 42), pulse vibraphone (GM 11), sparkle glass (GM 92). Drums: none: the comping instruments keep time. Groove reference `drone-sparse`; never drum_kit. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: A (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- Brand history: the first order book, the first workshop photograph, the patent drawing.
+- Museum guides: one object, its label, its story.
+- Family stories: letters and prints from a single drawer.
+- Science history: lab notebooks and plate photographs.
+- Product lineage: every model's spec sheet laid out and indexed.

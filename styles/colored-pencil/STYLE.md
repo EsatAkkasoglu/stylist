@@ -1,138 +1,116 @@
-<!-- Stylist edition of lemo-opuscar `colored-pencil` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Colored-Pencil Science Illustration — Style Prompt
+# Colored-Pencil Science Illustration
 
-> A real 3D cutaway world (ground, soil horizons, stones, buried structures, living things) redrawn every frame as a colored-pencil plate on toothed paper: four layers of pencil, a wobbling graphite contour, labels pencilled on cream paper tags. The camera can sink below the ground, and the drawing can be *drawn in* while you watch: horizons coloured in stroke by stroke, growing things drawn out from their base, fine lines spreading white over dark soil.
-> References (grammar only): natural-history picture books and textbook cutaways (soil profiles, root systems, burrows), colored-pencil illustration on cold-press paper, the multiplane camera of hand-drawn animation. Copy none of their plates, characters, layouts or typefaces.
+> A patient hand-drawn cutaway in coloured pencil on cream paper, where the hidden part of the world is drawn in
+> stroke by stroke while you watch.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-- **The whole frame is one pencil drawing.** Sky, ground, soil, what lives in it and type are all pencil on the same paper; there is no "3D scene with a drawing in it". The sky is a loose blue wash with the clouds left as paper.
-- **The cutaway is the signature composition.** Above the ground line, landscape; below it, the cut face of the soil, where the hidden things live (stones, burrows, seeds, pipes).
-- **It is a real 3D world.** The camera can crane, push and truck through it, and things at different depths move at different speeds (multiplane parallax: the cut face slides over the far landscape).
-- **Drawing is an event.** Every surface has a moment it is drawn; after that its four pencil layers arrive one after another, stroke by stroke.
-- **Restraint.** One idea per shot, one visual focus, few labels. A science plate earns its clarity by leaving things out.
+The plate from a well-loved natural-history book, coming alive. The subject is always something hidden: under the
+soil, inside a seed, below the ice. The feeling is quiet curiosity, the sense that someone careful is showing you
+how a thing really is. Drawing is the motion: things are revealed by being drawn, not by moving.
 
-Not Watercolor (no washes, blooms or wet edges: every tone is built from strokes), not Urban Sketch (no ink line plus wash; the line is graphite and coloured pencil), not Crayon Picture Book (fine, controlled hatching, not waxy scribbles), not Isometric People Scene (perspective camera, a real cut face, depth).
+It is not watercolour (no wet blooms, no bleeding edges) and not a crayon kids' book (no waxy fills, no naive
+proportions). Proportions are accurate; the hand is skilled and restrained.
 
-## 2. Materials & rendering
+## 2. Materials and rendering
 
-- **Paper**: warm off-white with a tooth (fine grain, laid fibres, soft cockling). Pencil only lands on the raised tooth, which is where the colored-pencil grain comes from. The base mottling of blank paper is fixed to the screen.
-- **Four pencil layers**, in this order, over every surface:
-  1. **L0, side of the lead**: a soft broad fill in the local colour, tooth-limited.
-  2. **L1, local colour hatching**: patches of short parallel strokes, each patch slightly re-angled; strokes follow the object (along stems, cables, trunks and blades; around stones and leaf clumps; a fixed diagonal for soil).
-  3. **L2, cool cross-hatching**: in the shadows only, a darker and cooler version of the local colour, at another angle.
-  4. **L3, accents**: deepest darks in sepia or indigo, a third angle.
-- **Contour**: a graphite line from breaks in object id, depth and normal; the nearer surface owns the line; distant lines fade (aerial perspective).
-- **Labels**: cream paper tags with a pencilled edge; the writing is graphite, written along the glyph skeletons stroke by stroke (never wiped on). Overlay marks share the paper tooth.
-- **Pipeline (reference)**: three.js renders G-buffers (albedo + id, light + depth + normal, hatch direction, anchor coordinates + reveal time) at 2× and a post shader redraws them as pencil, then a 2× box downsample. See `demo/main.js`.
+- Paper: cream stock with visible tooth. A tileable grain texture (256 px noise, slight vertical fibre) used twice:
+  as a multiply overlay and as a mask that leaves white specks in every pigment area.
+- Pigment is built in four layers per surface: a light base wash, a mid-tone hatch at 30-45 degrees, a dark
+  cross-hatch only in shadow, and a final burnished highlight where colour is pressed smooth.
+- Hatching: strokes 1-2.5 px wide, 8-20 px long, slight taper at both ends, 70-90 % opacity, laid in coordinates
+  anchored to the surface so they never swim when the camera moves.
+- Contour: graphite-coloured line 1.5-2.5 px, slightly broken, with a 1 px wobble that boils every 2 frames over
+  3 drawings. Only the contour boils.
+- White pencil for structure over dark areas (roots, hyphae, nerves): 1 px light lines on top of soil.
+- Depth by finish: the subject is fully rendered; background keeps one wash and a faint line. No optical blur.
 
-## 3. Colour logic
+## 3. Colour
 
-| Role | Colour |
+| Role | Hex |
 |---|---|
-| Paper (every blank area) | `#F8F4EA` |
-| Grass and foliage | `#8DAA45` / `#5E8A3A` |
-| Sky pencil | `#B3D4E6` |
-| Soil: litter / topsoil / subsoil / weathered | `#4D3018` / `#66402A` / `#BD763B` / `#B38C5C` |
-| Main buried structure (light) | `#DCB990` |
-| Fine lines, highlights (white pencil) | `#FCFAF0` |
-| Contour and writing (sepia graphite) | `#33241C` |
+| Paper | `#F4EEDF` |
+| Graphite line | `#4A4640` |
+| Leaf and moss green | `#6E8B4E` |
+| Water and ice blue | `#8DB6C9` |
+| Deep water | `#3F6E86` |
+| Soil ochre | `#A8783F` |
+| Accent (the subject: a frog, a seed, a cell) | `#D0643A` |
+| White pencil | `#F8F5EE` |
 
-- Warm, restrained, paper-led. Bedrock is blue-grey, never large areas of black.
-- **Accents carry meaning**, at most three in a film, each always meaning the same thing (say amber for warmth, cobalt for groundwater, red for one burrowing animal).
-- **White pencil over dark** is how fine lines, highlights and anything delicate read on soil.
+Rules: colours are always slightly desaturated and grainy, never flat digital fills. The accent colour belongs to
+one subject per film. Paper is allowed to show through everywhere, even in darks.
 
-## 4. Type & subtitles
+## 4. Type and on-screen text
 
-- One OFL handwriting face with a pencil feel (the demo uses LXGW WenKai, whose Latin comes from Klee One). English leads; one short Chinese line may follow.
-- Labels in capitals on paper tags, at most one per shot; the Chinese at about 1.05× the English size, slightly lighter. A short pencil leader with a pale paper halo under it so it never reads as another line of the drawing.
-- Titles are written in pencil on the sky, stroke by stroke, with a hand-drawn underline.
-- Subtitles (when spoken): a cream paper slip, bottom left; Chinese over English, each one line; wiped on quickly (they are read, not drawn). Keep the subject out of that corner.
+- One OFL hand-lettered face: Patrick Hand for labels, Kalam Light for small notes.
+- Labels in capitals on small paper tags, max one per shot, with a pencil leader line and a pale paper halo so the
+  leader is not read as part of the drawing.
+- Titles are written in pencil across the sky stroke by stroke (path reveal, 2-3 s) with a hand underline.
+- Subtitles: a cream paper slip bottom-left, Patrick Hand 38 px, graphite ink, wiped on in 6 frames, one line.
 
-## 5. Motion quality
+## 5. Motion
 
-- **Strokes stick to what they draw.** Hatching, the tooth inside the pigment and the contour wobble are computed in anchor coordinates: each surface point projected through a fixed reference camera. Inside a shot group the camera only **translates** (crane, truck, push), so the anchor is exact and nothing swims under a fixed pattern.
-- **Only the contour boils**: a new drawing every 2 frames, 3 drawings cycled, about 1 px. Hatching and colour fields do not boil.
-- **Things that move do so on twos** (12 drawings a second: grass in the wind); the camera moves on ones.
-- **Drawn in, not faded in**: a sweep colours a horizon left to right with a ragged front; growing things (stems, vines, cables) appear from their base outward, already carrying their base colour, and finish their hatching within a few frames; tips grow pointed.
-- Particles (grains carried along a structure) are small 3D objects drawn by the same pencil, never glowing dots.
+- Camera moves on ones at 24 fps; drawn things move on twos (grass, a swimming frog's legs).
+- Things are drawn in, not faded in: a horizon colours left to right with a ragged front; stems grow from the base
+  outward with their colour already on; hatching completes within 6-10 frames behind the growth front.
+- Eases are soft landings (softLand): long ease-out, no overshoot. Moves of 14-24 frames.
+- Holds of 1.5-3 s on a finished plate; the boil keeps it alive.
+- Never moves: the paper texture, finished hatching, the far background.
 
-## 6. Camera grammar
+## 6. Camera
 
-- **Sink**: a vertical crane from the landscape into the cut face; the soil rises over the far view.
-- **The magnifier**: a pencil circle drawn around a detail; inside it, the magnified view is drawn from blank paper outward from the centre; the circle grows to fill the frame. The reverse (the circle shrinking to a point in a wider view, then erased) returns. This is how the style changes scale, and it re-anchors the strokes at the new scale.
-- **Focus is how fully something is drawn.** No optical blur: the subject gets all four layers and a firm line; what is behind keeps one light wash and a faint line. A focus pull moves "fully drawn" from one thing to another.
-- **Inside the magnifier, draw only what the shot is about**; illustrators leave things out.
-- **Follow**: a truck alongside a moving particle, which sits left of centre with space ahead.
-- The orientation stays fixed inside a shot group; to turn, change scale or cut through a magnifier.
+- Sink: a vertical crane from the landscape down into the cut face, the ground line rising past the frame.
+- The magnifier: a pencil circle drawn around a detail; inside it the close-up is drawn from blank paper outward;
+  the circle grows to fill the frame. Reverse to return.
+- Follow: a slow truck beside a travelling particle, kept left of centre with room ahead.
+- Focus pull by drawing: the fully-rendered state passes from one object to another.
+- Orientation never rotates inside a shot group; to turn, change scale through a magnifier.
 
-## 7. Sound palette
+## 7. Music
 
-- Pencil foley driven by what is being drawn: graphite writing (high, fine), waxy colour pencil hatching back and forth (lower, panned with the sweep), long soft strokes for long growing forms, a dry crackle for spreading fine lines, a light tap for a paper tag, a wooden "tock" for the magnifier.
-- Ambience follows the camera: wind and distant birds above ground, closed down by a low-pass as the camera sinks, a quiet low earth tone below.
-- Score in acoustic, intimate colours (nylon guitar, flute, clarinet, pizzicato bass, harp, bowed vibraphone, marimba and kalimba); leave 400 Hz–2.5 kHz light for a narrator.
+Narrated; the score is an intimate acoustic bed. Nylon guitar fingerpicked arpeggios as the pad, flute lead in
+short phrases between sentences, clarinet counter-line in the low register, kalimba sparkles when something is
+revealed, pizzicato contrabass on roots. 78 bpm, G major moving to E minor for the underground, back to G at the
+final plate. No drums. Silence for the first 2 seconds (only pencil sound) and under the most important sentence.
 
-## 8. Native moves
+## 8. Sound
 
-1. **The blank half**: a finished landscape whose underground is still blank paper, waiting to be drawn.
-2. **The horizon sweep**: soil coloured in left to right as the camera sinks, the four layers arriving in order.
-3. **Growth drawn outward** from its base, tips first.
-4. **White over dark**: fine lines spreading across soil in white pencil, bridging structures.
-5. **The magnifier** in and out (a pencilled circle as a transition and a change of scale).
-6. **Focus by drawing**: wash ↔ fully drawn.
-7. **A grain on a thread**: a coloured particle travelling along a structure, the camera following.
-8. **The plate**: the final wide cutaway, everything drawn, the title pencilled in the sky.
+Pencil on paper is the signature: soft graphite scratches synced to stroke bursts, a sharper scratch for contour,
+a light rub for burnishing. A quiet outdoor ambience (distant birds or wind) at -30 LUFS. Pencil sits 10 dB under
+the voice and never fights it.
 
-Our demo opens on *the blank half* and the sink below the horizon, uses *the magnifier* (in, then out again) as its turn and ends on *the plate*. A new film opens and ends another way: already inside the magnifier, pulling back out to the landscape; *a grain on a thread* followed from the first frame; nested magnifiers down to a microscope inset; or an ending held close on one detail as *focus by drawing* passes to it.
+## 9. Signature moves
 
-## 9. Pitfalls of the medium
+- The blank half: a finished landscape whose underground is still empty paper, waiting.
+- The horizon sweep: soil or water coloured in left to right as the camera sinks, layer by layer.
+- Growth drawn outward from its base, tips pointed, hatching following behind.
+- White over dark: fine light lines spreading through soil to show hidden networks.
+- The final plate: the full cutaway, everything rendered, the title pencilled in the sky.
 
-- Hatching fixed to the screen while things slide under it ("through glass"), or re-randomised every frame (the whole screen flickers).
-- Rotating the camera inside a shot group: the anchored strokes stretch. Turn by changing scale or cutting.
-- Square noise cells as soil grit; grains must be round.
-- Blank paper left "waiting" for more than about a second, with no drawing front moving: it reads as a bug.
-- Growing tips that start as white sticks on dark soil: grow them already coloured.
-- Too many labels, rulers and arrows: the plate turns into a worksheet. One label per shot.
-- 3D-render tells: translucency, glow, bloom, depth-of-field blur, drop shadows on type.
-- Lines thinner than about 1.5 px in a wide shot shimmer: thicken them for wide views, keep the finest for close-ups.
+## 10. Pitfalls
 
-## 10. Engine
+- Hatching that slides over moving surfaces (screen-space texture) reads as a cheap filter.
+- Flat fills or perfect vector lines destroy the hand.
+- Boiling everything makes it look like a jittery effect; only the contour boils.
+- Blur for depth; depth is how finished something is.
+- Too much in one magnifier; draw only what the sentence is about.
 
-- three.js (from the library's `node_modules`), one scene, a perspective camera with fixed orientation; four G-buffer passes at 2×, one pencil post pass per view, a composite pass (magnifier, overlays), a 2× downsample.
-- Reveal: a per-vertex time (`arev`) or a per-material sweep; the post pass gates each of the four layers by time since reveal, with every stroke given its own turn.
-- Overlays: 2D canvases for paper (tags, slips), graphite (writing, lines) and coloured pencil (dashed paths), composited with the same tooth.
-- `render(t)` depends on `t` only; about 60–130 ms a frame at 1080p on Apple silicon.
+## 11. Building it
 
-## 11. Variation space
+2D canvas. Each object is a set of closed paths with layer data (base, hatch angle, shadow mask). A stroke
+generator scatters tapered strokes inside each path in object coordinates, seeded per object, and reveals them by a
+growth parameter. The grain mask is applied last. Reveals are driven by a per-object `drawProgress` timeline.
 
-- **Subjects**: any cutaway or cross-section: soil horizons, burrows, caves and aquifers, riverbeds, seeds germinating, a stem or organ in section, pipes and foundations under a street.
-- **Paper**: warm white, cream, a cool grey; tooth coarse or fine.
-- **Palette**: autumn (oranges in the foliage), winter (bare branches, frozen topsoil), night (indigo sky pencil, the same paper).
-- **Scale journeys**: landscape → plate → microscope inset → back, nested magnifiers.
-- **Labels**: picture-book handwriting, or neat small capitals for a museum tone.
+Demo film, "Under the Ice" (35 s, narrated): a frozen pond in winter, drawn as a landscape with the water below
+still blank; the camera sinks through the ice line as the water is coloured in; a magnifier opens on the mud where a
+sleeping frog is drawn, its skin breathing oxygen from the cold water; white-pencil bubbles rise to the ice; pull
+back to the full plate with "Winter, below" pencilled in the sky.
 
----
+## 12. Range
 
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/colored-pencil/DEMO.md). Read it after your treatment exists.
-
-
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `FOLEY/PAPER` — search word "pencil"
-- `AMBIENCE` — search word "ambience"
-
-**Motion profile**: camera rig `calm` (kit `motion/motion_pro.js` `RIGS`); slow drift, push-through with a focus pull; typical move 14–24 frames; default curve `softLand`, never linear; text reveal `focus` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: acoustic, intimate: nylon guitar, flute, clarinet, kalimba. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead flute (GM 73), counter clarinet (GM 71), pad pluck:nylon_guitar (GM 24), bass contrabass_pizz (GM 32), sparkle kalimba (GM 108). Drums: none: the comping instruments keep time. Groove reference `folk-acoustic`. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: none (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- Natural science: roots, burrows, seeds, cells, tide pools.
+- Picture-book explainers for children's museums.
+- How old crafts work inside: a well, a kiln, a beehive.
+- Gentle health explainers: inside the ear, how a cut heals.
+- Field-guide style species portraits for nature reserves.

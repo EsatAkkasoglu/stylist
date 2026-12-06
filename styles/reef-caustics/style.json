@@ -1,0 +1,74 @@
+{
+  "slug": "reef-caustics",
+  "name": "Reef Caustics",
+  "category": "Instruments & Evidence",
+  "pitch": "Sunlight ripples over a reef as one parrotfish grinds coral into the white sand of a beach.",
+  "uses": [
+    "Nature documentaries",
+    "Ocean science lessons",
+    "Eco-tourism",
+    "Marine charity appeals"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "film": {
+    "title": "The Beach Was a Reef",
+    "logline": "A dive camera descends through vanishing reds and oranges to a parrotfish crunching coral, follows its sand ashore in a time-lapse, and surfaces on the beach it built."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "AMBIENCE",
+        "query": "underwater"
+      },
+      {
+        "role": "MISC",
+        "query": "bubbles"
+      },
+      {
+        "role": "FOLEY/MECHANICAL",
+        "query": "crunch"
+      },
+      {
+        "role": "DESIGNED/CHIME",
+        "query": "soft chime"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "waves"
+      }
+    ],
+    "motion": {
+      "cuts": "one continuous dive, one time-lapse cut",
+      "rig": "calm",
+      "move_frames": [
+        14,
+        22
+      ],
+      "ease": "softLand",
+      "reveal": "rise",
+      "mblur": true
+    },
+    "three_d": "B",
+    "score": {
+      "genre": "ambient-wonder",
+      "band": {
+        "lead": "marimba",
+        "counter": "clarinet",
+        "pad": "violas",
+        "pulse": "vibraphone",
+        "bass": "contrabass",
+        "sparkle": "glockenspiel"
+      },
+      "space": "vintage-hall",
+      "key": "Eb",
+      "mode": "major"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: clarinet played in its low register as a stand-in for bass clarinet; strings swell as the camera descends. About 70 BPM."
+  }
+}

@@ -1,131 +1,112 @@
-<!-- Stylist edition of lemo-opuscar `silent-film` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# 1920s Silent Film — Style Prompt
+# 1920s Silent Film
 
-> An engraved-illustration silent film projected in a picture house: ink line and silver wash, a 4:3 print that flickers and weaves between velvet curtains, intertitles instead of voices, and a cinema pianist who plays every beat.
-> References (grammar only): **Buster Keaton**, *The General* (1926) and *Sherlock Jr.* (1924) — the whole gag in one locked-off wide shot, a deadpan face, a body that does the acting; **Harold Lloyd**, *Safety Last!* (1923) — the near-miss; **Georges Méliès** — the iris and the trick shot; **The Artist** (2011) — how few intertitles a modern audience needs; **1920s photoplay piano cue sheets** — music by mood section, the piano doing the sound effects. Never use the Tramp look (bowler, toothbrush moustache, cane), any real film's gags, or any published melody.
+> A flickering, hand-cranked black-and-white comedy plays out in deadpan poses and ornate title cards, an upright piano catching every pratfall.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-A one-reel film as it would look *projected*:
-- **A 4:3 print in a gate between theatre curtains**; the sides of the 16:9 frame are the picture house.
-- **An ink drawing with washed greys and hatching**, printed on silver stock that flickers, weaves, scratches and burns at the edges.
-- **Nobody speaks.** Beats are told by **action in wide shots** and by **intertitle cards**.
-- **The only sound is a cinema instrument** (piano, organ) and the projector in the booth.
+A short comedy as it might have been projected a century ago: orthochromatic black and white, flicker, gate weave,
+dust and scratches, actors who tell everything with their bodies, painted title cards with ornate borders, and a
+lone upright piano that plays along with every event. The joke is in cause and effect, seen whole in a wide frame.
+The feeling is affectionate delight.
 
-Not a noir (no hard shadows as mood, no voice-over), not a sepia photo filter on modern animation (the drawing itself is engraved and inked), not a Chaplin pastiche.
+It is not a sepia "vintage filter" on modern footage (motion must be hand-cranked and staged for the frame) and not
+a horror-film found-tape look (the damage is gentle and the mood is light).
 
-## 2. Materials & rendering
+## 2. Materials and rendering
 
-- **Tonal painting + Redraw.** Scenes are painted in grey values only (print densities roughly: ink 0.07, dark cloth 0.15–0.3, mid wood 0.45–0.6, skin 0.8, white linen 0.9–0.95), with soft light gradients and a thin separation line. A **Redraw** pass (WebGL2) inks the whole frame: difference-of-Gaussians contours on the dark side of every edge, luminance posterised into ~5 soft wash steps, and 45° hatching (then crossed) in the darks, re-drawn every two frames like hand-redrawn animation. Real video frames can go through the same pass so footage and drawing share one hand.
-- **Print pass**: silver tone with a sepia amount between ~0.1 and ~0.36, print black ~0.055 and white ~0.93, S-curve, halation on highlights, uneven density, flicker, gate weave with occasional perforation jumps, broken vertical scratches (white = scraped emulsion, dark = dirt on the negative), brown burn creeping from the edges, vignette, two-octave silver grain; then dust, a hair in the gate, a rare blotch.
-- **Frame**: 1440×1080 in the centre of 1920×1080, a rounded aperture with a soft dark rim; velvet drapes at the sides lit by the screen's spill and by footlights. Curtains can part and close.
-- **Figures**: realistic proportions (7.5-head adults, ~5-head children) on a 2.5D rig (joints solved in 3D, projected with a yaw), silent-era make-up (pale skin, dark lids and lips); identity by silhouette marks (a hat, a garment, a tool).
+- Characters and sets as 2D cut-out or simple 3D figures rendered in greyscale, then given an ink pass: hard
+  shadows, limited mid-greys, slightly crushed whites in highlights (orthochromatic: reds go dark, blues go pale).
+- Print damage on every output frame: global flicker (brightness +/- 4 %, random per frame), gate weave (x and y
+  offset up to 1.5 px, smooth noise at 0.8 Hz plus jitter), grain (sigma 0.04), a few dust specks (1-4 px), a
+  vertical scratch that persists for 10-40 frames.
+- Vignette: strong, oval, 35 % at corners, softly breathing with the flicker.
+- Frame: 4:3 within 16:9, black pillars; optional rounded gate corners.
+- Iris: a circular matte with a soft 4 px edge, opening or closing over 0.6-1.0 s.
 
-## 3. Colour logic
+## 3. Colour
 
-- **Monochrome silver**, tinted only by the print: colder and harsher (more damage, less sepia) when things go wrong, warmer and cleaner when the film turns tender. Tint and damage are mood controls, set per section.
-- Values carry everything: dark clothes against pale walls, pale faces against dark interiors; check every shot as a thumbnail.
-- **One colour, at most**: an element drawn into a separate colour mask keeps its hue through the print (still getting grain, flicker, vignette). Use it for the single thing the film is about, or not at all.
-- Period tinting of whole scenes (amber for day interiors, blue for night, rose for romance) is a valid alternative to sepia; one tint per section.
+| Role | Hex |
+|---|---|
+| Silver white | `#E8E4DA` |
+| Light grey | `#B9B4A8` |
+| Mid grey | `#8C877C` |
+| Deep black | `#121110` |
+| Day tint (optional, whole shot) | `#B89B72` |
+| Night tint (optional, whole shot) | `#5D7391` |
 
-## 4. Type & subtitles
+Rules: the picture is monochrome; a tint, if used, colours a whole shot to mark day or night, never parts of it.
+Title cards are white or cream lettering on black.
 
-- **The intertitles are the subtitles**; the `.srt` lists their text. A card holds 2.5–3.75 s (≥ max(1.8 s, reading time + 0.6 s)).
-- A black painted card with a deco border whose ornament follows the emotion: one heavy rule for a shout (the text shakes), a double rule with stepped corners and fans for narration, vines and small flowers for tenderness.
-- Period faces (OFL): a small-caps display serif (e.g. Playfair Display SC) for titles and shouts, an italic old-style serif (e.g. Old Standard TT Italic) for narration and dialogue.
-- A few words per card; three to five cards in a short film. A card never explains what the picture already shows.
+## 4. Type and on-screen text
 
-## 5. Motion quality
+- Intertitles are the subtitles: a black painted card with a deco border whose ornament follows the emotion (one
+  heavy rule for a shout, a double rule with stepped corners and fans for narration, vines for tenderness).
+- Faces: Playfair Display SC (OFL) for titles and shouts, Old Standard TT Italic (OFL) for narration and dialogue.
+- A few words per card, three to five cards per short film, each held 2.5-3.75 s; a card never explains what the
+  picture already shows. A shout's text shakes 2 px.
+- Cards get the same flicker, grain and weave as the picture.
 
-- **Hand-cranked sampling**: character and camera motion sampled at 16 fps (18 or more to undercrank a fast scene); flicker, weave, grain and scratches change every output frame (24 fps). That mix makes it look projected rather than merely low-frame-rate.
-- **Speed is an emotion**: undercrank chases and panic (faster motion, faster flicker); return to 16 fps and a calmer print for tender scenes.
-- **Deadpan performance**: the face barely changes; the body acts (crouch before effort, held poses, the two-frame snap of a double take, hands on knees). Objects act too (a wobble before a fall, a ritardando to rest).
-- **Keyframed, eased poses**; only deliberate gags snap.
+## 5. Motion
 
-## 6. Camera grammar
+- Hand-cranked sampling: character and camera motion sampled at 16 fps (18 or more to undercrank a fast scene);
+  flicker, weave and grain change every 24 fps output frame. That mix reads as projected film.
+- Speed is emotion: undercrank chases and panic; return to 16 fps and a calmer print for tender moments.
+- Deadpan performance: the face barely changes; the body acts (crouch before effort, held poses, a two-frame
+  double take, hands on knees). Objects act too: a wobble before a fall, a slowing to rest.
+- Poses are keyframed and eased; only deliberate gags snap.
 
-A vocabulary, not a route. The period camera is heavy: most shots are locked. Opening and ending come from the topic.
+## 6. Camera
 
-| Move | What it expresses | Can serve |
-|---|---|---|
-| Locked-off extreme wide | cause and effect seen whole; the wait is the joke | a mechanical gag; a crowd; an elaborate process |
-| Locked full shot | the premise in one frame | a character's routine; a confrontation |
-| Tracking shot with foreground passing | pursuit; momentum | a chase; a race; a delivery against the clock |
-| Iris in / out | attention on one thing; a beginning or end of a thought | an object; a face; a memory |
-| Half-open iris, held | a character sharing a look with the audience | a wink; a secret; complicity |
-| Slow motivated push-in | tenderness; realisation | a kneel; a letter read; a decision |
-| Masked shot (keyhole, binoculars) | point of view; spying | a detective; curiosity; romance |
-| Split screen / double exposure | trickery; dream; two places at once | a phone call; a ghost; a daydream |
+- Locked-off extreme wide: cause and effect seen whole; the wait is the joke.
+- Locked full shot: the premise in one frame.
+- Tracking shot with foreground passing: pursuit, momentum.
+- Iris in or out: a beginning or end of a thought.
+- Half-open iris, held: a character glancing at the audience.
+- Masked point of view (keyhole, binoculars): spying.
+- Transitions: iris, fade to black, straight cuts; no dissolves within a scene, no modern whip pans.
 
-Framing: wide and medium shots; big close-ups of rigged faces look like mannequins, so keep any close-up small or inside an iris. Transitions: iris, fade to black, straight cuts, the curtain. No dissolves between shots of the same scene, no modern whip pans.
+## 7. Music
 
-## 7. Sound palette
+Music-led: one upright piano plays the whole film, like an accompanist in a small cinema. Hot-jazz flavoured at 120
+BPM: a stride left hand (bass note on one and three, chord on two and four), a right hand that shadows every bit of
+action (a run up a ladder is a rising scale, a fall is a glissando down, a near miss is a held tremolo). Sections
+change with the mood: bright C major for the premise, a minor-key agitato for the chase, a slow waltz for a tender
+glance, and a final cadence with a cheeky last chord on the punchline. The piano is slightly out of tune (honky-tonk
+detune of a few cents) and recorded with a dull, roomy tone.
 
-- **The instrument is the sound design**, as in a picture house: an upright piano (optionally a reed organ, theatre organ, violin or small ensemble) plays every event. Mickey-mousing vocabulary (options): chromatic creep in the bass (sneaking), grace note (a wink), forearm cluster (a crash), swelling diminished tremolo (a wait), low rumbling tremolo (a storm, a machine), "plink … plonk" (emptiness), diminished sforzando (a shock), rolled chord (a door, a reveal), descending glissando (a fall), low "boing" (a bounce), nervous trill (hesitation), minor second (something breaking).
-- **Photoplay idiom**: stride left hand, music by mood section in the manner of cue sheets (Hurry, Misterioso, Agitato, Tenderly, Maestoso), a theme that returns changed. Original music only.
-- **No foley, no voice.** **The projector is the ambience**: lamp click, motor spin-up, claw-and-motor purr, film flapping on the take-up reel.
-- **Silence**: the music stops and the projector alone remains; it frames a held moment.
-- **Mix**: tame piano hammer transients with light compression before loudness normalisation (−14 LUFS). Grain goes in the picture (mux grain 1).
+## 8. Sound
 
-## 8. Native moves
+- No dialogue and almost no foley; the piano does the work.
+- Projector ambience at -40 dB: a soft, steady clatter of the mechanism, a click at each reel change.
+- One designed swell (a rising tremolo) may lead into the big gag; nothing else.
 
-A menu: use the ones your story needs.
+## 9. Signature moves
 
-- **The chain in one take.** A triggers B, B leaves the frame, the audience waits, B returns and hits C. *Fits content like:* a supply chain gone wrong; how a rumour spreads; a Rube Goldberg invention.
-- **The near-miss.** A hand closes exactly where the object was a frame ago. *Fits content like:* catching a bus; a startup missing a deal; a goalkeeper.
-- **The intertitle twist.** A card reframes the next shot in a few words. *Fits content like:* "Meanwhile, in the lab…"; "The machine had other ideas."; a statistic as a punchline.
-- **Undercranked chaos.** Speed and damage rise together. *Fits content like:* rush hour; a kitchen at dinner service; a stock crash.
-- **Iris on the look.** An iris stops half-way so a character can glance at the audience. *Fits content like:* a product winking; a cat that knows; a scientist's secret.
-- **Redrawn footage.** Real video pushed through the ink pass becomes a period drawing. *Fits content like:* a company's archive; a family film; a sports clip.
-- **The echo gesture.** A gesture from the start repeated by someone else with a new meaning. *Fits content like:* a teacher and a pupil; a handover; a tradition.
+- The chain in one take: A triggers B, B leaves the frame, the audience waits, B returns and hits C.
+- The near miss: a hand closes exactly where the object was a frame earlier.
+- The intertitle twist: a card reframes the next shot in a few words.
+- Undercranked chaos: speed and mishap rise together.
+- Iris on the look: an iris stops halfway so a character can glance at the audience.
 
-## 9. Pitfalls of the medium
+## 10. Pitfalls
 
-- **Too much content kills a silent film**: a many-step chain at small figure scale is noise in a thumbnail. One legible chain with a pause in the middle beats three busy ones.
-- **Puppet arms**: apply abduction before flexion, let the shoulder rise and swing forward as the arm goes up, slim the torso's shoulder corner on the raised side, hide the arm's contour where it lies over the torso. Raise arms sideways (or turn the figure) so they don't cross the face.
-- **Pose pops**: drive every figure by eased keyframe lists, never by `if` branches.
-- **Floating props**: hold a prop between the palms at the depth between the arms; tie a rolling object's rotation to distance (angle = distance / radius).
-- Brow angles flip with facing direction: check expressions in a crop at final size.
-- An iris must track its target in film coordinates after any camera zoom.
-- A grab must put the hand exactly where the object is at the beat, or it doesn't read.
-- Closed curtains lit only by a dark screen go pure black: add footlights.
-- Heavy grain makes huge files → re-encode with `-tune grain` at a higher CRF.
+- Smooth 24 fps motion: without the 16 fps sampling the period feel is lost.
+- Heavy damage that hides the gag; flicker and grain should stay gentle.
+- Talking faces or lip movement meant to be read; the body tells the story.
+- Modern camera moves, depth of field, or colour grading.
+- Imitating a famous silent comedian's costume, face or persona; invent the characters.
 
-## 10. Engine
+## 11. Building it
 
-In `demo/engine/`: `ink.js` (tonal forms, ink line, wash, hatch; `drawShape()` draws any path in this style), `redraw.js` (`Redraw`: tonal painting or real footage → ink drawing, WebGL2), `film.js` (`FilmPost` print pass + `damage()`, stackable on any 2D canvas, with an optional colour mask), `cards.js` (intertitles, deco borders, iris, theatre), `figure.js` + `heads.js` (2.5D rig). `demo/timeline.js` is a cue sheet that drives both picture and score. API table and a minimal example (a one-colour shape through the whole pipeline): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/silent-film/DEMO.md) "Engine reference".
+- 2D canvas cut-out puppets (or three.js with a toon greyscale material), animated with keyframes on a 16 fps
+  clock, composited at 24 fps through a film shader (flicker, weave, grain, dust, scratch, vignette, iris).
+- Title cards drawn on canvas: border ornaments as vector paths, text set in the period faces.
+- Piano score written note by note on the same event timeline as the gags.
+- CC0: Freesound CC0 projector loop; ambientCG paper texture for title card grounds.
 
-## 11. Variation space
+## 12. Range
 
-You decide the genre (comedy, melodrama, adventure, newsreel), the characters, the gag or the drama, the cards, the tint plan, the opening and the ending. All far from our demo:
-
-- Structures: **a newsreel** (a sequence of "reports" with headline cards and a narrator card between them); **a melodrama in three reels** (each reel a tint: amber, blue, rose; a villain card, a rescue); **a trick film** (Méliès-style: one stage, a magician, objects appearing and transforming by substitution cuts).
-- Openings: **mid-chase**, the film already running and scratched, no title yet; **a single intertitle question** before any image; **the projectionist's view**: the beam from the booth, then the screen.
-- Endings: **the film breaks** (the print burns through and the lamp shows white); **a final card that addresses the audience** directly; **fade to black on a locked wide** with the piano holding one chord.
-
----
-
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/silent-film/DEMO.md). Read it after your treatment exists.
-
-
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `DESIGNED/RISER` — search word "swelling"
-- `AMBIENCE` — search word "ambience"
-- `UI/CLICK` — search word "click"
-
-**Motion profile**: camera rig `editorial` (kit `motion/motion_pro.js` `RIGS`); slide / whip pan, period grammar; typical move 8–12 frames; default curve `accelExit`, never linear; text reveal `focus` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: an upright piano plays every event: stride left hand, mood sections. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead upright (GM 32), pad upright (GM 32), bass upright (GM 32). Drums: none: the comping instruments keep time. Groove reference `hot-jazz`; 120 BPM. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: none (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- Comedy short: a tiny domestic disaster told in one wide take.
+- Retro brand film: a product saving the day in a slapstick chain reaction.
+- Event opener: a period-style "coming attractions" card for a festival.
+- Silent storytelling for language-free audiences: a lesson told only in action and three cards.

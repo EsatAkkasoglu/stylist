@@ -1,0 +1,63 @@
+{
+  "slug": "event-aftermovie",
+  "name": "Event Aftermovie",
+  "category": "Edit & Documentary",
+  "pitch": "A three-day festival in forty seconds: crowd, light, hands and faces cut exactly on the beat of one track.",
+  "uses": [
+    "Conference and festival recaps",
+    "Wedding parties",
+    "Launch events",
+    "Next-year teasers"
+  ],
+  "format": "music-led",
+  "needs_images": true,
+  "film": {
+    "title": "Fieldlight 2026",
+    "logline": "A dawn time-lapse fills an empty field with stages, the gates open, the drop cuts hands, confetti and a light sweep on four beats, friends hug in slow motion through the breakdown, and the build returns to an end card that reads 'See you in 2027'."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "AMBIENCE",
+        "query": "crowd"
+      },
+      {
+        "role": "IMPACT/HIT",
+        "query": "boom"
+      },
+      {
+        "role": "DESIGNED/RISER",
+        "query": "riser"
+      }
+    ],
+    "motion": {
+      "cuts": "hard cuts on detected downbeats, speed ramps",
+      "rig": "handheld",
+      "move_frames": [
+        4,
+        8
+      ],
+      "ease": "snapSettle",
+      "reveal": "focus",
+      "mblur": true
+    },
+    "three_d": "none",
+    "score": {
+      "genre": "future-pop",
+      "band": {
+        "lead": "piano",
+        "pad": "violins",
+        "bass": "electric_bass",
+        "sparkle": "glockenspiel"
+      },
+      "space": "dry",
+      "drums": "kit"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: house at 124 bpm, four-on-the-floor, F minor piano stabs, breakdown at 0:20 with a filtered lead; the user's licensed track can replace it."
+  }
+}

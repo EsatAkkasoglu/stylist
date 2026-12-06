@@ -1,138 +1,97 @@
-<!-- Stylist edition of lemo-opuscar `swiss-motion` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Swiss Motion Graphics — Style Prompt
+# Swiss Motion Graphics
 
-> International Typographic Style in motion: a modular grid, one typeface, one signal colour, and movement as exact as a printing press.
-> References (grammar only): 1950s–70s Zurich posters (Müller-Brockmann, Hofmann, Gerstner, Crouwel) for the grid, flush-left type, scale contrast and "designing programmes"; modern identity systems in motion (Experimental Jetset, Pentagram) for snaps on the beat. Never copy a specific historical poster's composition (no concentric-circle or fan layouts lifted from Müller-Brockmann), never use Helvetica or Akzidenz font files, never name a real institution on a poster.
+> Bold sans-serif type, a strict grid and a single red block snap into place on the beat, so the message is clear, rhythmic and confident.
 
-## 1. Essence, and what it is not
+## 1. Essence
+The international typographic style, animated: an objective grid, flush-left asymmetric layouts, large grotesque
+type, photographs or flat shapes cropped hard, and lots of white. Motion follows the grid like a metronome.
+The feeling is clarity and confidence, design that respects the viewer's time. It is not corporate flat
+illustration (no characters, no gradients, no rounded friendly icons), and it is not kinetic typography for
+its own sake (words never wobble, bounce or fly in from random angles; they slot into columns).
 
-- **Pure 2D graphic design animated on a grid**: flat paper, black type and bars, a very light grey and **one** saturated signal colour.
-- **Every element snaps to the grid, every move lands on a beat, nothing bounces.**
-- **Rigor with one exception**: the whole frame obeys a system, so the one element that doesn't becomes a character.
-- **Extreme scale contrast**: a giant numeral next to tiny technical notes.
+## 2. Materials and rendering
+- Grid: 12 columns with 24 px gutters at 1920 x 1080 and 96 px outer margins; baseline grid 12 px. 9:16 uses
+  6 columns, 1:1 uses 8. Every edge snaps to a column or baseline.
+- Surfaces: flat colour fields, no texture, no shadows, no gradients. Optionally a faint paper white for print feel.
+- Shapes: rectangles, circles and quarter-circles in solid colour; rules (lines) at 2 px or 8 px only.
+- Images: black-and-white photos (user-supplied, optional) cropped to column widths, high contrast.
+- Diagrams: thick lines, arrows with 45 degree heads, numbers large and set in tabular figures.
+- The grid itself may be shown as hairlines (1 px at 12 percent) at the start and then hidden.
 
-Not a keynote (no gradients, no glow, no device renders), not kinetic typography for a lyric video (words don't fly, spin or bounce), not data visualisation (bars have mass as graphic form, not as charted quantities, unless the grid gives them that meaning), not a Bauhaus pastiche of primary shapes.
-
-## 2. Materials & rendering
-
-- **Frame grid**: 1920×1080, 12 columns, ~96 px side margins, 24 px gutters, 24 px baseline. The frame can act as a **spread**: a left page (the programme: numeral, rule text, notes) and a right page (the artifact).
-- **Artifact grid** derived from the content (Gerstner): what the columns and rows *mean* is a design decision. **Choose module sizes that give the elements mass**; too many thin columns make a layout look like a chart.
-- **Surfaces**: page, paper, ink, signal colour, grid lines in two or three light greys (on page, while building, on paper). No gradients, no shadows, no particles, no grain (mux grain 0).
-- **Bars and blocks** are flat rects; consecutive cells of one unit merge into one bar, overdrawn 1 px at seams (antialiasing shows hairlines, especially when rotated or scaled).
-- **A secondary voice** can be light-grey elements under the black ones: depth without a second colour.
-- **A 2D camera matrix** (centre, scale, rotation) for all moves.
-
-## 3. Colour logic
-
-- **Paper, ink, greys, and one signal colour.** Only one thing carries the signal colour; that makes it the protagonist. It is the only thing allowed to be inexact.
-- Overprint is allowed: black type on the signal colour.
-- The signal colour can be red, orange, ultramarine or green; choose it for the topic, then never add a second.
-- Examples: `#EAE9E5` page, `#FFFFFF` paper, `#111111` ink, signal `#E30613`; or `#F2F0EA` / `#141414` / signal `#FF5A00`; or `#E9ECEF` / `#0B0B0B` / signal `#1F3FFF`.
-
-## 4. Type & subtitles
-
-- **One family for the whole film**, an OFL neo-grotesque (Archivo, Inter, Schibsted Grotesk, Instrument Sans…), several weights. Letter-spacing ~−2 % at ≥ 90 px. Headlines can be lowercase. Load every weight with `document.fonts.load` before drawing.
-- **Flush left, ragged right**; everything on a grid line; big white space is part of the layout. Giant numerals are **optically** flush left (subtract the glyph's left bearing).
-- **Subtitles are part of the layout**, not a bar at the bottom: each line sits at a column start in the current composition (a small grey lead-in + a large bold statement, or a caption like a museum label), each word clip-revealed on its whisper timestamp. Hold ≥ max(1.8 s, speech + 0.6 s); assert it in code.
-- **Caption rows**: small (~19 px) medium-weight notes with a 1 px rule above; technical notes in a corner (module sizes, counts, a bar counter).
-
-## 5. Motion quality
-
-- **Two curves only**: a precise ease `cubic-bezier(.7,0,.2,1)` for snaps; linear for lines being drawn, playheads and the exception. No overshoot, no spring, no bounce.
-- **Durations are note values** at the film's tempo. A snap starts one note value early and **lands on the beat**.
-- **Entrances are wipes or clip-reveals, never fades**: words rise out of a clip rect from below the baseline and leave upward; lines grow along their length; paper appears by a wipe; big numerals climb in eased steps ("one module at a time").
-- **Deletions are knife cuts**: a thin line crosses the element, then the element collapses to its midline.
-- **Ripples are ordered by distance** from their cause, a couple of units per subdivision.
-- **The exception moves differently**: linear, unsnapped, perhaps pausing mid-flight; a coordinate readout beside it can turn from "on grid" to "off grid".
-- Smooth 24 fps, no stepping: digital precision, not hand-made.
-
-## 6. Camera grammar
-
-A vocabulary, not a route. The camera moves only with the precise ease and only on beats. Opening and ending come from the topic.
-
-| Move | What it expresses | Can serve |
+## 3. Colour
+| Role | Hex | Use |
 |---|---|---|
-| Locked spread | cause (left) → effect (right) | a rule applied; a before/after; a comparison |
-| Hard pan by one page or column | the next step in a system | a sequence; a catalogue; a timeline |
-| Rotate 90° and stop | the same thing read another way | a poster as a score; a chart as a map |
-| Pull out to a wall of artifacts | one programme, many outputs | a brand system; a product range; a series |
-| Push into one module | detail; the unit of the system | a pixel; a letter; a single data point |
-| Grid extends past the page | the system is bigger than the artifact | scale; ambition; a break from constraints |
-| Split frame into equal cells | parallel cases | options; variants; team members |
-| Vertical scroll through a column | reading; a list | a manifesto; a spec sheet; a timetable |
+| White | #F5F4F0 | background |
+| Black | #111111 | type, rules |
+| Signal red | #E3241B | the one accent field |
+| Mid grey | #8A8A86 | secondary type, grid lines |
+| Light grey | #D9D8D3 | blocks, alternate ground |
+| Optional blue | #1F4FBF | second accent for a second chapter only |
+Rules: black, white and one accent per scene. The accent covers 5 to 25 percent of the frame. Inverted scenes
+(white on black or on red) are allowed as a beat change.
 
-Framing: everything on the grid; the signal element may sit off-grid only when it is being the exception. Transitions are wipes, knife cuts, camera moves and re-flows; never dissolves.
+## 4. Type and on-screen text
+- One grotesque family: Inter (or Inter Tight for display), weights 400, 500, 700, 800 only. Archivo for a
+  condensed variant.
+- Display sizes: 160 to 320 px, tracking -2 to -4 percent, line height 0.9. Body: 34 to 44 px, line height 1.25.
+- Flush left, ragged right, never centred, never justified. Hanging punctuation.
+- Numbers as heroes: dates, counts and sizes set huge in tabular figures.
+- Subtitles: Inter 500 at 34 px, black on white, left-aligned to column 2 at the bottom, no box.
 
-## 7. Sound palette
+## 5. Motion
+- Every move snaps: 4 to 8 frames with a hard settle (ease snapSettle), on the beat at 120 BPM (one beat is
+  15 frames at 30 fps).
+- Reveal by tracking: type slides along its baseline from behind a mask edge; blocks extend from one edge.
+- Rotations only in 90 degree steps, and they stop dead.
+- Holds of 2 to 4 beats on each composition. No idle wobble.
+- Lists build one row per beat. Counters roll digits on a vertical mask.
+- What never moves: the grid, the margins. Things move along the grid, never off it.
 
-- **Music with a grid of its own**: a steady pulse whose subdivisions give snap durations. Options: motorik / krautrock kit and bass, minimal techno, marimba or vibraphone patterns, a mechanical piano ostinato, a drum machine with a glockenspiel; one instrument added per new rule is a clear build.
-- **Picture and music can share one data file** (a column → pitch, a row → onset), so a graphic can literally be the score.
-- **Techniques (options)**: drop the drums for the one moment of the exception; a near-silent bar before a reveal; thin the band during a reveal so every note is audible.
-- **Foley follows the materials of print**, dry and close, no reverb: letterpress clack, ruling pen "tss", guillotine snick, paper slap and slide, numeral thunk, block snap, felt thump for a landing, rubber stamp, typewriter carriage.
-- **The exception can be the only element that sings** (a sine glide following its position).
-- **Silence**: a hard stop of everything on a downbeat; the next snap reads as an event.
-- **Mix**: voice compressed and ≥ 6 dB above music, music ducked ~10 dB under voice, −14 LUFS.
-- **Voice**: cool, crisp, rule-like sentences; prefer voices with bright consonants.
+## 6. Camera
+- Locked spread: the poster as a composition.
+- Hard pan by exactly one page or one column: the next idea.
+- Rotate 90 degrees and stop: a change of perspective.
+- Pull out to a wall of printed pieces: the body of work.
+- Push into one module: the detail.
+- The grid extends past the page: scale, continuation.
+- Split frame into equal cells: comparison, a series.
+- Vertical scroll through a column: reading.
 
-## 8. Native moves
+## 7. Music
+Promo; a minimal motorik pulse that is itself a grid. 120 BPM, 4/4, major or Mixolydian.
+- Drums: tight kit, straight eighth hi-hats, kick on every beat. Bass: electric bass in steady eighths.
+- Pad: marimba patterns in interlocking 3 against 4. Lead: vibraphone motif of four notes.
+- Sparkle: glockenspiel on the bar line when the accent block lands.
+- Drop drums for 2 bars before the final title, then everything together on the last lockup.
 
-A menu: use the ones your story needs.
+## 8. Sound
+- Mechanical: a soft stapler, a paper cutter, a printing press stroke on big lockups.
+- Paper: a sheet slide when a module enters.
+- Thump: a low muted hit when the red block lands. Typewriter keys for typed-on small text only.
+- Effects tight and short, -20 LUFS, quantised to the beat.
 
-- **The grid means something.** Columns and rows become a quantity (notes, hours, floors, years). *Fits content like:* a building's floors and rooms; a week's timetable; a city's districts.
-- **Snap = beat.** Every arrival is a percussion hit. *Fits content like:* a product's feature list; the steps of a recipe; a countdown.
-- **Programme.** Rules applied one by one to one artifact, then the same programme generating many. *Fits content like:* a brand identity; a typeface family; a set of stamps.
-- **Extreme scale contrast.** A giant element as chapter card beside tiny notes. *Fits content like:* a record statistic; a year; a price.
-- **The exception.** One element breaks the grid, linear and unsnapped. *Fits content like:* an inventor; an outlier in the data; a rebel employee.
-- **Knife cut.** An element deleted by a line. *Fits content like:* budget cuts; editing a text; removing a feature.
-- **Re-flow.** Everything else rearranges around a change, nearest first. *Fits content like:* a team reorganised; traffic after a road closes; a layout adapting to a phone.
+## 9. Signature moves
+1. A giant number snapping into column 1 while the red block slams to the right edge on the same beat.
+2. A 90 degree rotation of the whole layout that turns a line into a column.
+3. A list building row by row exactly on the beat.
+4. The grid hairlines briefly shown, then everything aligned to them.
+5. Split into equal cells, each cell showing one fact, then merging back into one poster.
 
-## 9. Pitfalls of the medium
+## 10. Pitfalls
+- Centred text, many fonts, or decorative fonts.
+- Gradients, drop shadows, glows, 3D extrusions.
+- Easing with long bouncy overshoots; moves must land hard.
+- More than one accent colour in a scene.
+- Elements off the grid by a few pixels; misalignment is visible in this style.
 
-- Too many thin columns look like a chart → fewer, wider modules.
-- A "better" composition that isn't obviously better → one strong diagonal with long/short rhythm, a larger signal element, bleeds, type over colour. Merely tilting is not enough.
-- Rotating and labelling at once reads as noise → rotate, hold, then add labels.
-- Merged bars show seams after rotation → overdraw 1 px.
-- Elements that share the camera matrix leak into other shots → draw them only when on screen.
-- Canvas `letterSpacing` affects `measureText` → measure after setting the font.
-- Onsets that fall between frames flicker → put visual onsets on whole frames.
-- Whisper splits or merges words and pads the first word → align by letters, clamp to 0.
+## 11. Building it
+- 2D canvas or HTML/CSS with a grid helper that converts (column, row) to pixels; all layout through it.
+- A beat clock drives every animation start; moves are keyed in beats, not seconds.
+- Fonts: Inter, Inter Tight and Archivo (OFL), self-hosted. No external images required.
 
-## 10. Engine
-
-In `demo/`: `ease.js` (`cubic-bezier(.7,0,.2,1)`, `snap(t, t_arrive, dur)`, `steps()`, `track()`), `film.js` (layout system, clip-reveal text, knife cuts, bars from a score, rotation reveal, wall of artifacts, caption rows), `main.js` (fonts, whisper word times, `?nosub=1`, `?poster=1`), `score.json` (the shared data file for picture and music), `tools/words.py` and `tools/subs.py` (word timings, asserted subtitle intervals). File list and build steps: [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/swiss-motion/DEMO.md) "Build notes".
-
-## 11. Variation space
-
-You decide the system, what the grid means, the exception (or none), the signal colour, the opening and the ending. All far from our demo:
-
-- Structures: **a timetable** (a 24-row grid of hours fills with the topic's day, one row per beat); **an alphabet** (A to Z, each letter a module of the topic, the grid completing as a specimen sheet); **a comparison** (two systems side by side on a split spread until one element crosses the gutter).
-- Openings: **a single dot** placed on the page, then the grid growing from it; **the finished artifact** that is then dismantled into its rules; **a giant numeral** filling the frame, which turns out to be a detail of a small layout.
-- Endings: **the empty grid** after every element has been cut away; **a single word** flush left in the corner; **the exception leaves the frame** and the system closes over the space it left.
-
----
-
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/swiss-motion/DEMO.md). Read it after your treatment exists.
-
-
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `FOLEY/MECHANICAL` — search word "mechanical"
-- `FOLEY/PAPER` — search word "paper"
-- `IMPACT/HIT` — search word "thump"
-- `UI/CLICK` — search word "typewriter"
-
-**Motion profile**: camera rig `punchy` (kit `motion/motion_pro.js` `RIGS`); snap zoom on the beat; typical move 4–8 frames; default curve `snapSettle`, never linear; text reveal `track` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: a grid of its own: motorik kit and bass, marimba and vibraphone patterns. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead vibraphone (GM 11), pad marimba (GM 12), pulse glockenspiel (GM 9), bass electric_bass (GM 33), sparkle glockenspiel (GM 9). Drums: none: the comping instruments keep time. Groove reference `minimal-pulse`; 120 BPM. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: none (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+## 12. Range
+- Brand identity reveal: the logotype assembled from grid modules.
+- Event ident: date, place and speakers set as a moving poster.
+- Design education: how a grid works, shown by building a page.
+- Annual report: five numbers, five beats.
+- Exhibition trailer: a wall of posters, push into one.

@@ -1,0 +1,69 @@
+{
+  "slug": "enamel-savanna",
+  "name": "Enamel Savanna",
+  "category": "Painting & Illustration",
+  "pitch": "A giraffe, a tortoise and a weaver bird learn to share the last waterhole, painted in glossy enamel with flat bright grounds, patterned skins and animals packed edge to edge.",
+  "uses": [
+    "Kids' lessons",
+    "Environmental education",
+    "Picture-book films"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "film": {
+    "title": "The Last Water",
+    "logline": "In the dry season Tall the giraffe, Slow the tortoise and Quick the weaver bird argue over the last water until Quick sees rain far off, Slow remembers a hidden spring and Tall pulls away the branch that blocks it, ending in glossy rain and the card: Share what you know."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "AMBIENCE",
+        "query": "birds insects"
+      },
+      {
+        "role": "FOLEY/PAPER",
+        "query": "paper slide"
+      },
+      {
+        "role": "DESIGNED/CHIME",
+        "query": "chime"
+      },
+      {
+        "role": "MISC",
+        "query": "water drops"
+      }
+    ],
+    "motion": {
+      "cuts": "hard cut on the bar, painted leaf frame slide",
+      "rig": "calm",
+      "move_frames": [
+        8,
+        12
+      ],
+      "ease": "softLand",
+      "reveal": "rise",
+      "mblur": false
+    },
+    "three_d": "none",
+    "score": {
+      "genre": "folk-acoustic",
+      "band": {
+        "lead": "kalimba",
+        "counter": "balafon",
+        "pad": "ocarina",
+        "bass": "marimba",
+        "sparkle": "mbira"
+      },
+      "space": "small-room",
+      "drums": "hand",
+      "key": "C",
+      "mode": "pentatonic"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: call and response; a wordless children's chorus sung or recorded (ocarina stands in when none); shakers; one motif per animal. About 104 BPM, in 12/8."
+  }
+}

@@ -1,5 +1,5 @@
 // Recorded answers: ?mock=1 works with /mcp unreachable; a live failure falls back to them and says so.
-import { test, expect, openView, expectOnline, expectLive } from "./fixtures";
+import { test, expect, openView, expectOnline, expectLive, ALL_STYLES } from "./fixtures";
 
 test("?mock=1 works offline: no /mcp request, data still shows", async ({ page }) => {
   let hits = 0;
@@ -11,7 +11,7 @@ test("?mock=1 works offline: no /mcp request, data still shows", async ({ page }
   await expect(page.locator('dl[aria-label="Sunucu yetenekleri"]')).toContainText("stylist-router");
   await expect(page.locator('dl[aria-label="Sunucu yetenekleri"]')).toContainText("kayıtlı yanıtlar");
   await openView(page, /^Stiller/);
-  await expect(page.locator('[role=search] p[aria-live="polite"]')).toHaveText("100 / 100 stil");
+  await expect(page.locator('[role=search] p[aria-live="polite"]')).toHaveText(ALL_STYLES);
   await openView(page, /^Ses/);
   await expect(page.getByRole("button", { name: /^(Çal|Durdur): / }).first()).toBeVisible();
   await openView(page, /^Kit/);
@@ -35,7 +35,7 @@ test.describe("live failure falls back to recorded answers and shows the banner"
       await openView(page, /^Bağlan/);
       await expect(page.locator('dl[aria-label="Sunucu yetenekleri"]')).toContainText("kayıtlı yanıtlar");
       await openView(page, /^Stiller/);
-      await expect(page.locator('[role=search] p[aria-live="polite"]')).toHaveText("100 / 100 stil");
+      await expect(page.locator('[role=search] p[aria-live="polite"]')).toHaveText(ALL_STYLES);
 
       // the router comes back: "Tekrar dene" reconnects live and the banner goes away
       await page.unroute("**/mcp");
@@ -44,7 +44,7 @@ test.describe("live failure falls back to recorded answers and shows the banner"
       await expect(banner).toBeHidden();
       await expectLive(page);
       expect((await relist).ok()).toBe(true);   // the open view re-reads its data from the live router
-      await expect(page.locator('[role=search] p[aria-live="polite"]')).toHaveText("100 / 100 stil");
+      await expect(page.locator('[role=search] p[aria-live="polite"]')).toHaveText(ALL_STYLES);
     });
   }
 });

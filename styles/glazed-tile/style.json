@@ -1,0 +1,69 @@
+{
+  "slug": "glazed-tile",
+  "name": "Glazed Tile Painting",
+  "category": "Traditional Crafts",
+  "pitch": "A wall of blank white tiles paints itself in cobalt, turquoise and coral red, flower by flower, until it becomes one garden.",
+  "uses": [
+    "Hotel, cafe and ceramic-brand films",
+    "Heritage-style openers",
+    "Art shorts",
+    "Wall-sized loops"
+  ],
+  "format": "art",
+  "needs_images": false,
+  "film": {
+    "title": "The Garden Wall",
+    "logline": "One white tile paints a flower in black line and cobalt, its neighbours repeat and turn the motif, and the camera pulls back to an arched wall of sunlit glaze touched by a child's hand."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "FOLEY/PAPER",
+        "query": "brush"
+      },
+      {
+        "role": "IMPACT/HIT",
+        "query": "ceramic tap"
+      },
+      {
+        "role": "DESIGNED/CHIME",
+        "query": "chime"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "courtyard"
+      }
+    ],
+    "motion": {
+      "cuts": "no cuts: one continuous macro-to-wall pull-back",
+      "rig": "calm",
+      "move_frames": [
+        16,
+        24
+      ],
+      "ease": "softLand",
+      "reveal": "draw",
+      "mblur": false
+    },
+    "three_d": "A",
+    "score": {
+      "genre": "folk-acoustic",
+      "band": {
+        "lead": "clarinet",
+        "counter": null,
+        "pad": "cellos",
+        "pulse": "zither",
+        "bass": null,
+        "sparkle": "glass"
+      },
+      "space": "vintage-hall",
+      "drums": "taiko"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: 7/8 (2+2+3), A harmonic minor; struck zither in tremolo stands in for a hammered dulcimer; frame drum on the groove. About 132 BPM."
+  }
+}

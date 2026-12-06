@@ -1,145 +1,112 @@
-<!-- Stylist edition of lemo-opuscar `paper-lantern` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Paper-cut Lightbox — Style Prompt
+# Paper-cut Lightbox
 
-> A layered paper-cut shadow box (纸雕灯) lit from behind: 6–9 sheets of cut card stacked in a shallow box, a warm light glowing through the paper, windows and moons burning through holes, soft shadows falling from each layer onto the next. The camera is a macro lens inside a lamp: it can show the box, or let the paper scenery fill the whole screen.
-> References (grammar only): commercial paper-cut shadow-box lamps (纸雕灯 / "shadow box lightbox") for the layer stack and backlight; Lotte Reiniger's silhouette films for the cut-out, jointed figure language (when a film has figures); Chinese 剪纸 motifs (auspicious clouds, eaves, mountains) as one possible vocabulary. Do not copy any specific lamp design, film frame or character.
+> Layers of cut paper stand one behind another inside a dark box, and a single warm light behind them turns the
+> silhouettes into a glowing, deep little world.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-Every shot is made of **one physical object**: a shallow box (a cavity about 0.56 × 0.33 m, 0.16 m deep) holding parallel sheets of cut paper. Two framings are both valid, and a film may use either or both: **box framing** (the lamp's edge or frame is in the picture) and **full-bleed** (the lens is inside the box and the paper scenery fills the screen). The stack, the backlight and the shadows are the same in both. Everything on screen is one of three things:
+A shadow box: five to nine hand-cut paper planes spaced in depth, lit from behind so each layer glows a slightly
+different warm tone and the nearest ones fall to silhouette. The story is told by light and depth: a lamp turning
+on, a window answering, layers sliding past as a journey. The feeling is tender and quiet, like a keepsake.
 
-1. **A paper layer**: a flat cut sheet, one flat colour, fibre grain, a thin warm **rim of light on its top edge** and a **dark band on its bottom edge**. Back layers lighter and cooler, the front almost black: that value ladder *is* the depth.
-2. **Light through paper**: a warm, cloudy translucency (pulp mottling), strongest near the light source. Windows, lanterns, trails of light are **holes / emissive windows** that burn and bloom.
-3. **Shadows**: a top spot casts **soft shadows** from every layer onto the layers behind. This sells "real paper in a real box"; never turn it off.
+It is not shadow-puppet theatre (no flat screen with puppets pressed against it) and not cut-paper stop motion in
+daylight (no front-lit coloured paper on a table). Light comes from behind and inside.
 
-The film may step out of the box into the **real world** (the lit lamp on a table, spill light on nearby objects) to say "this is an object someone keeps"; whether, where and how often is a choice of the film.
+## 2. Materials and rendering
 
-Not flat paper-cut animation (here: depth, backlight, cast shadows), not shadow puppetry (no single screen, no rods), not a 3D diorama (every element is a flat sheet parallel to the box front).
+- three.js in perspective (fov 30). Each layer is a plane with an alpha cut-out shape (SVG path to canvas texture).
+- Paper: a fibre texture (soft noise with long strands) controls translucency; thin areas glow more.
+- Lighting: emissive back glow per layer computed from distance to the light; near layers get lower
+  translucency, so they read as dark silhouettes with a thin warm rim.
+- Edges: cut edges have a 1-2 px brighter rim where light leaks through; slight irregularity in the cut line.
+- Volumetric haze between layers: additive soft planes at 4-8 % opacity.
+- The box: dark painted wood frame visible at the edges in box framing, with spill light on the frame lip.
+- Depth of field: a gentle bokeh on the nearest layer during rack focus only.
 
-## 2. Materials & rendering
+## 3. Colour
 
-- **Units in metres, y up.** Layers from z ≈ −0.14 (sky) to 0 (front); camera at z ≈ 0.2–0.56, fov ~26°. In box framing, sheets are **never larger than the cavity**. In full-bleed shots that travel, a layer may be a long strip that scrolls past, and the sky panel moves with the camera so its edge never shows.
-- **A layer** is a Canvas2D drawing in metre space mapped to a plane; cut-outs are `destination-out` holes. Finish on every sheet: fibre grain (`source-atop`), a warm top rim and a dark bottom shade, each shifted a few px.
-- **Backlight shader**: `emissive += albedo × lightCol × trans × lit × falloff × (base + cloud)`, with a Gaussian falloff around a per-shot light point and a tiled pulp-mottle texture. `trans` per layer goes from ~.9 (far) to ~.05 (front).
-- **Emissive windows**: a second canvas (white = light) gated by a 0→1 "switch on" uniform; bloom makes them burn. Titles, lights and curtains in front neither cast nor receive shadows.
-- **Lens**: shallow depth of field, bloom, a gentle vignette; supersample 2× so cut edges stay crisp.
-- **Real-world set** (when used): wood frame, black lining, a dark room, an area light as the box's spill onto real objects.
+| Role | Hex |
+|---|---|
+| Box interior and room | `#0E0B14` |
+| Nearest layer (silhouette) | `#1C1420` |
+| Middle layers | `#5A3A48` |
+| Far layers | `#A35D4F` |
+| Lamp glow | `#FFB760` |
+| Moonlight (cool counterpoint) | `#CFE0F0` |
+| Ember accent (one small thing) | `#FF7A3D` |
 
-## 3. Colour logic
+Rules: brightness rises with depth (far layers brightest), except lit windows, which can glow on any layer. Only
+one cool light per film. No saturated greens or blues on paper.
 
-- **Back layers bright and translucent, front layers dark and opaque.** Each layer is one flat colour; the ladder of values from back to front is the depth. Never break it (a pale front layer flattens the box).
-- **One temperature per stack**, chosen by the scene (cool night, warm interior, violet or green elsewhere). Changing ladder is how the film says "another place".
-- **Light is warm** (amber to gold) against the stack, and it is the only saturated element besides one accent.
-- **One accent colour** (a seal red, or a single object's colour) marks what the story is about. A second accent only when the story has two sides (one each).
-- Examples of ladders: night village — `#0a1330` sky → `#6a86c2` far → `#3f5a92` mid → `#0e1532` front, windows `#ffb862`; desert caravan — `#f0c890` dusk sky → `#c07850` dunes → `#6a3020` → `#1e0e08`, fires `#ffd080`; winter forest — `#dfe6ee` → `#9aaec4` → `#4a6078` → `#101820`, one red scarf.
+## 4. Type and on-screen text
 
-## 4. Type & subtitles
+- Cormorant Garamond (OFL), 500-600. Titles are paper strips cut inside the box, revealed by growing from one edge.
+- Text in the picture is always paper: a letter, a sign, a name on a boat, lit from behind.
+- Subtitles (if any): warm off-white Cormorant 500, 38 px, soft shadow, below the box on the dark of the room,
+  74 px from the bottom, fading in just before the line.
 
-- **Text in the picture is paper**: titles, letters, poems and captions are cut strips inside the box, revealed by growing from an anchor edge (scale the texture repeat with the mesh so glyphs aren't squashed), with an optional small seal.
-- Chinese: an OFL brush font (e.g. Ma Shan Zheng) for titles, a running script for handwriting, Noto Serif SC for subtitles. Latin: an OFL serif (e.g. Cormorant) at similar weight.
-- **Subtitles** are quiet and burned in: warm off-white serif, soft shadow, fading in just before the line. Where they sit depends on the framing:
-  - **box framing**: under the box, on the dark of the room (serif 500, ~40 px CJK / ~38 px Latin, ~74 px from the bottom);
-  - **full-bleed**: on the darkest band at the bottom of the scene (the front layer), ~64 px from the bottom, never over a figure, a lit window or a light. A faint dark band behind the text is allowed when something lit has to sit there.
-  - A bilingual cue is one CJK line (~40 px) over one Latin line (~42 px). No wrapping: a line longer than ~21 CJK / ~42 Latin characters becomes two cues, split at the comma nearest the middle.
-- **Words that appear as paper are not subtitled**: never show the same words twice.
-- Hold ≥ max(1.8 s, speech + 0.6 s).
+## 5. Motion
 
-## 5. Motion quality
+- Everything moves like paper on a stick: layers slide, rotate about a pivot, scale in along one axis, or light up.
+  No squash, no morphing, no bending.
+- Figures, if used, are jointed silhouettes rotating at joints only. A film can have no figure at all.
+- Light cues are the main motion: the source rises over 1 s, then each layer brightens with a 0.4 s stagger, then
+  windows, then a gentle flicker (amplitude 6 %).
+- Moves are slow: 16-24 frames minimum at 24 fps, long soft landings, holds of 2-4 s.
+- Never moves: the box frame, the room.
 
-- **Everything moves like paper on a stick**: layers slide (x/y), rotate about a pivot, scale in from 0 along one axis ("written out"), or light up. No squash and stretch, no morphing, no bending.
-- **Figures are optional.** A film can tell its story with lit windows, vehicles, lamps and objects, and have no figure at all. When it has figures, they are jointed silhouettes: a body sheet + separate limb sheets anchored at the joint; animate rotation only.
-- **Light cues are the big motion**: the source, then each layer's translucency in a ~0.4 s stagger, then windows, then flicker (`1 + .06·sin(7.3t)·sin(3.1t)`).
-- **Hard action lands on spoken words** (use whisper word timings): an object slams, a character flashes, a light arc grows on its word.
-- Hand-held micro-drift on the camera (~0.6 mm) keeps a locked frame alive. Render on ones at 30 fps; never step.
+## 6. Camera
 
-## 6. Camera grammar
+- Slow dolly in, nearly frontal: being drawn into a memory.
+- Lateral travel with parallax (near layers fast, far layers slow): a journey.
+- Rack focus between layers: attention moving in depth.
+- Locked frame with only light changing: waiting, a night passing.
+- Pull out of the box at the end: the world was an object on a table all along.
 
-A vocabulary, not a route. The lens is small and the box is shallow: moves are short. Opening and ending come from the topic.
+## 7. Music
 
-| Move | What it expresses | Can serve |
-|---|---|---|
-| Slow dolly in, nearly frontal | intimacy; being drawn into a place | a memory; a detail that matters; a lit window |
-| Slow dolly out | context; loneliness; scale | a figure alone; before/after; the whole place at once |
-| Rack focus between layers | attention moving in depth | two people near and far; a clue behind; now and then |
-| Lateral travel with depth parallax | journey; time passing | a road trip; a process in stages; a timeline |
-| Top-down layer stack | a made thing seen as a craftsman sees it | a recipe; a letter; a map; a product being assembled |
-| Pull out of / push into the box | the frame as object; "this is a story told" | a keepsake; a framing device; returning to the present |
-| Locked frame with only light changing | waiting; the passage of a day or a night | a vigil; seasons; a city going to sleep |
-| Tilt up/down the stack | climbing; falling; sky vs ground | a mountain; a well; hope and weight |
-| Near-plane occluder wipe | a curtain between scenes | chapter changes; dreams; a secret revealed |
-| Travelling alongside | speed; being carried along (near layers rush past, far layers drift) | a journey by train or boat; a delivery; a migration |
+Art format; music and image lead, no voice. A plucked zither pattern, bamboo-style flute melody with breath,
+sustained soft violins as the bed, music box for the window-light moments. No drum kit. Free rubato around 72 bpm,
+A minor pentatonic resolving to C major at the end. Arc: zither alone in darkness, flute enters with the lamp,
+violins swell on the crossing, everything thins to music box on the final window, then 2 seconds of silence before
+the pull-out.
 
-Framing: the story layer in focus, foreground and far layers soft; box edges fully out of frame inside, clearly in frame outside, never half. Transitions: dissolves (0.5–1.2 s), an iris, light off/on, a near-plane curtain whose halves meet exactly. No whip pans, no digital zooms.
+## 8. Sound
 
-## 7. Sound palette
+Soft paper rustles when layers slide, a dry click as a lamp switch turns, quiet water lapping on a lake layer, a
+faint wind chime once. Sound is close and gentle, -26 LUFS under the music.
 
-- **Instruments** that sit like light behind paper: felt piano, music box, celesta, harp or plucked zithers, bamboo flutes, soft strings; a solo instrument of the topic's culture. No drum kit; percussion only as single soft strokes (woodblock, small gong, hand drum).
-- **Foley is paper and light**: switch click + rising shimmer when a light turns on; paper rustle and slide; card-stock tap; lid thud; chimes on reveals; beds from the scene (river, rails, city hum, crickets, snow wind).
-- **Silence**: the lamp switched off — all sound but a room tone drops out, then returns with the light.
-- **Mix character**: voice compressed and forward (RMS ~−18 dB), music underneath with ~5–6 dB of ducking under speech, foley low (−24…−34 dB), peak-limited, final at −14 LUFS.
-- **Options**: a new instrument entering when the film changes place; one foley sound per light cue; a music hand-over solved backwards so a swell lands on the line that matters.
-- **Voice**: warm, a storyteller at a table, not an announcer. Proof every line with whisper; for Chinese polyphonic characters feed TTS a homophone and keep the real text for subtitles.
+## 9. Signature moves
 
-## 8. Native moves
+- The lamp turns on: the source, then far layers, then windows one by one.
+- Two windows, one light: two distant places share one source, answering each other.
+- Depth as distance: travel speed of each layer proportional to its depth.
+- Paper that writes itself: a strip grows from its edge, revealing a word.
+- The box as keepsake: pull back to find the lightbox on a table, its spill lighting real objects.
 
-A menu: use the ones your story needs.
+## 10. Pitfalls
 
-- **The lamp turns on.** Source, then far layers, then windows light up one by one. *Fits content like:* a shop opening at dawn; a startup's first customer; a stadium before a match.
-- **Two windows, one light.** Two lit places sharing one light source (a moon, a lighthouse, a satellite). *Fits content like:* a long-distance friendship; two labs working on the same problem; a sister city pair.
-- **Depth as distance.** A stack of ranges or streets makes "far away" visible; travel moves layers at speeds proportional to depth. *Fits content like:* a migration route; shipping a parcel; the history of a river.
-- **Paper that writes itself.** A strip grows from its edge on the spoken word. *Fits content like:* a recipe; the terms of a treaty; a child's first word.
-- **The box as keepsake.** The camera finds the real lamp in a room, real objects lit by its spill. *Fits content like:* a wedding anniversary; a product unboxing; a museum object's story.
-- **Light burst from an opened thing.** A lid lifts and analytic glow spills out. *Fits content like:* a gift; a discovery; a new idea.
-- **Silhouette in a window.** One figure inside a lit frame, or none: a lit window alone is enough. *Fits content like:* someone working late; a portrait of a craftsperson; a patient waiting.
+- Even lighting on all layers flattens the depth; far must be bright, near dark.
+- Smooth vector edges with no rim read as cheap.
+- Bending or morphing paper.
+- Too many layers moving at once; one or two moves per shot.
+- Borrowing sacred symbols or specific festival imagery as decoration; invent the places.
 
-## 9. Pitfalls of the medium
+## 11. Building it
 
-- `destination-out` cut-outs need an **opaque fillStyle** before punching, or the hole is half-cut (`world.js` `cut(x, fn)` does it).
-- Soft shadows bleed and halo: layers that must not take part need **both** `shadow: false` and `recv: false`.
-- A transparent radial-gradient texture shows a square edge as an additive glow → use an analytic shader falloff (`burst()`).
-- A near-plane curtain whose halves don't meet at their **front edges** leaves a slit of the old shot.
-- Sheets larger than the cavity poke through the frame in outside shots.
-- **Grade state must not carry over** between shots: every grade key a shot omits must fall back to a default each frame, or renders depend on which frame a worker started on (visible pops at worker boundaries).
-- **Light over paper text**: a lamp's glow or a headlight flare over a name board or a card washes the letters out. Keep every lit point clear of text.
-- **Subtitles over a lit window** lose their contrast: frame so the bottom band is dark, or put the faint band behind them.
-- Headless Chrome must run with GPU flags; SwiftShader is ~6× slower.
+three.js: layers as planes at z = 0, -0.3, -0.6 ... with cut-out textures drawn from SVG paths into canvases,
+custom shader for translucency (fibre texture times light falloff), additive haze planes, bloom on rims and windows.
+A timeline drives light intensity per layer. Paper fibre textures can come from CC0 texture libraries.
 
-## 10. Engine
+Demo film, "Goodnight Across the Valley" (30 s, art): a valley at dusk in seven paper layers; in a near cottage a girl
+sets her lamp in the window; its glow climbs layer by layer past fields, a stream and pines to a dark shepherd's hut
+high on the mountain, where her brother's window answers with its own light; the two lights pulse once together and
+dim; pull back to reveal the box on a windowsill, real rain on the glass behind it.
 
-In `demo/src/`: `paper.js` (`sheet()` = one lit paper layer with an optional glow map and reveal uniforms; `skyPanel`, `moon`, `text`, `burst`), `stage.js` (scene, top spot, backlight uniforms, `aim()` camera), `post.js` (DoF, bloom, transitions, grade), `world.js` (paper motifs: peaks, firs, the train's carriages; the first shot), `shots.js` (the other shots), `lib.js`. `src/main.js` reads one timeline and draws each shot, two during a dissolve; each shot is `build(E) → { S, update(t), post(), grade() }`. API table and a minimal shot: [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/paper-lantern/DEMO.md) "Engine reference".
+## 12. Range
 
-## 11. Variation space
-
-You decide the places, the figures (or none), the ladders, the light source, the framing, whether the real world appears, the opening, the ending and the camera path. Stay away from our demo's story (an old night train's last run from a snowy halt to the sea), its shots (windows lighting up car by car, a curved viaduct over a snowy valley, a tunnel that blinks to black, windows going out one by one at a terminus) and its props (a paper train, halts with name boards, a ticket end card). Some directions:
-
-- Structures: **one window, one year** (a locked lamp; the scene inside changes season by season, light the only transition); **a vertical stack** (the film tilts down through sky, city, street, underground, each a chapter); **a relay of objects** (a single object passes hand to hand across five small boxes, each a different ladder).
-- Openings: **already lit, mid-scene** (a figure walking through a lit street; we learn it is paper only when the camera racks focus); **darkness and one hole** (a single pinprick of light widens into a moon, a door, an eye); **top-down** (hands' view of a sheet being cut; the cut sheet slides into the stack).
-- Endings: **rack focus to the front layer** until the story blurs into warm light; **a new sheet slides in** at the front, starting the next story; **pull out to the lamp on a table**, its spill on the objects around it.
-
----
-
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/paper-lantern/DEMO.md). Read it after your treatment exists.
-
-
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `FOLEY/PAPER` — search word "paper"
-- `UI/CLICK` — search word "click"
-- `IMPACT/HIT` — search word "thud"
-- `DESIGNED/CHIME` — search word "chimes"
-
-**Motion profile**: camera rig `calm` (kit `motion/motion_pro.js` `RIGS`); slow, staged, push-through; typical move 16–24 frames; default curve `softLand`, never linear; text reveal `focus` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: instruments like light behind paper: zither, bamboo flute, music box; no drum kit. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead flute (GM 73), pad violins (GM 48), pulse pluck:koto (GM 107), sparkle pluck:music_box (GM 10). Drums: none: the comping instruments keep time. Groove reference `east-asian`; never drum_kit. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: B (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- Journeys and travel stories told without faces.
+- Farewells, anniversaries and memorials.
+- Places and their histories: a harbour, a mountain village.
+- Gentle brand stories about craft or origin.
+- Bedtime stories and seasonal greetings.

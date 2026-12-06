@@ -1,4 +1,4 @@
-// Command palette: Ctrl/⌘+K or "/" opens it. One combobox over views, tools, the 100 styles (list_styles),
+// Command palette: Ctrl/⌘+K or "/" opens it. One combobox over views, tools, the styles (list_styles),
 // guides (get_guide's enum) and actions, with a Turkish-insensitive fuzzy scorer (fuzzy.ts).
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
@@ -12,6 +12,7 @@ import { parseStyles } from "../../mcp/parse";
 import { PUBLIC_ENDPOINT } from "../../mcp/client";
 import { hue, toolMeta, VIEWS } from "../../data/tools";
 import { paletteOf } from "../../data/palettes";
+import { categoryLabel, formatLabel } from "../../data/categories";
 import { copyText } from "../../lib/clipboard";
 import { cn } from "../../lib/cn";
 import { spring } from "../../lib/motion";
@@ -66,6 +67,7 @@ const GUIDE_TR: Record<string, [string, string]> = {
   operator: ["Operatör", "brief'ten finale ücretsiz araçlarla"],
   "cartoon-short": ["Kısa çizgi film", "20–60 sn dikey, seslendirmeye göre"],
   "longform-2d": ["Uzun 2D anlatım", "3–15 dk, 16:9"],
+  draw: ["Kodla çizim", "stil tarifi, ton rampaları, gölge ve ışık şekilleri"],
 };
 
 const viewTr = (v: ViewId) => VIEWS.find(x => x.id === v)?.tr ?? v;
@@ -152,10 +154,10 @@ function PaletteDialog() {
         });
     }
     for (const s of styles) {
-      const p = paletteOf(s.slug, s.category_en);
+      const p = paletteOf(s.slug), cat = categoryLabel(s.category);
       out.push({
-        id: `style-${s.slug}`, group: "styles", label: s.name_tr, sub: s.name_en, tag: s.slug, extra: s.category_tr,
-        icon: <Swatch colors={p.colors.length ? p.colors.slice(0, 3) : [p.tint]} />, hint: s.category_tr, run: () => go("styles", s.slug),
+        id: `style-${s.slug}`, group: "styles", label: s.name, sub: `${cat} · ${formatLabel(s.format)}`, tag: s.slug, extra: s.category,
+        icon: <Swatch colors={p.colors.length ? p.colors.slice(0, 3) : [p.tint]} />, hint: cat, run: () => go("styles", s.slug),
       });
     }
     if (stylesFailed)

@@ -1,146 +1,128 @@
-<!-- Stylist edition of lemo-opuscar `stained-glass` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Stained Glass — Style Prompt
+# Stained Glass
 
-> A medieval stained-glass window seen from inside a dark stone hall, alive only where the sun touches it: light is the clock, the camera and the story.
-> References (grammar only): the window prologue of *Beauty and the Beast* (1991) (chapters pane by pane, a storyteller's pace); the glass knight of *Young Sherlock Holmes* (1985) (glass that cracks and recombines piece by piece); 12th–13th-century Chartres glass (colour logic, grisaille, leading). Copy none of their characters, compositions, subjects or music.
+> Coloured glass held in dark lead lines comes alive only when light passes through it, so a story is told by light itself, one window panel at a time.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-- **Cut pieces of coloured glass in dark lead cames**, faces and folds **painted in brown grisaille**.
-- Glass has no light of its own: it **glows only when the sun is behind it** and throws a soft coloured copy onto the stone floor; unlit, it is dark and milky.
-- Figures move **piece by piece**, rigid and stepped.
-- The room is always there: stone, a splayed embrasure, iron saddle bars, a floor that catches light.
-- **Secular**: no crosses, saints, halos or other religious imagery; borrow the craft, not the subjects.
+A tall window in a dim stone room. Every picture is built from pieces of coloured glass cut to shape and held in
+lead strips, and nothing in it is lit from the front: colour exists only where light comes through from behind. The
+feeling is quiet wonder, like watching morning reach a window you have walked past a hundred times. The story is
+read panel by panel, bottom to top, and light decides which part of it is "now".
 
-Not vector art with black outlines, not a kaleidoscope or Voronoi filter, not Tiffany Art Nouveau, not mosaic (mosaic reflects; glass transmits).
+It is not **flat vector art with thick outlines** (outlines there are drawn; here the lead is a physical frame with
+weight, joints and a sheen, and the glass behind it is uneven), and it is not **a glowing neon or hologram look**
+(the light is soft daylight filtered through thick glass, never emissive edges or additive cyan).
 
-## 2. Materials & rendering
+## 2. Materials and rendering
 
-One formula for everything (a WebGL compositor), so every element sits in the same light:
+- **Glass pieces.** Every region is a closed polygon a glazier could cut: gentle curves, no deep inner corners, no
+  piece longer than about five times its width. Fill each piece with its base colour, shifted a little in hue and
+  value per piece, then inside a clip add: one or two broad streaks (low-alpha linear gradients at a random angle),
+  a soft radial thickening (lighter centre, darker rim), and a scatter of seed bubbles (tiny light dots with a dark
+  edge) at about one per 2,000 px² of texture.
+- **Painted detail.** Faces, feathers, leaf veins and folds are painted on the glass in a brown-black trace line
+  (#2a1a12 at 70-90 % alpha, tapered strokes), plus soft matting: a dark inner shadow along each piece's edge
+  (a wide low-alpha stroke clipped to the piece). Detail never replaces a lead line where the glass would change colour.
+- **Lead.** Lead strips are 0.9-1.2 % of the panel width, a near-black blue-grey (#16171b) with a thin lighter
+  ridge (#3b3d45) offset toward the room light, and a round solder joint (#24252a) wherever three or more strips meet.
+  Straight iron bars cross each panel once or twice and frame it: thicker and darker than the lead.
+- **Unlit and lit.** Bake two versions of every panel at load: lit (full colour) and unlit (colour × 0.1, a faint grey
+  sheen from the room). A frame mixes them through a soft mask: a light front that sweeps across the panel. Glass
+  can also hold a middle "dim" state (× 0.3), which lets one piece glow while its neighbours rest.
+- **Bloom and beams.** Downsample the lit window, blur it and add it back (screen, 25-40 %) so bright glass bleeds
+  into the lead. In wide shots, coloured shafts of light fall from the panes to the floor (additive, 6-15 %) with
+  slow dust motes inside them, and the window's colours land on the stone floor as a soft, stretched pool.
+- **Stone.** The room is dark masonry and a moulded arch around the window, lit only by spill from the glass.
 
-```
-glass   = tonemap( backlight(x,y,time) × transmittance × glass texture ) + weathering haze × room light
-surface = albedo × (room ambient + glow spilled from lit panes + point lights)          // stone, lead, iron
-floor   = flagstones × (ambient + projected colour-patch map, blurred + halo)            // perspective or top-down
-+ additive light shafts with dust · bloom (bright glass eats into the lead: the "irradiation" effect)
-```
+## 3. Colour
 
-- **Hue-preserving tone mapping**: per-channel `1-exp(-x)` turns cobalt pastel; blend to per-channel only at the very top so a sun disc burns white while blue stays jewel blue.
-- **Unlit panes**: weak sky light + room-lit weathering haze, figures ghostly but readable. **Lit panes**: backlight ~2–3×, a soft, slightly skewed moving band edge.
-- **Pieces**: smooth Catmull-Rom cuts (no deep concave corners). **Every piece is textured** (`multiply` in its clip): streaks at a per-piece angle, hue drift (±10 %), darker aged edges by the lead, ±9 % thickness variation. The shader adds seed bubbles, scratches and thickness clouds in world space; fade small features below ~0.6× zoom or they sparkle.
-- **Lead**: near-black, one planar network, thinner on small pieces, round joins, faint grey flange, solder blobs; only where colours meet (one colour = one piece).
-- **Grisaille**: tapered trace lines in translucent dark brown; **matting** (stippled wash, graded shade, soft band inside the lead); **scraped highlights** (a thin stroke beside each fold in the piece's own colour: the only highlight transmitted light allows). Patterns (mail, scales, plates) are grisaille arcs and bands.
-- **Faces**: almond eyes, heavy upper lid, big pupils, brow flowing into the nose. **Expression lives in brows and mouth**; change it by swapping the face piece, never morphing.
-- **Backgrounds**: hand-cut **lozenge quarries** (jittered lattice, shared vertices, a painted motif each); borders of a coloured band with pearls and a white fillet with a running vine.
-- **Room**: warm grey ashlar, a lighter embrasure, mullions; floor of **large irregular flagstones**, never the wall's running bond.
-- **Floor projection**: blurred, ~20 % desaturated, modulated by the stone, haloed, mirrored (the window's top lands farthest into the room). **Shafts**: additive with dust, near 0 at the window, peaking ~40 % down.
-
-## 3. Colour logic
-
-- Two hues **carry the picture** (one deep, one hot); three or four more only as **small touches**. Example (Chartres logic): cobalt ground, ruby, touches of gold, green, murrey.
-- Greenish white glass sparingly (faces, fillets, sky). **Flesh darker than you think**, or backlit faces burn white.
-- A story light (candle, lamp, screen) may take a colour no glass uses, so it reads as a source.
-- **The sun's colour is the clock**: blue-white dawn, near-white brightest noon, gold afternoon, deep orange dusk (raise intensity rather than redness), weak blue moonlight. Patch length follows sun height.
-- Stone and lead take colour only from spilled or projected light.
-
-## 4. Type & subtitles
-
-- **Subtitles**: a parchment **banderole** near the bottom (curled ends, gentle sag, thin rule), IM Fell English ~44 px in dark ink. It unfurls from the centre; text fades in only once it is ≥ 75 % open; pad the ribbon well past the text. Hold ≥ max(1.8 s, speech + 0.6 s).
-- **Titles**: incised Roman capitals (Cinzel 600) in the stone, dark cut, light lower lip, gilding, revealed by a moving band of light; small lines ≥ 30 px on screen. In the glass, text only as grisaille on a white-glass scroll.
-
-## 5. Motion quality
-
-- **Figures step at 8 fps**; light, camera, shafts and dust move on ones (24 fps): stepped light reads as flicker.
-- Rigid pieces on 2D FK (`setTransform(base · T(part))`, free draw order); long bodies are spine chains of banded pieces.
-- **Freeze rule**: a pane's figures use `min(t, t_lightLeft)`. Actions land on the beat.
-- **Crack**: jagged lines race from the impact in ~¼ s, bright with light, a short white flash and a 2-frame shake.
-- **Re-leading**: piece groups slide one beat each with a small outward bump along the lead, each ending in a weld spark; cracks become mending leads.
-- Glass never bends or morphs; things appear by being lit, not faded in.
-
-## 6. Camera grammar
-
-A vocabulary, not a route. Opening and ending come from the topic.
-
-| Move | Expresses | Can serve |
+| Role | Hex | Use |
 |---|---|---|
-| Truck sideways with the band of light | Time passing, the story moving on | a sequence of steps; a day; chapters |
-| Locked close-up on one pane | This panel is "now" | a line being read; a character's decision; a detail |
-| Pull back to the whole window | The rule, or the whole story at once | learning the system; a summary; aftermath |
-| Tilt down the shafts to the floor, then top-down | The picture leaves the glass and becomes light | an event too big for its frame; a dream; a memory |
-| Hold through a crack, no cut | The event is the medium breaking | a turning point; a loss; a revelation |
-| Slow push toward a small light | Attention narrowing to one source | a discovery; a secret; hope |
-| Tilt up to a rose or tracery | Something above the panels governs them | a clock; a cycle; an overview |
-| Rack between two panes, one lit, one dark | Past and present side by side | before/after; two lives; cause and effect |
-| Low angle along the embrasure, glass raking | The window as architecture, scale | awe; an institution; a long history |
-| Return to an earlier framing under new light | The rhyme shows what changed | growth; nightfall; repair |
+| Room dark | #0d0c10 | background, unlit stone |
+| Lead | #16171b | every lead line and iron bar |
+| Ruby | #b3122a | borders, the hearth, accents |
+| Cobalt | #1d3fa6 | skies and borders, the cold of the story |
+| Amber | #e39a1f | autumn, lamplight, warmth |
+| Leaf green | #3f8f2e | spring, growth |
+| Sun gold | #f7d14a | the payoff only: the sun and its rays |
+| Pearl | #e9e4d2 | faces, snow, white glass |
 
-Framing: subjects big (close-ups ~1.3–2.3× a lancet width); in a narrow lancet stack figures diagonally; a revealed thing near centre, ≥ ~1/8 frame width with glow. Transitions: moving light, shafts, a crack, darkness; never a dissolve, wipe or flip.
+Rules: glass colours are saturated and deep; pale glass is rare and precious (faces, snow, the sun). Each panel has
+its own temperature, and the film's colour script moves through them (warm fading to cold, cold to warm, then the
+gold of the payoff). Gold is held back until the payoff. The room is never lit by anything but the window.
 
-## 7. Sound palette
+## 4. Type and on-screen text
 
-- **Instruments**: organ (pedal drone, soft stops, full), harp, hand chimes, tubular bells, recorder or a chant-like voice, water-glass notes, timpani; also hurdy-gurdy drone, psaltery, portative organ. No generic piano or strings.
-- **Mode families**: church modes (Dorian, Mixolydian, Aeolian, Lydian), open fifths, drones, parallel organum.
-- **Options**: free unmetred chant for darkness; one note meaning "the light" each time a pane wakes; an organ pedal that holds and then cuts out; a rising scale, one step per lit piece.
-- **Foley, material first** (synthesizable): struck glass = inharmonic partials ~1 : 2.32 : 4.25 : 6.63 : 9.38; crack = snap + pane thump + rain of tinkles; lead = stick-slip creak; glass sliding in a came = gritty band noise + faint squeal; solder = hiss + tick; air on light moves; stone-hall ambience; birds in the vault; iron ticking as it cools.
-- **Silence**: a hard stop, reverb tails included, only the glass's own ring or creak inside; a single long-reverb bell can close it.
-- **Mix**: big and reverberant; heavy hits avoid word onsets; music ducked ~9 dB under voice; −14 LUFS. **Voice**: a gentle, even storyteller, few short lines.
+Wordless by default. If a title is needed, set it in Cinzel (OFL) in small capitals, widely spaced, warm pearl,
+low under the window or on a stone ledge, and reveal it by light passing across it (blur to sharp as a glow slides
+over the letters). Subtitles sit in the bottom tenth in a plain sans (Inter or Source Sans 3, OFL), never in glass.
 
-## 8. Native moves
+## 5. Motion
 
-A menu: use the ones your story needs.
+- Glass does not move; light does. Animation is made by **lighting fixed pieces in sequence**: a flock drawn at
+  three positions flies when each position glows in turn and the last one dims; snow falls as small round panes
+  light down a column; flowers open as clusters catch the light.
+- A light front crosses a panel in 25-50 frames with a soft-landing ease; a single piece fades up in 8-12 frames
+  and down in 15-20. Hold a lit story beat at least 1 s before the next.
+- Everything breathes: the light level drifts ±4 %, motes drift, a glint travels along a lead line every few
+  seconds. Lead lines and stone never move against each other.
 
-- **Light is time, and the camera.** Only the lit pane is alive; figures freeze when the light leaves. *Fits content like:* the steps of a recipe; a factory's shifts; four seasons of one farm.
-- **Glass projects onto stone.** A key scene plays in the floor patch, which stretches as the sun sinks. *Fits content like:* a memory seen larger than life; a sports play replayed as shadows; a data trend drawn by lengthening light.
-- **Glass cracks, lead mends.** Pieces slide along the leads into a new picture, leaving scars. *Fits content like:* a company's reinvention; an injury and recovery; an old building restored.
-- **A window holds its own light.** At night one pane glows from a source inside the story. *Fits content like:* a lighthouse keeper; a night-shift nurse; a server that never sleeps.
-- **The window as a diagram.** Lancets as columns, a rose as a wheel or dial, the border as a timeline. *Fits content like:* a product lineup; the parts of a cycle; a family tree.
+## 6. Camera
 
-## 9. Pitfalls of the medium
+- **Tilt up the window**: the main move. Each panel is a chapter; tilting up is turning the page.
+- **Push in** on a painted face or a small creature to make it the subject; **pull back** to the whole window and
+  the room for the payoff (the one large scale change).
+- **Slow track** across a panel following a lit sequence; a constant calm drift underneath every shot.
+- Depth: stone and wall ×0.25, the window ×1, motes and soft out-of-focus light near the lens ×1.8.
 
-- Hidden leads show through front pieces → erase the surface under each piece before stroking its lead.
-- Pastel glass → hue-preserving tone mapping; darker flesh. Red dusk × blue glass = mud → keep blue alive, raise intensity.
-- Voronoi reads as a filter; flat fills read as clip-art → hand-cut lozenges, texture on every piece, heavy grisaille.
-- A sharp floor patch looks like a decal → blur, desaturate, stone-modulate, halo. Shafts at full strength at the window wash out the pane.
-- Top-down projection is flipped → put the wall at the frame bottom so figures stand upright (mirrored, correct).
-- Patch-map canvas size mismatched with the code draws into a corner of the texture → one constant size.
-- Carved text in a dark wide is unreadable → push in, park a light on it.
+## 7. Music
 
-## 10. Engine
+A music-led style: the score carries the story the way a conductor would, with a small chamber orchestra in a
+large hall. Organ, strings (violins, violas, cellos, contrabass), harp and a horn. Slow tempo (60-80 BPM), diatonic
+harmony with modal colour (a shift to the minor for hardship, a plagal close for the ending). One motif, stated
+quietly by the harp, answered by the horn, darkened in the minor, and given to horn and violins in octaves at the
+payoff, with the organ entering full for the first time there. One silence of half a beat right before the payoff.
+End on a held major chord that rings out in the hall.
 
-In `demo/`: `glass.js` (pieces, textures, lead, grisaille, lozenges), `comp.js` (WebGL2 compositor), `window.js` (lancets, rose, borders, wall, carving), `scene.js` (camera, floor projection, shafts, dust), `subs.js` (banderole), `test.js` / `frames.js` (model sheets and style frames from the real engine), `music/score.py`, `mix.py` (glass/lead foley). `knight.js` / `dragon.js` show the rigid-piece FK rig pattern; build your own subjects with it.
+## 8. Sound
 
-## 11. Variation space
+Very sparse: small glass tinks or one soft chime when a panel first catches the light, a creature's call when it
+moves, a deep resonant bell at the payoff if the score leaves room. Effects sit at or below the score. No whooshes,
+no thunder by default, no ambience louder than a whisper.
 
-You decide the window (lancets, a rose, a medallion, a clerestory), the subjects, the order of light, opening, ending, camera path and pacing. All far from our demo:
+## 9. Signature moves
 
-- Structures: **a rose window as a dial** (petals lit in turn like hours, the centre the answer); **one tall lancet read bottom to top** (a tilt up a life or a process, medallion by medallion); **two windows facing each other** (the sun lights one side in the morning, the other in the evening; the floor between them holds their meeting).
-- Openings: **the floor first** (only a coloured patch on stone; tilt up to find its source); **a lit window from outside at night** (a figure passes a glowing pane, then we are inside); **the glazier's bench** (a single piece cut and leaded, becoming the first piece of the picture).
-- Endings: **clouds cover the sun** (every pane fades to grey at once; one line lingers); **a new pane leaded in** (an empty lancet filled with the last scene); **the camera leaves through the door** (the window small behind, its patch still on the floor).
+1. A story beat arrives by light: a panel goes from dark glass to full colour as a soft light front crosses it.
+2. Lit-sequence animation: fixed pieces glow one after another, so a bird flies without anything moving.
+3. One piece glows while the rest of its panel rests in the dim state, singling out the hero.
+4. The tilt up the window as a page turn, from one season or chapter to the next.
+5. The pull back from glass to room: coloured beams, motes and the window painted across the floor.
+6. Close enough to see the glass itself: bubbles, streaks, brush-painted eyes and the sheen on the lead.
 
----
+## 10. Pitfalls
 
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/stained-glass/DEMO.md). Read it after your treatment exists.
+- Flat, uniform colour fills with outlines: it reads as a vector cartoon, not glass. Every piece needs its own
+  variation, streaks and bubbles.
+- A random mosaic everywhere: backgrounds made of identical Voronoi cells look like a filter. Cut backgrounds into
+  large pieces that follow the forms (sky bands, hills, the tree's crown).
+- Lighting the glass from the front, or making the room bright: the magic is that colour comes from behind.
+- Sliding glass pieces around as if they were sprites. Move light, not lead.
+- Figures too small for the lead: a creature made of four tiny pieces turns to noise at film size. Make heroes big.
+- Religious or heraldic iconography by default, haloes, and caricature of any people.
 
+## 11. Building it
 
----
+2D canvas. At load, build each panel from polygons in panel units, then bake lit, dim and unlit textures to
+offscreen canvases (glass fill, streaks, bubbles, matting, painted trace, lead, solder, bars) with a seeded random
+generator, so every render is identical. A frame: dark stone wall, the panels drawn from their textures under the
+camera transform, the unlit-to-lit mix per panel through a gradient mask on a scratch canvas, the lit sequence
+pieces drawn by clipping the lit texture to their polygons, then bloom, beams, motes and the floor pool. Everything
+is a function of time. No outside assets are needed; the title typeface is Cinzel (OFL).
 
-## Stylist layer
+## 12. Range
 
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `DESIGNED/RISER` — search word "drone"
-- `DESIGNED/CHIME` — search word "chimes"
-- `IMPACT/HIT` — search word "thump"
-- `AMBIENCE` — search word "rain"
-
-**Motion profile**: camera rig `calm` (kit `motion/motion_pro.js` `RIGS`); slow, staged, push-through; typical move 16–24 frames; default curve `softLand`, never linear; text reveal `focus` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: organ drones, harp, chimes, recorder; church modes, no piano or strings. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead recorder (GM 74), pad organ_soft (GM 19), pulse harp (GM 46), bass organ_pedal (GM 19), sparkle hand_chimes (GM 14). Drums: none: the comping instruments keep time. Groove reference `ambient-wonder`; mode `dorian`; never piano, violins, cellos. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: B (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- **Seasonal greeting:** four panels, four seasons, a single light front that runs through the year.
+- **Museum or heritage opener:** the history of a place told window by window, ending on its real building.
+- **Music video:** panels light on the beat; the chorus lights the whole window.
+- **Children's story:** a fable in six panels with a creature as the hero.
+- **Event opener:** the window assembles piece by piece and the event's emblem lights at the top.

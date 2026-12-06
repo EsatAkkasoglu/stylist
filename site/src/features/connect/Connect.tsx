@@ -279,7 +279,7 @@ function LicenceCard() {
             <Badge tone="signal">PolyForm Noncommercial 1.0.0 + ek şartlar</Badge>
           </div>
           <p className="max-w-[65ch] text-[15px] leading-relaxed text-bone-2">
-            Stylist'in stilleri, rehberleri, şablonları ve kiti kişisel, eğitim ve ticari olmayan işler içindir.
+            AstroCom Stylist'in stilleri, rehberleri, şablonları ve kiti kişisel, eğitim ve ticari olmayan işler içindir.
             Şunlar lisansa <strong className="font-semibold text-bone">dahil değildir</strong>:
           </p>
           <ul className="grid gap-x-6 gap-y-1.5 text-sm text-bone-2 sm:grid-cols-2">
@@ -308,7 +308,7 @@ function LicenceCard() {
 export default function Connect() {
   return (
     <div className="flex flex-col gap-10 sm:gap-12">
-      <SectionHeading title="Stylist'i Claude'a ekleyin" className="mb-0">
+      <SectionHeading title="AstroCom Stylist'i Claude'a ekleyin" className="mb-0">
         Kurulacak paket yok, anahtar yok. Uç noktayı Claude'a verin; stiller, rehberler, sesler ve kit sohbetinizde araç olarak görünür.
       </SectionHeading>
 

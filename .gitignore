@@ -40,3 +40,12 @@ site/*.tsbuildinfo
 /.previews-work/
 # preview films: hosted outside git (see tools/previews/README.md)
 /site/public/previews/
+
+# code-made films (tools/films): rendered frames, voice takes and build output are regenerable
+/films/*/render/
+/films/*/tts/
+/films/*/build/
+# style rewrite staging (briefs, drafts)
+/.catalog-work/
+/films/*/music/*.wav
+/tools/films/out/

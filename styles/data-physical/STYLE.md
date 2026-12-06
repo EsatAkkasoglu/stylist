@@ -1,142 +1,113 @@
-<!-- Stylist edition of lemo-opuscar `data-physical` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Data Physicalization — Style Prompt
+# Data Physicalization
 
-> Real statistics built as real objects: every unit is a countable piece of material (a plate, a block, a coin, a bar) stacked to exact scale on a crafted base, shot like a product in a studio — soft key, long shadows, shallow depth of field, physically based materials. The camera reads a number at the edge of one plate, follows the data as it grows, and pulls back until the chart is an installation.
-> References (grammar only): data-sculpture and physical-visualisation practice (one unit = one object, the object is the axis); product and still-life photography (a warm key at a low angle, a cool rim, a seamless sweep); annual-report editorial design (one reading per screen, a source line, a quiet grotesk). Copy none of them; never name them in the film.
+> Numbers become real objects on a tabletop, stacked piece by piece under a slow camera so a viewer can count, compare and feel the size of a figure.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-- **The unit is an object.** One plate, block or coin equals one stated quantity, and the rule is said on screen once ("1 plate = 10 GW"). A heavier material marks every tenth unit, so the stack is its own ruler.
-- **Scale is exact.** Heights, counts and areas are computed from the data; rounding is one unit at most and written in the facts. Two series compared on the same base use the same unit.
-- **Studio light, real matter.** Metal reflects an HDRI, wood shows grain, acrylic transmits; nothing glows, nothing is outlined, no fake UI.
-- **Growth is assembly.** Data increases by pieces being placed, one after another, with weight and sound; it never scales or morphs.
-- **The pull-back.** At least once the chart is revealed as a made thing: a dial, a table piece, a landscape of stacks.
-- **Every number has a source on screen**: real published statistics (or the user's own figures), credited in frame.
+Every quantity is built from countable physical units, wooden blocks, felt discs, steel plates, glass tiles, set
+on a calm studio table and filmed like a product. One piece always equals a stated amount, so the size of a number
+is something the eye can feel. The mood is patient, honest and tactile: the data is an installation you could
+walk around.
 
-Not Isometric Infographic (no icons, no flat colour coding), not Glass Product Render (the object is data), not Data Storytelling (no paper chart or inked axes), not Dark Tech Keynote (no black stage or neon), not Brick Toy (no toy proportions, no characters).
+It is not a flat infographic (no axes floating in space, no 2D bars) and not a toy world (no characters, no
+play-set scenery; the objects are materials, not models of things).
 
-## 2. Materials & rendering
+## 2. Materials and rendering
 
-- **Pieces**: thin boxes or cylinders instanced in the thousands, each with a few-millimetre random offset and yaw, a ±7 % value change and a hairline gap: that is what makes a stack read as stacked, not as a bar.
-- **Material per series**, chosen so two series separate in one glance at thumbnail size: brushed metal against tinted acrylic, pale wood against dark stone, copper coins against paper. A third material (e.g. brass) only for the ruler pieces, shared by every series.
-- **Base**: a real-texture slab (wood veneer, stone) with inlaid marks: a tick ring, the series' paths, the labels of categories or years, cut into the surface at the base's own scale, lit with the scene.
-- **Rendering**: PBR (transmission for acrylic), an HDRI at low intensity for reflections only, a warm key at 20–35° with long soft shadows, one or two cool rims so metal and acrylic separate from wood at distance; GTAO, physical depth of field, 2× supersampling, a light vignette.
-- **Screen space only for type**: readings, verdicts, the source line, subtitles, the title card. Every reading is pinned to its object through the same world → screen function as the camera.
-- **Post**: grain light (the background is pale), no lens flares, no chromatic aberration.
+- three.js with physically based materials: oak base board (roughness 0.55), painted wood blocks (0.45), wool felt
+  discs (0.9, sheen 0.4), brushed steel plates (metalness 1, roughness 0.3), one brass puck for the final figure.
+- Units are uniform: a block is 4 x 4 x 2 cm with 1.5 mm bevels; small random yaw (up to 1.2 degrees) and offset
+  (up to 0.6 mm) per piece so a stack reads as hand-placed, never as one extruded bar.
+- Lighting: one large soft key from 40 degrees above left (area light, 5,500 K), a white bounce from the right, a
+  faint warm rim; soft contact shadows (shadow map 4096 plus ambient occlusion pass).
+- Lens: 50-85 mm equivalent, shallow depth of field on macro shots (focus pulled by the narration), deeper on wides.
+- Background: an infinite paper sweep, slightly warm, falling to a soft vignette.
 
-## 3. Colour logic
+## 3. Colour
 
-- The set is warm and neutral: a seamless greige sweep, the base in a natural material, the series in material colours (silver, pale teal, brass, oak). Material, not paint, separates series.
-- **One accent** (e.g. signal orange) for the reading or verdict that matters on this screen; nothing else is accent-coloured.
-- Ink is near-black at two strengths (value, then labels at ~60 %).
-- No rainbow series palettes, no colour ramps on the objects, no dark mode.
+| Role | Hex |
+|---|---|
+| Paper sweep | `#EFE9DF` |
+| Oak base | `#B98B5E` |
+| Series A (hero) | `#E9B730` |
+| Series B (comparison felt) | `#8E9196` |
+| Ink (labels) | `#22252A` |
+| Verdict accent | `#D9502F` |
+| Shadow tint | `#6B5A4A` |
 
-Example (our demo): sweep #C4BEB4, walnut base, aluminium #C8CCD1 (metal), acrylic #9FD3D6 with teal attenuation, brass #D2B07A, ink #1C1D20, accent #D4521C.
+Rules: one material and one colour per series, for the whole film. The verdict accent appears only on the verdict
+plate and its rule, never on the data.
 
-## 4. Type & subtitles
+## 4. Type and on-screen text
 
-- **Roles**: a light grotesk for numbers (e.g. Inter 200–300; the hero reading 130–170 px, a stack reading 46–56 px); a sans for labels and verdicts in the film's language (e.g. Noto Sans SC 500, 24–46 px); a monospace for units, years and source lines (20–24 px); a serif only for the title. OFL, self-hosted, CJK subset.
-- **A reading** = a dot on the object, a 1.4 px leader, a small swatch of the series' material, the category line, then the value and unit, on a translucent paper plate (~84 %). Two readings of one pair stack in one column, larger value on top.
-- **The source line** (dataset, publisher, year, licence, e.g. "数据：IRENA (2026)，经 Our World in Data 整理 · CC BY 4.0") is in frame with the data, small (20–22 px, ink at ~60 %) in a corner away from the subtitles, at least from the first reading to the summary, and on the title card.
-- **A verdict** sits in the upper-left third on its own plate in the accent colour, underlined by a growing rule; it appears only after the readings it judges have been still for ≥ 2.5 s.
-- **Subtitles**: bottom-left, a 2 px ink rule and a paper plate fading right; if the film is bilingual, the film's language on top; each line one line only, measured with the real font (`nowrap`), split into two cues rather than wrapped. Hold ≥ max(1.8 s, speech + 0.6 s).
-- Labels hold ≥ CJK characters ÷ 4.5 + 1.5 s / letters ÷ 15 + 1.5 s; a counter reports its landing value; nothing below 20 px.
+- Numbers in a light grotesk (Inter 200-300): the hero reading 130-170 px, a stack reading 46-56 px.
+- Labels and verdicts in Inter 500, 24-46 px; units, years and source lines in a monospace (Source Code Pro) 20-24 px;
+  a serif (Source Serif 4) only for the title card.
+- A reading is a dot on the object, a 1.4 px leader, a small swatch of the series' material, the category, then
+  value and unit, on a translucent paper plate (84 % opacity).
+- The source line sits in a corner, 20-22 px, ink at 60 %, from the first reading to the end card.
+- Subtitles: bottom centre, Inter 500 36 px, ink on a paper plate, one line at a time.
 
-## 5. Motion quality
+## 5. Motion
 
-- On ones, 24 fps; the camera never stops (2–5 % creep on holds).
-- **Cascade**: a stack assembles bottom-to-top in 0.5–1.0 s, each piece dropping a few centimetres with an ease-out.
-- **Feed**: one period's increase arrives piece by piece from out of frame, quintic ease-out, a yaw that unwinds ("placed", not "dropped"), 8–16 pieces per second, the counter rolling with the pieces landed.
-- **A single heavy object** falls with gravity, lands with one small damped bounce, its shadow tightening.
-- Readings fade in with a 16 px rise and draw their leader; they leave by fading, never by sliding.
-- Never moves: the base, a piece once landed, the ruler pieces.
+- 24 fps on ones; the camera never fully stops (2-5 % creep on holds).
+- Cascade: a stack assembles bottom to top in 0.5-1.0 s, each piece dropping a few centimetres with ease-out.
+- Feed: a period's increase arrives piece by piece from out of frame (quintic ease-out, a yaw that unwinds, 8-16
+  pieces per second); a counter rolls with the pieces landed.
+- One heavy final object falls with gravity, one small damped bounce, its shadow tightening as it lands.
+- A verdict appears only after the readings it judges have been still for at least 2.5 s.
 
-## 6. Camera grammar
+## 6. Camera
 
-| Move | What it expresses | Can serve |
-|---|---|---|
-| Macro dolly along a stack's edge, rack focus | the unit is real and countable | the rule "1 piece = X"; a single record |
-| Low lateral track along the series | time passing; growth | a decade; a ranking; a sequence of sites |
-| Locked three-quarter frame on two subjects | comparison | before/after; A against B; a crossover |
-| Crane with the rising top | accumulation | one year's increase; a target being reached |
-| Pull-back to near top view | the whole as an object | a summary; a ratio; an ending |
-| Slow orbit around the base | the installation as sculpture | a title; a breath |
+- Macro dolly along a stack's edge with a rack focus: the unit is real and countable.
+- Low lateral track along a time series: years passing, growth.
+- Locked three-quarter frame on two stacks: comparison.
+- Crane rising with the top of a growing stack: accumulation.
+- Pull-back to near top view: the whole installation as one object.
+- Slow orbit around the base: it is sculpture, and true from every side.
 
-The subject fills at least a third of the frame height at key moments; readings live in empty background, never over the subtitle strip; comparisons keep both subjects completely in frame. Transitions are camera moves inside one set (one continuous take where possible); no cuts to a chart, no wipes, no page turns.
+## 7. Music
 
-## 7. Sound palette
+Mallets and air under a narrator. Minimal-pulse at 104-112 BPM: a marimba ostinato in eighths, vibraphone carrying
+a slow lead, glass tones for small sparkles when a reading lands, a soft pulse bass on the root. Intensity rises by
+subdivision (quarters to eighths to sixteenths) as the stacks grow, never by volume alone. Harmony stays on two or
+three chords in a major key with an added second. The music thins to marimba alone under each verdict, and stops
+for half a bar before the final heavy object lands.
 
-- **The material's own sound** is the foley: metal plates tick bright and short (inharmonic partials 3–8 kHz), acrylic toks duller (1–3 kHz), wood knocks, coins ring. A cascade is a burst of these at the landing times, scaled down as density rises.
-- **The ruler sings**: every ruler piece (each 10th) rings a pitched mallet note, one timbre per series (e.g. glockenspiel for metal, glass harp for acrylic), climbing a pentatonic scale with the count — the chart becomes an arpeggio.
-- **Score**: mallets and air — marimba ostinato, bowed and struck vibraphone, harp, glass, a soft synth pad and a pulse bass with audible 2nd/3rd harmonics; horns for a turn. Accelerate by subdivision (8ths → 16ths), not tempo.
-- **Impacts**: a turn or a last object lands on punch (60–120 Hz) + bass drum + timpani + a bell; the two or three designed impacts are the loudest moments.
-- **Silence**: a 0.3–0.6 s suck-out (music and foley −30 dB) before each designed impact; a thin studio-air bed stays.
-- **Mix**: voice ~10 dB over music, ruler notes under the voice, −14 LUFS, true peak ≤ −1 dBTP. Voice: calm, precise, short sentences.
+## 8. Sound
 
-## 8. Native moves
+- Every placed piece has a small wooden knock (or felt thud, or metal tick by material), pitched randomly within
+  a semitone, ducked so a fast feed sounds like rain rather than a machine gun.
+- The final object: one metallic landing and a short bell tone.
+- Room tone of a quiet studio at -50 dB. Sounds sit 10 dB under the voice.
 
-- **The unit close-up.** Push into the side of a stack until one piece fills the frame; bracket one piece ("= 10 GW") and one ruler piece ("= 100 GW"). *Fits content like:* tonnes of CO₂ as steel plates; a budget as banknote bricks; a population as wooden discs.
-- **The paired climb.** Two series on one base, one material each, built year by year as the camera tracks; the crossover is held still with both readings before the verdict. *Fits content like:* imports vs exports; renewables vs fossil capacity; two companies' revenue.
-- **The feed.** One period's increase arrives piece by piece onto last period's level, the counter rolling with the landings. *Fits content like:* this year's new hires on last year's team; a quarter's sales; a record harvest.
-- **Chart to installation.** Pull back until the bars are a dial, a skyline or a table piece; the base's inlaid marks become its typography. *Fits content like:* twelve months as a clock; regions as a map-shaped base; product lines as a city.
-- **The last object.** One single heavier piece (a brass puck, a coin, a weight) lands on the base carrying the final number engraved. *Fits content like:* a total; a ratio; a target met.
+## 9. Signature moves
 
-## 9. Pitfalls of the medium
+- The unit close-up: push into one piece until it fills the frame and bracket it ("1 block = 100 loans").
+- The paired climb: two series on one base built year by year; the crossover held still before the verdict.
+- The feed: one period's increase arriving piece by piece onto last period's level.
+- Chart to installation: pull back until the stacks read as a skyline, a clock or a map-shaped base.
+- The last object: a single heavy piece carrying the final number engraved on its face.
 
-- Two materials too alike (bright aluminium vs clear acrylic) read as one series: give one a tint or a finish change, and check at thumbnail size.
-- Long shadows and warm reflections turn metal brown at distance: add a cool rim light and keep the base darker than the pieces.
-- Thin pieces moiré at 2–3 px per layer: random per-piece value and offset, 2× supersampling.
-- A reading pinned to a moving object can leave the frame: clamp it to a safe box.
-- Counters that roll by time instead of by landed pieces lie; tie them to the object count.
-- Rounding to whole pieces can invert close values; when two values are within one unit, say so on screen or choose a finer unit.
-- Transmission streaks at low angles: acrylic roughness ≥ 0.2, tinted attenuation.
+## 10. Pitfalls
 
-## 10. Engine
+- Bars as single stretched boxes: the countable unit is the whole point.
+- Unstated unit values, or a scale that changes between shots.
+- Busy props, logos or decor on the table.
+- Fast cuts; the style is one continuous take wherever possible.
+- Readings that cover the objects they describe, or vanish before they can be read.
 
-- `demo/set.js` — `buildSet(scene)` (HDRI, warm key + cool rims, base with inlay canvas, instanced pieces per material, the last object) and the landing schedule (`SHEETS`, `EVENTS`, `landed(stack, t)`); change `PAIRS`, the unit and the materials for any single or paired series.
-- `demo/film.js` — cylindrical camera keys (`track`, `core/lib.js`) with focus on a target point, the reading kit (`pairLabels`, `verdict`, `plate`, `swatch`), counter, subtitles (`SUBCHECK`), `TEXTS`, `EV`. `demo/mix.py` — material foley (`tick_alu`, `tok_acr`), ruler notes, suck-outs, master.
-- **Extra packages and packs**: beyond `setup.sh deps` only the studio HDRI, `sh tools/fetch.sh hdri` (Poly Haven, CC0, 12 MB); with narration `setup.sh deps voice`; for a sampled score `sh tools/fetch.sh instruments vsco2ce` / `vcsl` / `freepats`. The walnut veneer is in `core/assets/polyhaven/`. Anything you add (a spreadsheet reader, other textures) goes into a private venv / node_modules in the project folder, never into `$LIB/.venv`.
-- Minimal example, not in the demo: one series of twelve monthly values on a 12-position circle, the annual total engraved on the last object.
+## 11. Building it
 
-### Sources, licences, facts
+- three.js scene: base board, sweep, instanced meshes per series (InstancedMesh, one per material).
+- Data drives placement: count = value / unit; place pieces in rows and layers by a stable seeded jitter.
+- Labels in a 2D overlay projected from 3D anchor points every frame, pinned to free space if they would overlap.
+- Narration first, then animation timed to its words; a single timeline drives camera, feeds and readings.
+- CC0: Poly Haven wood and felt textures, a studio HDRI; Freesound CC0 wood knocks.
 
-- **Statistics for a new topic**: Our World in Data (each chart's "About this data" names the original source; CC BY 4.0 — credit both), World Bank Open Data (CC BY 4.0), Eurostat (CC BY 4.0), US Census / BLS / EIA (public domain); UN Data, IRENA, IEA free tables and other national statistics offices (e.g. 国家统计局): check each dataset's terms. Search the portal for the indicator, download the CSV, keep the file and its metadata in the project's `data/`.
-- **Licences**: CC0, public domain and CC BY are fine with a credit. ODbL, CC BY-SA, "no known restrictions" or "free for non-commercial use" are not CC0: name the terms to the user and ask before using them. Textures and HDRIs: Poly Haven / ambientCG (CC0).
-- **The user's own numbers** (annual report, ESG data, sales): ask for them and for the document they come from; never invent or round them into a better story. Never let generated images stand in for real data or material.
-- **Keep a FACTS.md in the project folder** — each on-screen number and spoken claim, its source URL, the quoted wording or row, and how any derived value (ratio, difference, units per piece) was computed — and deliver it with the film.
+## 12. Range
 
-## 11. Variation space
-
-Decided per film: the unit and its materials, the base and its shape, which series share it, the camera route, pacing, the last object, accent hue within the colour logic.
-
-- Structures: a single series rising to a record; two series and their crossover; a ranking of regions laid out as a map-shaped base.
-- Openings: the macro of one piece being placed; the finished installation seen from above, then the dive to the first unit; an empty base with its inlay waiting.
-- Endings: the last object landing at the centre; a slow orbit of the whole installation; a single piece lifted off to show what one unit is.
-
----
-
-How our demo was made (story, shots, score, title card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/data-physical/DEMO.md). Read it after your treatment exists.
-
-
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `FOLEY/MECHANICAL` — search word "metal"
-- `UI/CLICK` — search word "tick"
-- `IMPACT/HIT` — search word "knocks"
-- `DESIGNED/CHIME` — search word "bell"
-
-**Motion profile**: camera rig `editorial` (kit `motion/motion_pro.js` `RIGS`); continuous camera, chart builds; typical move 10–14 frames; default curve `softLand`, never linear; text reveal `wipe` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: mallets and air: marimba ostinato, glass, pulse bass; accelerate by subdivision. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead vibraphone (GM 11), pad marimba (GM 12), pulse glockenspiel (GM 9), bass synthbass (GM 38), sparkle glass (GM 92). Drums: none: the comping instruments keep time. Groove reference `minimal-pulse`. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: A (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- Annual report: revenue lines as stacks of different woods, the year's total as a brass puck.
+- Energy or climate briefing: generation sources as materials on one base, decade by decade.
+- Investor update: users as felt discs, the feed of one quarter's growth.
+- School lesson on scale: a lifetime of water use in glass tiles next to one day's in a single tile.

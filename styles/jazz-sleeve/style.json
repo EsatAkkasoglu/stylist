@@ -1,0 +1,67 @@
+{
+  "slug": "jazz-sleeve",
+  "name": "Jazz Record Sleeve",
+  "category": "Graphic & Type",
+  "pitch": "A late-night quintet plays one tune, and every chorus becomes a new square record sleeve: duotone photo, huge type, one bold colour.",
+  "uses": [
+    "Jazz and live-music promos",
+    "Podcast and album visuals",
+    "Club nights",
+    "Cafe brands"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "film": {
+    "title": "Late Set at Number Nine",
+    "logline": "A needle drops and a quintet plays a blues while every phrase reshuffles a square sleeve and every solo flips to a new one, until the sleeves file into a shelf."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "FOLEY/MECHANICAL",
+        "query": "vinyl crackle"
+      },
+      {
+        "role": "FOLEY/MECHANICAL",
+        "query": "needle"
+      },
+      {
+        "role": "FOLEY/PAPER",
+        "query": "paper slide"
+      },
+      {
+        "role": "FOLEY/MECHANICAL",
+        "query": "clunk"
+      }
+    ],
+    "motion": {
+      "cuts": "layout shuffle every four bars, sleeve flip on each solo",
+      "rig": "lively",
+      "move_frames": [
+        6,
+        8
+      ],
+      "ease": "snapSettle",
+      "reveal": "wipe",
+      "mblur": false
+    },
+    "three_d": "none",
+    "score": {
+      "genre": "jazz-combo",
+      "band": {
+        "lead": "trumpet_mute",
+        "counter": "tenor_sax",
+        "pad": "piano",
+        "bass": "upright"
+      },
+      "space": "vintage-hall",
+      "drums": "kit"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: hard-bop quintet, B-flat blues in swing 4/4 at 168 bpm; head, two short solos, head."
+  }
+}

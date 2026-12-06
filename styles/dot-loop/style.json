@@ -1,0 +1,67 @@
+{
+  "slug": "dot-loop",
+  "name": "Dot-Loop Threshold Drawing",
+  "category": "Line Diagrams",
+  "pitch": "A grid of dots on a morning doorstep becomes one unbroken white line, and the loops turn out to be an algorithm.",
+  "uses": [
+    "Maths, graph-theory and coding lessons",
+    "Morning and festival greetings",
+    "Craft and museum films"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "film": {
+    "title": "Twenty-Five Dots",
+    "logline": "Before sunrise a hand lays a 5 by 5 grid of powder dots and loops one unbroken line around them, the pattern becomes a graph and three lines of code, a 9 by 9 version grows in seconds, and morning footsteps pass around it."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "FOLEY/PAPER",
+        "query": "sand"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "birds morning"
+      },
+      {
+        "role": "MISC",
+        "query": "footsteps"
+      },
+      {
+        "role": "UI/CLICK",
+        "query": "tick"
+      }
+    ],
+    "motion": {
+      "cuts": "locked overhead, slow reframes, one cut per scene on a downbeat",
+      "rig": "calm",
+      "move_frames": [
+        14,
+        22
+      ],
+      "ease": "softLand",
+      "reveal": "draw",
+      "mblur": false
+    },
+    "three_d": "none",
+    "score": {
+      "genre": "folk-acoustic",
+      "band": {
+        "lead": "dan_tranh",
+        "counter": "flute",
+        "pad": "strumstick",
+        "bass": "cellos",
+        "sparkle": "hand_chimes"
+      },
+      "space": "small-room",
+      "drums": "taiko"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": ""
+  }
+}

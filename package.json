@@ -6,8 +6,7 @@
     "start": "node server/index.mjs",
     "site": "npm run dev --prefix site",
     "test:site": "npm test --prefix site && npm run build --prefix site",
-    "test": "node test/roundtrip.mjs && node test/http.mjs && node test/test_kit.mjs && uv run --no-project python test/test_sfx_library.py && uv run --no-project python test/test_kit.py",
-    "import-styles": "uv run --no-project python tools/import_styles.py",
+    "test": "node test/roundtrip.mjs && node test/http.mjs && node test/test_kit.mjs && node test/test_hand.mjs && node test/test_rig2d.mjs && node test/test_cel_char.mjs && node test/test_hose_char.mjs && node test/test_film_gate.mjs && node test/test_ink_brush.mjs && node test/test_tape_look.mjs && node test/test_dither.mjs && node test/test_pixel.mjs && node test/test_mid_toon.mjs && node test/test_char_paint.mjs && node test/test_toon.mjs && uv run --no-project python test/test_sfx_library.py && uv run --no-project python test/test_kit.py && uv run --no-project python test/test_human.py",
     "fetch-sfx": "uv run --no-project python tools/sfx_library.py fetch"
   },
   "dependencies": {

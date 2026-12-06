@@ -1,148 +1,118 @@
-<!-- Stylist edition of lemo-opuscar `neon-tubes` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Neon Tubes — Style Prompt
+# Neon Tubes
 
-> Real neon signs on a rainy night street: bent glass tubes filled with gas on painted boards, striking with a flicker, lighting the wet walls and doubling in every puddle. The figures on the signs are alive: an animal or a mascot made of one bent tube per pose moves from sign to sign by switching, frame by frame, like an animated sign, and the street answers on the beat.
-> References (grammar only): night street photography of old shopping streets in the rain; neon shop practice (bent glass, blacked-out double-backs, electrodes, transformers); animated neon signs that run a figure through a few switched frames; wordless cartoon shorts for how a body pose tells a story. Copy no real shop names, signs or characters; never name them in the film.
+> Bent glass tubes buzz to life one by one on a dark brick wall, glowing letters and a looping mascot reflected in a rain-wet street.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-- **Glass, not lines.** A lit tube reads as a cylinder: a saturated gas column in the bore, a thin glass wall, a highlight along the top, a halo that spills onto whatever is behind. An unlit tube is still visible as clear glass or milky white (phosphor coated).
-- **Real gas colours.** Clear glass + neon = red-orange; clear glass + argon and a drop of mercury = blue. Every other colour is a phosphor coating (milky when off).
-- **Built objects.** Tubes stand off painted boards on supports with tie wires; strokes are joined by black-painted double-backs; every tube ends in a blacked-out electrode; a transformer box sits nearby.
-- **Light does the work.** Signs are the only strong light. They tint brick, tile and plaster, catch the rain and double in wet asphalt and puddles.
-- **Figures are tubes too.** A character is one outline tube per pose plus a few thin tubes (eye, whiskers, tail). It never morphs: it switches.
+Hand-bent gas-discharge signs at night: a single continuous glass line, bent around corners, painted black where it must
+hide, glowing with a hot white core and a coloured halo. The sign is the whole world: shapes appear because a tube
+lights, and animation comes from tubes switching in sequence. The single feeling: warm late-night city romance.
 
-Not a vector glow line on black (no bore, no board, no wet street); not LED "neon flex" (uniform, no electrodes); not Sci-fi Hologram HUD (screen light); not a cartoon drawn in glowing strokes (no in-betweens, no squash).
+It is not synthwave (perspective grids, chrome sunsets, laser horizons) and not a flat LED sign (pixel matrices, crisp
+digital edges). Every shape must be bendable from one tube of constant diameter.
 
-## 2. Materials & rendering
+## 2. Materials and rendering
 
-- **Tube = centreline polyline in metres** (`lib.js tubeFromStrokes`): corners filleted with a radius of about one tube diameter, strokes joined by painted double-backs, painted sleeves and an electrode cap at each end (a broken end has neither). Diameters 1.0–1.9 cm; ties every 22 cm.
-- **Cross-section profile layer**: each tube is stroked into a canvas as concentric bands of the cylinder height `h = sqrt(1 - r²)` with a material code (clear, coated, black paint, metal). The shader takes the normal from a Sobel gradient of that profile: gas column inside 70–85 % of the radius, glass rim, Fresnel edge, specular streak, refraction of what is behind.
-- **Emission layer** at half resolution, blurred into a pyramid, used twice: as light on surfaces (lobes sized in metres, 2 cm to 3 m) and as bloom on screen. Bricks and tiles get relief toward the light.
-- **Characters from silhouettes.** Build each pose from a small rig (haunch, body, chest, neck, head, muzzle, ears, two-segment legs) as a smooth union of signed-distance shapes; take the outer contour with marching squares, smooth it and open it at one point for the electrodes (usually under the body). Eyes, whiskers and tail are separate thin tubes. One pose = one tube; a pose library of 30–40 covers a short film.
-- **Hanzi from the font's skeleton.** Lay each character on a 10 × 10 grid over the skeleton of a sans-serif CJK font (Noto Sans SC): horizontals level, verticals plumb, strokes joined into as few bent tubes as the shape allows, double-backs routed behind lit strokes, never across the open face of the character. Check every glyph overlaid on the font before use.
-- **The street is procedural and anchored to the world**: brick, mosaic tile, plaster, shopfronts with dim interiors, roller shutters, AC units, drainpipes, cables; a dark alley is a near-black slot between buildings.
-- **Wet street**: paving, kerb, asphalt with aggregate glints; puddles grow with wetness. The reflection mirrors the facade about the wall base: sharp in puddles, smeared on wet asphalt, rippled by rain rings and single drops. Keep two screen heights of facade above the frame in the layers so a low camera can mirror signs far above it.
-- **Screen space only**: camera motion blur, a slight chromatic fringe, a filmic curve that pushes cores toward white, vignette, dither, grain.
+- Tube: a path stroked three times: a soft wide halo (20-36 px, 25% opacity, blur 24 px), a coloured body (7-9 px), and
+  a near-white core (2-3 px), all with round caps and round joins.
+- Bends: minimum bend radius of 3x the tube width; no sharp corners, since glass cannot do them.
+- Blockout: hidden tube segments drawn in dark #1A1416 at body width with a faint specular line, so the unlit glass
+  is visible.
+- Electrodes: small dark cylinders at each tube end, with a tiny white tip; wires and standoff clips (small grey
+  brackets) hold the tube 20 px off the wall, casting a soft coloured light pool.
+- Wall: dark brick (procedural running bond, 60x20 px bricks, mortar slightly lighter), receiving the glow as a large
+  additive radial light in the tube colour.
+- Wet street: the lower third reflects the signs vertically with ripple distortion (sine displacement 2-4 px) and a
+  blur of 6 px, at 40% intensity.
+- Rain: thin diagonal streaks, 1 px, 10% opacity, catching sign colours as they cross the halos.
 
-## 3. Colour logic
+## 3. Colour
 
-- The ground is dark and neutral (night facade, wet asphalt); hue comes only from tubes and the light they cast.
-- Gas colours follow the physics above. Give each sign its own hue so the street reads as a sequence.
-- **Characters own their hues**: a hero hue for the protagonist and a contrasting one for whoever it meets (cool against warm reads best); no sign in the same shot uses either. A character keeps its hue wherever it goes.
-- Values: tube core > halo > lit wall > unlit wall > sky. Nothing painted may be brighter than a lit tube.
-- Boards are deep, desaturated versions of their tube colour (navy, oxblood, aubergine, bottle green).
-- A failing tube turns pale lavender-white before it dies; a dying character dims step by step toward a dull red or grey.
-
-Example (our demo, an example only): protagonist turquoise `#1ff2d9` with pink eyes `#ff3d9e`, second character `#ff2a08`, argon blue `#3d75ff`, boards `#0a1626` `#2a0b0d` `#1a0a24`.
-
-## 4. Type & subtitles
-
-- **Words are tubes.** Every word the viewer reads is bent glass on a sign: hanzi as above (5–14 strokes in 1–7 tubes), Latin capitals monoline at 15–20 % of the hanzi height, Chinese on one line, English beneath.
-- **Printed type only where the world has paint or paper**: a stencil on a roller shutter, a tag, a clock face. Use open fonts lit by the scene's light.
-- **Readable at 1080p**: hanzi tubes ≥ 60 px tall, Latin ≥ 18 px; hold ≥ CJK ÷ 4.5 + Latin ÷ 15 + 1.5 s from the moment the sign settles after its strike. A flickering or chasing sign does not count as readable.
-- No subtitle bar. Names of places come from the signs, time from a clock; a story told in this style is best told without voice.
-
-## 5. Motion quality
-
-- 30 fps; every switch lands on the music grid (beats, 8ths, 16ths).
-- **Strike**: 100 % for 50 ms, dark 70 ms, 70 %, dark, ramp to full in 0.1 s. Argon-mercury tubes start dim violet and warm to blue. A figure can also come alive by light running along its tube from one electrode to the other.
-- **Characters switch, they never tween.** One key pose per beat or per 8th note; pose changes are instant. Make poses strong: a leap stretches into one line, a landing gathers into a ball; a gallop alternates gathered and extended frames. Afterglow, if any, only on jumps: the previous outline at ≤ 8 % for two frames. Never on runs: one character must never read as two.
-- **Failure**: random flicker; a crack flashes white at the impact and leaves a visible gap in the tube; the column turns pale; the glow retreats a section at a time toward the electrodes. Anything stacked (water levels, steps, a meter) dies a level at a time.
-- **Chasers and alternate circuits**: arrows and borders fill in 16ths; two outlines of one object in different gases swap on the beat.
-- A slight mains shimmer (±3 %) on everything lit; rain falls at 6–8 m/s; ripples die within a second.
-- Boards and walls never move. Characters move across the facade plane; a sign hanging out from the wall gives them a nearer plane to jump to.
-
-## 6. Camera grammar
-
-| Move | What it expresses | Can serve |
+| Role | Hex | Use |
 |---|---|---|
-| Macro on cold glass or an eye, pulling back | the object is real glass; the moment it strikes | an opening; a character waking |
-| Whip pan along the facade | distance, desire, "over there" | a character seeing its goal |
-| Lateral truck with a hanging sign in front | a street, a route, a sequence | a journey; a list of places |
-| Locked medium | cause and effect, reading time | a mistake; a verdict; a revival |
-| Slow push on one figure | attention, guilt, decision | a reaction |
-| Crane down to puddle level (eye 0.3 m) | the city doubled, urgency | a chase; rain; a mood change |
-| Rise from the reflection to the sign | the real thing behind the image | arrival; a reveal |
-| Pull back and rise to the whole street | everything at once | a chorus; closing time |
-| Tilt down into a still puddle | what remains | an ending |
+| Night wall | #120E14 | background brick base |
+| Mortar | #2A2228 | brick lines |
+| Neon pink | #FF3E9A | main tube colour |
+| Neon cyan | #3EE6FF | second tube colour |
+| Warm white | #FFE9C7 | tube cores, warm signs |
+| Amber | #FFB23E | old-glass amber tubes |
+| Fresh green | #6CFF7A | one accent sign at most |
+| Blockout | #1A1416 | painted-out glass |
 
-- Signs face the camera straight on (lens shift: verticals stay vertical). For a macro, set the eye height to the subject's height so the tubes' stand-off adds no parallax.
-- Screen direction is story: one way out, the other way home. Keep it.
-- Cuts land on beats. Match cuts work on shapes of the same size: a round clock to a round eye, a tube on one sign to the same tube on another.
+Rules: no more than three tube colours in one sign; cores are always near-white; colour light falls on the wall and
+street, never on the sky.
 
-## 7. Sound palette
+## 4. Type and on-screen text
 
-- The medium's own sounds: transformer hum at 100/120 Hz with buzzy harmonics, the click of each flash, relay clacks for chasers and switched frames, crackle for a failing tube, a glass ting and sizzle for a crack, rain on wet asphalt, drips, the plop of a drop in a puddle.
-- **Characters speak in neon**: a creature's breath is the hum with a tremor, footsteps are relay clicks, a landing is a soft thump; no animal voices.
-- Water inside a sign: a falling gurgle for draining, a drip on dry glass, a splash.
-- Music: synthesised city pop / electronic pop at a dance tempo; each sign that strikes plays the next note of a rising line; signs going off play a falling one. Silence is hum: when the music stops, the transformers are left.
-- Mix: foley on cues at or above the music (duck the music under it); one bar of near-silence before the turn of a story lands hard. Master to −14 LUFS, true peak ≤ −1 dB.
+- All words are made of tubes: single-stroke script or monoline caps built from centreline fonts (Monoton or Pacifico
+  outlines converted to a centreline path, or hand-drawn single-stroke letters). Letters connect where a tube would.
+- Letter height 120-260 px; stroke always the tube width; no filled shapes.
+- Small print (opening hours, credits) on a lit painted-wood panel in Barlow Condensed 22 px, warm white.
+- No subtitles over signs; if needed, a thin caption bottom-left in Inter 28 px at 80% opacity.
 
-## 8. Native moves
+## 5. Motion
 
-- **Strike in sequence.** Signs flash on one per beat as the camera passes, or as a character lands on them. *Fits content like:* a route; a list of places; members of a team; steps of a timeline.
-- **Frame-switched character.** A figure moves by one tube per pose on the beat grid. *Fits content like:* a mascot's journey; a gesture; a chase; a small fable.
-- **Strike = life.** The two-flash strike used on a character or object at the emotional peak. *Fits content like:* a revival; a launch; a yes.
-- **Crack and drain.** White flash, a gap in the tube, pale colour, then levels going out one by one. *Fits content like:* a mistake; damage; loss; a running-out countdown.
-- **Alternate circuits.** Two outlines swap on the beat (a bird's wing, a microphone, an eye). *Fits content like:* before/after; two states; a heartbeat.
-- **Chaser.** Segments of an arrow fill in 16ths, and can carry a character like a conveyor. *Fits content like:* direction; progress; flow from A to B.
-- **Puddle-level chase.** The character runs along the base of the wall with its upside-down twin in the water. *Fits content like:* urgency; a return; a race.
-- **One sign left.** Everything switches off but one, doubled in a still puddle. *Fits content like:* closing time; what remains; a single message.
+- Ignition: a tube flickers for 6-10 frames (random on/off with 60% duty), then locks on, halo blooming over 12 frames
+  with softLand easing; a faint electrical stutter of 1-2 frames may recur.
+- Draw reveal: some tubes light along their length like current filling the glass, 12-20 frames.
+- Animated signs use two or three alternating tube states (a waving paw, a blinking eye) switching at exact beats,
+  never tweened.
+- One failing tube: a segment that dims and stutters, then holds steady after a tap.
+- Builds are slow and continuous; no cuts within a sign's life.
+- Never moves: the tubes themselves; signs do not wobble, bounce or scale.
 
-Our demo opens on a macro of cold glass pulling back from the first strike, uses *crack and drain* followed by *strike = life* as its turn and ends on *one sign left*. A new film opens and ends another way: a dark street where one sign comes on by itself, a puddle with nothing in it until a reflection lights, an ending on the whole street switching off at dawn, or a pull back and rise to the whole street.
+## 6. Camera
 
-## 9. Pitfalls of the medium
+- Slow lateral track along the wall, sign to sign, 12-20 frame moves between holds, mostly continuous.
+- A low angle from street level that includes the wet reflection.
+- Close detail of electrodes and clips to show it is real glass, shallow focus.
+- Gentle pull-back at the end to reveal the full storefront glowing in the rain.
 
-- **Flat glowing strokes** look like vector art: always render the cross-section and the board behind.
-- **Wrong gas colours** (a green clear tube, a blue neon): only neon and argon-mercury may be clear.
-- **Hand-guessed hanzi**: strokes in the wrong place, double-backs crossing the character, one tube per stroke with caps everywhere. Lay them over the font.
-- **Tweened or morphing figures** break the medium; so do bright, long afterglows that multiply a character.
-- **Macro bloom**: very close to a lit figure the halo floods the frame; pull back a little or keep most of it unlit.
-- **Low cameras need off-screen content**: a mirror at puddle level shows signs far above the frame; keep them in the layers or frame higher.
-- **A small figure in a wide shot** (≈ 100 px) reads as a streak; use wides for the street's answer, mediums for the character.
-- **Readable text vs flashing**: let a sign settle before it chases.
+## 7. Music
 
-## 10. Engine
+Music-led: synthesized city pop at 112-118 bpm. A warm sawtooth lead with gentle portamento, an electric piano carrying
+seventh chords, a melodic electric bass with octave jumps, tight kick and snare and a synth tom fill into each new
+sign. Key of F major with major-seventh and ninth chords (IVmaj7 - iii7 - vi7 - II7). Each sign strikes on a new bar
+and the lead plays the next phrase as it lights. Silence: the band drops for one bar when the failing tube stutters.
 
-- `demo/lib.js`: `fillet`, `tubeFromStrokes(strokes, {D, z, coat, col, circ, caps})`, `hanzi`, `latin`, `track`.
-- `demo/world.js`: gas colours `GAS`, the street (signs, boards, shopfronts, buildings), `artTube` (a tube from rig output, scaled, flipped, placed).
-- `demo/film.js`: `drawTube` (profile + colour + emission, partial lighting), `strike()` and `circuit()` (switching), character keys (`K_`, `jump`, `run`), the cracked tube, cameras per shot, `window.TEXTS`, `window.EV`.
-- `demo/gl.js`: surfaces and glass shading, wet street, puddles, ripples, post.
-- `demo/tools/art.py` + `sdf.py`: the demo's pose rig and all poses, its fish and props (the demo's subjects; your film draws its own) → `art.json`. `tools/glyphs_build.py` + `glyph_check.py`: neon hanzi on the font skeleton.
-- `demo/audio.py`: synth voices and neon foley driven by `events.json`.
+## 8. Sound
 
-## 11. Variation space
+- Ignition click: a sharp electrical click per tube, then a low 50-60 Hz hum layered quietly (-34 dB) while lit.
+- Rain ambience under the whole film at -30 dB, a passing car hiss once.
+- A soft thump when a big sign locks on.
+- The failing tube buzzes and crackles until tapped.
 
-Decide per film: the street or room (a harbour bar, a night market, a cinema arcade, a pharmacy at 3 a.m.), the signs and words, the characters (any animal, object or mascot that can be drawn as one outline), their hues, the weather, time of night, the route, what goes wrong, tempo and key.
+## 9. Signature moves
 
-- **Structures:** a character's errand along a street and back; two signs that answer each other's flashes across a road; a sign's life from first strike to closing; a countdown where each number is a sign.
-- **Openings:** a macro on cold glass before the first strike; a dark street where one sign comes on by itself; a puddle with nothing in it until a reflection lights.
-- **Endings:** one sign left in a still puddle; the whole street off at dawn; a character walking off the last sign into the dark.
+- One continuous tube that bends into a word, with painted-out joins still visible.
+- A mascot animated purely by alternating tubes on the beat.
+- Light spilling onto brick and shattering into ripples in the wet street.
+- Flicker-to-lock ignitions timed to the music.
+- A stuttering tube that gets a tap and steadies.
 
----
+## 10. Pitfalls
 
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/neon-tubes/DEMO.md). Read it after your treatment exists.
+- Glow without a white core, which reads as blurry cartoon outlines.
+- Sharp corners and filled shapes no glass bender could make.
+- Too many colours, or every element glowing at full strength.
+- Perspective grids and chrome that drift into synthwave.
+- Using real shop names, brands or non-English lettering; invent names and keep text English.
 
+## 11. Building it
 
----
+- 2D canvas with globalCompositeOperation "lighter" for halos; draw each tube as a Path2D, with three stroke passes.
+- Store tube paths as arrays of points with a light state per frame; reveal-by-length uses a dash offset.
+- Wall light: a radial gradient per lit tube on a separate light layer multiplied over the brick.
+- Reflection: draw the sign layer to an offscreen canvas, flip, displace with a ripple map and blur.
+- No external assets needed.
 
-## Stylist layer
+## 12. Range
 
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `UI/CLICK` — search word "click"
-- `AMBIENCE` — search word "rain"
-- `IMPACT/HIT` — search word "thump"
-
-**Motion profile**: camera rig `calm` (kit `motion/motion_pro.js` `RIGS`); continuous, slow builds; typical move 12–20 frames; default curve `softLand`, never linear; text reveal `draw` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: synthesized city pop at a dance tempo; each sign strikes the next note. Write it as notes and play it with kit `audio/synth.py` (Surge XT patches in DawDreamer), space `neon`. Band: lead saw (`Leads/Moogy Saw`), pad epiano (`Keys/DX EP`), bass electric_bass (`Basses/E-Bass`). Drums: kick `Percussion/Kick Tech 1`, snare `Percussion/Snare Tight`, tom `Percussion/Synth Tom 1`. Groove reference `city-pop`. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: none (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- Sample film: "Moonbowl Stays Open" (28 s, music-led). On a rainy brick wall, an invented noodle bar's signs light one
+  per bar: "MOONBOWL" in pink script, a cyan steaming bowl, an amber "OPEN LATE". A neon cat mascot waves its paw on the
+  beat. The tube for the cat's tail stutters and buzzes, the band drops out, a hand-shaped tube taps it, and it locks on
+  as the music returns. The camera pulls back to the whole glowing storefront doubled in the wet street.
+- Shop openings: a new sign lights for the first time.
+- Nightlife music videos: lyrics written in tubes, one line per bar.
+- City and festival night idents.
+- Mascot greetings: a character animated in two-state neon loops.

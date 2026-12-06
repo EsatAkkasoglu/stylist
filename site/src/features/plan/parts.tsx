@@ -22,8 +22,8 @@ export function MarkdownFallback() {
 }
 
 /** a style's real colours as a tiny striped chip */
-export function Swatch({ slug, category = "", className }: { slug: string; category?: string; className?: string }) {
-  const p = paletteOf(slug, category);
+export function Swatch({ slug, className }: { slug: string; className?: string }) {
+  const p = paletteOf(slug);
   const cols = p.colors.length ? p.colors.slice(0, 5) : [p.tint];
   return (
     <span aria-hidden className={cn("flex h-5 w-7 shrink-0 overflow-hidden rounded-[5px] border border-line-strong", className)}>

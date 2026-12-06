@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Self-check film, 3 s: a cube crosses the frame (three.js / WebGL), or a disc (?mode=2d, plain 2D canvas). Our own work. -->
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+<script type="module">
+const q = new URLSearchParams(location.search), W = +q.get('w') || 1920, H = +q.get('h') || 1080, FPS = +q.get('fps') || 30;
+const c = document.getElementById('c'); c.width = W; c.height = H;
+window.frames = Math.round(3 * FPS);
+const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+try {
+  if (q.get('mode') === '2d') {
+    const g = c.getContext('2d');
+    window.renderFrame = f => {
+      const t = f / (window.frames - 1);
+      g.fillStyle = '#14161c'; g.fillRect(0, 0, W, H);
+      g.fillStyle = '#f2b544'; g.beginPath(); g.arc(W * (.15 + .7 * ease(t)), H / 2, H * .12, 0, 7); g.fill();
+    };
+  } else {
+    const THREE = await import('three');
+    const r = new THREE.WebGLRenderer({ canvas: c, antialias: true }); r.setSize(W, H, false);
+    const scene = new THREE.Scene(); scene.background = new THREE.Color('#14161c');
+    const cam = new THREE.PerspectiveCamera(35, W / H, .1, 100); cam.position.set(0, 1.2, 9); cam.lookAt(0, 0, 0);
+    const cube = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.6, 1.6), new THREE.MeshStandardMaterial({ color: '#f2b544', roughness: .45 }));
+    scene.add(cube, new THREE.HemisphereLight('#dfe8ff', '#202020', 1.2));
+    const key = new THREE.DirectionalLight('#ffffff', 2.2); key.position.set(3, 5, 4); scene.add(key);
+    window.renderFrame = f => {
+      const t = f / (window.frames - 1);
+      cube.position.x = -4 + 8 * ease(t); cube.rotation.set(.5, t * Math.PI * 1.5, .2);
+      r.render(scene, cam);
+    };
+  }
+  window.ready = true;
+} catch (e) { window.err = e; }
+</script>

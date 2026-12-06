@@ -1,0 +1,59 @@
+{
+  "slug": "liminal-footage",
+  "name": "Liminal Found Footage",
+  "category": "Film & Tape",
+  "pitch": "A found camcorder tape walks through empty fluorescent rooms where the notices slowly stop making sense and the timestamp is the only witness.",
+  "uses": [
+    "Horror",
+    "Mystery & ARG",
+    "Game teasers"
+  ],
+  "format": "art",
+  "needs_images": false,
+  "film": {
+    "title": "Now Serving 000",
+    "logline": "A tape from a lost-property bin films an endless waiting room where the ticket display counts down, every corner returns to the same machine, and the camera is finally left recording an empty chair as the number reaches zero."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "DESIGNED/CHIME",
+        "query": "chime"
+      },
+      {
+        "role": "IMPACT/HIT",
+        "query": "thud"
+      },
+      {
+        "role": "FOLEY/PAPER",
+        "query": "rustles"
+      },
+      {
+        "role": "UI/CLICK",
+        "query": "ticks"
+      }
+    ],
+    "motion": {
+      "cuts": "slide / whip pan, period grammar",
+      "rig": "calm",
+      "move_frames": [
+        8,
+        12
+      ],
+      "ease": "accelExit",
+      "reveal": "focus",
+      "mblur": true
+    },
+    "three_d": "none",
+    "score": {
+      "genre": "none"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: no score: music only inside the world (hold music, PA jingle), filtered.",
+    "hidden": false
+  }
+}

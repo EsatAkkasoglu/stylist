@@ -1,0 +1,68 @@
+{
+  "slug": "truck-ornament",
+  "name": "Painted Road Ornament",
+  "category": "Traditional Crafts",
+  "pitch": "A long-haul lorry's hand-painted panels come alive on a mountain road: a peacock fans out, mirror inlay flashes and the chain fringe swings to the drum.",
+  "uses": [
+    "Music videos",
+    "Road and travel films",
+    "Street-food and festival promos",
+    "Idents"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "film": {
+    "title": "Hairpin to Market",
+    "logline": "A painted eye on a lorry's bumper blinks as the engine starts, its panels come alive on a hairpin climb, mirror work catches headlights through the night, and at a dawn market the driver adds one new painted panel."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "FOLEY/MECHANICAL",
+        "query": "chain"
+      },
+      {
+        "role": "DESIGNED/CHIME",
+        "query": "bells"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "road"
+      },
+      {
+        "role": "MISC",
+        "query": "horn"
+      }
+    ],
+    "motion": {
+      "cuts": "ride the road; push into a panel to change world",
+      "rig": "lively",
+      "move_frames": [
+        8,
+        14
+      ],
+      "ease": "snapSettle",
+      "reveal": "wipe",
+      "mblur": true
+    },
+    "three_d": "A",
+    "score": {
+      "genre": "folk-acoustic",
+      "band": {
+        "lead": "accordion",
+        "counter": "strumstick",
+        "pad": "organ_soft",
+        "bass": "contrabass_pizz",
+        "sparkle": "hand_chimes"
+      },
+      "space": "small-room",
+      "drums": "hand"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": ""
+  }
+}

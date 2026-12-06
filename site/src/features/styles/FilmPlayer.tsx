@@ -1,5 +1,6 @@
-// The whole sample film in a dark room over the page: native controls (incl. full screen), Turkish subtitles on by
-// default where the film is dubbed, and the CC BY credit the lemo films require, with what Stylist changed.
+// The whole sample film in a dark room over the page: native controls (incl. full screen), subtitle tracks (our own
+// English films: English on by default, Turkish second; legacy dubs: Turkish), and for legacy films the CC BY credit
+// they require, with what Stylist changed.
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "motion/react";
@@ -49,10 +50,10 @@ export function FilmPlayer({ p, name, onClose }: { p: Preview; name: string; onC
         </div>
         {/* crossOrigin: the films live on R2; a cross-origin subtitle track only loads in CORS mode */}
         <div className="relative">
-          <video key={attempt} ref={video} src={p.full} poster={p.poster} controls autoPlay playsInline preload="auto" crossOrigin="anonymous"
+          <video key={attempt} ref={video} src={p.full} poster={p.poster} controls autoPlay playsInline preload="metadata" crossOrigin="anonymous"
             onError={() => setFailed(true)} onPlaying={() => setFailed(false)}
             className="aspect-video w-full rounded-xl bg-black">
-            {p.vtt && <track kind="subtitles" srcLang="tr" label="Türkçe" src={p.vtt} default />}
+            {p.tracks.map(t => <track key={t.lang} kind="subtitles" srcLang={t.lang} label={t.label} src={t.src} default={t.default} />)}
           </video>
           {failed && (
             <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-xl bg-black/80 text-center">
@@ -65,17 +66,19 @@ export function FilmPlayer({ p, name, onClose }: { p: Preview; name: string; onC
           )}
         </div>
         <div className="text-xs leading-relaxed text-bone-3">
-          <p>
-            Örnek film: <a href={LEMO_CREDIT.repo} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-bone">{LEMO_CREDIT.author}</a>,{" "}
-            <a href={LEMO_CREDIT.licenceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-bone">{LEMO_CREDIT.licence}</a>.
-            {p.dub ? " Değiştirildi: Türkçe seslendirme (yapay zekâ ile üretildi) ve altyazı eklendi, 720p'ye kodlandı." : p.subs ? " Değiştirildi: Türkçe altyazı eklendi, 720p'ye kodlandı." : " Değiştirildi: 720p'ye kodlandı."} Ekrandaki yazılar özgün filmdeki gibidir.
-          </p>
-          {p.credits && (
+          {p.lang ? <p>Örnek film: AstroCom Stylist ile kodla yapıldı.</p> : p.dub && <p>Türkçe seslendirme yapay zekâ ile üretildi.</p>}
+          {/* legacy films: the CC BY 4.0 credit (author, licence, link, changes) stays complete, in the DOM, behind the closed disclosure */}
+          {(p.credits || !p.lang) && (
             <details className="group mt-1.5">
               <summary className="inline-flex cursor-pointer list-none items-center gap-1 select-none hover:text-bone [&::-webkit-details-marker]:hidden">
                 <ChevronRight aria-hidden className="size-3.5 transition-transform group-open:rotate-90" />Filmin kaynakları
               </summary>
-              <pre lang="en" className="mt-1.5 font-sans text-xs whitespace-pre-wrap text-bone-2">{p.credits}</pre>
+              {!p.lang && <p className="mt-1.5 text-bone-2">
+                Örnek film: <a href={LEMO_CREDIT.repo} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-bone">{LEMO_CREDIT.author}</a>,{" "}
+                <a href={LEMO_CREDIT.licenceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-bone">{LEMO_CREDIT.licence}</a>.
+                {p.dub ? " Değiştirildi: Türkçe seslendirme (yapay zekâ ile üretildi) ve altyazı eklendi, 720p'ye kodlandı." : p.subs ? " Değiştirildi: Türkçe altyazı eklendi, 720p'ye kodlandı." : " Değiştirildi: 720p'ye kodlandı."} Ekrandaki yazılar özgün filmdeki gibidir.
+              </p>}
+              {p.credits && <pre lang="en" className="mt-1.5 font-sans text-xs whitespace-pre-wrap text-bone-2">{p.credits}</pre>}
             </details>
           )}
         </div>

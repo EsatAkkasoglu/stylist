@@ -1,0 +1,67 @@
+{
+  "slug": "refractive-glass",
+  "name": "Refractive Interface Glass",
+  "category": "Screens & Interfaces",
+  "pitch": "An app's panels are thick sheets of clear glass that bend the photo behind them, and their edges catch light as the phone tilts.",
+  "uses": [
+    "App and feature launches",
+    "UI keynote segments",
+    "SaaS onboarding"
+  ],
+  "format": "promo",
+  "needs_images": false,
+  "film": {
+    "title": "Tidyfall",
+    "logline": "The invented to-do app Tidyfall opens over a sunrise photo, a glass panel slides up and bends the sky, finished tasks merge like water droplets, a tilt runs light around the edges, and the panel shrinks into a glass app icon."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "UI/CLICK",
+        "query": "soft click"
+      },
+      {
+        "role": "DESIGNED/CHIME",
+        "query": "chime"
+      },
+      {
+        "role": "MISC",
+        "query": "water drop"
+      },
+      {
+        "role": "FOLEY/MECHANICAL",
+        "query": "glass tap"
+      }
+    ],
+    "motion": {
+      "cuts": "continuous; glass slides and morphs instead of cuts",
+      "rig": "calm",
+      "move_frames": [
+        10,
+        16
+      ],
+      "ease": "snapSettle",
+      "reveal": "rise",
+      "mblur": true
+    },
+    "three_d": "A",
+    "score": {
+      "genre": "minimal-pulse",
+      "band": {
+        "lead": "piano",
+        "counter": "celesta",
+        "pad": "cellos",
+        "pulse": "harp",
+        "bass": "upright",
+        "sparkle": "glockenspiel"
+      },
+      "space": "vintage-hall"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": ""
+  }
+}

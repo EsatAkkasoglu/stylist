@@ -1,0 +1,69 @@
+{
+  "slug": "grid-sunset",
+  "name": "Grid Sunset",
+  "category": "Light & Lines",
+  "pitch": "A night drive across an endless glowing grid toward a striped sun that never sets, with wireframe mountains, palm silhouettes and chrome lettering on the horizon.",
+  "uses": [
+    "Electronic music videos",
+    "Retro game trailers",
+    "Event visuals and idents"
+  ],
+  "format": "music-led",
+  "needs_images": false,
+  "film": {
+    "title": "Afterglow Mile",
+    "logline": "A car silhouette drives across a streaming grid as the sun's stripes lift one per beat and the mountains flare on the snare, then at the drop the road bends up into the sky and the chrome title Afterglow Mile rises in front of the sun."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "DESIGNED/CHIME",
+        "query": "synth chime"
+      },
+      {
+        "role": "DESIGNED/RISER",
+        "query": "riser"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "night wind"
+      },
+      {
+        "role": "FOLEY/MECHANICAL",
+        "query": "engine hum"
+      }
+    ],
+    "motion": {
+      "cuts": "one continuous drive, at most one cut on a downbeat",
+      "rig": "calm",
+      "move_frames": [
+        16,
+        32
+      ],
+      "ease": "softLand",
+      "reveal": "rise",
+      "mblur": true
+    },
+    "three_d": "B",
+    "score": {
+      "genre": "synthwave",
+      "band": {
+        "lead": "electric_guitar",
+        "pad": "organ",
+        "pulse": "harp",
+        "bass": "electric_bass",
+        "sparkle": "vibraphone_hard"
+      },
+      "space": "tape",
+      "key": "A",
+      "mode": "minor",
+      "engine": "synth"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": "Music: hand-written arpeggio, never a preset; gated snare, side-chained bass; pad answers a third below the lead. About 100 BPM. Synth parts: lead, sawtooth lead, hand-written; pad, warm analog pad a third below the lead; pulse, plucked sixteenth-note arpeggio; bass, side-chained saw bass."
+  }
+}

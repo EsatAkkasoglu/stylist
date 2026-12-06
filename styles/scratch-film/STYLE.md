@@ -1,137 +1,125 @@
-<!-- Stylist edition of lemo-opuscar `scratch-film` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Scratch Film — Style Prompt
+# Scratch Film
 
-> Direct animation: every picture looks scratched through black emulsion with a needle and tinted with transparent dye, redrawn by hand fifteen times a second and projected. Black is the ground; everything bright is a cut. Lines boil from drawing to drawing, light glows through every cut, colour lies in the grooves like dye.
-> References (grammar only): the direct-animation tradition (films scratched and painted straight onto the film stock, without a camera), its boiling line and its light through the cut. Take the look of the marks and the projected glow; never copy a frame, a character or a score from any existing film, and never name one.
+> Glowing lines cut by hand into black film emulsion, trembling on every frame, where light is hatching and a single scratched mark can pull back into a whole glowing world.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-These define the style; keep all of them.
+Direct animation on film: the image is scratched into black emulsion, so every line is light coming through a cut
+and it trembles slightly from drawing to drawing. Colour is dye brushed onto the clear areas afterwards. Light is
+drawn as hatching; shadow is what is left uncut. The feeling is intimate and nocturnal: small adventures told in
+the dark by someone holding a needle.
 
-- **Black is the ground, light is a cut.** The frame is warm black emulsion. Everything bright is a scratch (one cream colour); everything coloured is transparent dye laid in or beside the cuts. A bright area is dense hatching, never a flat fill.
-- **The line boils.** Each drawing is redrawn with a new hand tremble at 15 drawings a second: several near-parallel passes per line, uneven width, skips, chipped edges, an overshoot tail. Even a held frame moves.
-- **The whole frame is the drawing.** Sea, sky, a room, a map: the world itself is scratched and dyed, edge to edge. The style is not a strip of film shown inside a scene.
-- **The cut is visible.** Marks appear behind a hot point (a white core, a glow, chips flying): the act of making is part of the picture.
+It is not:
+- **Neon or glow-line motion graphics**: no clean vector strokes, no bloom halos and no gradients. Lines are
+  irregular cuts with ragged edges.
+- **Chalkboard**: the ground is pure black film, not slate, and lines are thin incisions, not dusty strokes.
 
-Not a chalkboard or whiteboard explainer (no flat board, no clean vector strokes), not Ink Wash (no wet tonal washes, no paper), not ASCII / CRT (no raster, no character cells), not a neon sign (no tubes), not a collage (no photographs). Film props are not the subject: perforations, frame lines, film strips, projectors and countdown leaders appear only if a story is about film itself, never as decoration.
+## 2. Materials and rendering
 
-## 2. Materials & rendering
+- **Ground**: black emulsion `#050505` with a very faint brown base showing in worn areas (2 % noise).
+- **Cut line**: 1.5-3 px, the core near-white with a slightly warm edge, and a ragged width (noise along the
+  stroke, +-35 %). Ends are pointed where the needle lifted. Small chips of 1-2 px sit beside lines at random.
+- **Tremble**: each drawing reseeds a displacement of 0.8-1.5 px along each line's normal, plus a per-frame random
+  rotation of +-0.3 deg for the whole frame.
+- **Dye**: translucent colour brushed into cut areas. It floods slightly over the edges, has uneven density
+  (60-90 % alpha) and leaves brush streaks along one direction.
+- **Hatching is light**: a light source is a field of parallel cuts (spacing 4-7 px); an uncut shape inside it reads
+  as a shadow, and filling the shape with hatching makes the shadow vanish.
+- **Specks**: dust and scratches run vertically through the whole film (one long scratch every 3 s, a few specks
+  each frame) and step with the drawings.
+- **Glow**: no bloom filter. A switched-on light is a dense star of short cuts with a 2-frame flash of extra cuts.
 
-Reference: how our engine does it (`demo/js/base.js`); another stack is fine if the marks read the same.
+## 3. Colour
 
-- **Layers.** One 2D canvas per frame: a mottled emulsion plate (warm and cool blotches, a rotating set of four), the scene's marks in painter's order, then the light pass: two blurred additive copies for halation (about 9 px and 28 px at 1080p), dust specks and short curls, a corner falloff, a one-drawing flicker, a weave of about 1 px, grain added at mastering. No long vertical hairlines (they read as film damage).
-- **The needle line** (`scratch`): a Catmull-Rom path resampled in screen space, 2–3 passes offset by the tremble, width varying along the stroke, about 1 % skips, small triangular chips on heavy lines, a thin overshoot tail. Width follows the picture's scale; the tremble is in screen pixels (about 0.7 × width, capped at 5 px), so a close-up and a wide shot both look hand-cut.
-- **Dye** (`dye`): 4–8 thin translucent bristles along a path, tapered at both ends: reflections, rays, wakes.
-- **Fills** (`hatch`): back-and-forth zigzag hatching that overshoots the outline, two passes at different angles. Large light (a sky, a glow from above) is several sparse hatch layers stacked into a gradient, or drawn on its own layer and faded with a gradient mask; never stepped bands (they read as film frames).
-- **Text as cuts.** Words are rendered once as images with thin skips through them and cut in left to right behind the hot point; they tremble by less than a pixel and are never re-lettered per drawing.
-- **Depth.** Depth of field is a blurred copy masked by a disc around the subject; background creatures can be drawn on their own layer and blurred. Keep blur ≤ 5 px on bright hatching or it melts into a flat fill.
+| Hex | Role |
+|---|---|
+| `#050505` | emulsion black |
+| `#F4EEDC` | cut light, the main line colour |
+| `#F2B134` | amber dye, warm lights and the hot point |
+| `#3FA7C9` | cyan dye, water and night air |
+| `#D9534F` | red dye, danger and the single accent |
+| `#7BC47F` | green dye, life |
 
-## 3. Colour logic
+Rules: at most two dyes per shot. Most of the frame stays black. Dye never covers more than about 15 % of the frame;
+the cut line is the image, and dye only stains it.
 
-- Ground: warm black `#050403` with brown and blue mottles; never grey.
-- Light: one cream `#FFF4DC` for every cut. Strong light (a sun, a glow from above, the hot point) is the same cream, denser.
-- Dye: a few transparent colours laid by hand, alpha 0.5–0.9, always with cream lines on top. **One dye, one kind of thing, for the whole film.** Our demo: teal `#1FB39A` the hero, blue `#2F86FF` living light, red `#FF3220` danger, yellow `#FFC81C` sun and moon, green `#46D65A` small food.
-- Values: black dominates (≥ 50 % of most frames); the brightest point is a fresh cut or a light source.
+## 4. Type and on-screen text
 
-## 4. Type & subtitles
+- Words belong to the drawing: a depth figure beside a scratched ruler, a title cut into the dark. No boxes, no
+  outlines and no drop shadows.
+- **Faces** (OFL): Jost 800 for titles, rendered as outlines filled with diagonal cuts; Space Mono Bold for numbers;
+  Kalam for hand notes. Any face with the same roles works.
+- **Subtitles** sit low left, one English line in cream on the black ground, revealed left to right in about 0.3 s.
+  Cap height is at least 30 px for anything the viewer must read. Hold for at least max(1.8 s, speech + 0.6 s).
 
-- Words belong to the drawing: a depth figure beside a scratched ruler, a title cut into the dark. No boxes, no outlines, no drop shadows.
-- Faces (all OFL): a heavy geometric sans filled with diagonal cuts for titles (Jost 800), a sturdy mono for numbers (IBM Plex Mono SemiBold), a marker-like Chinese face (LXGW Marker Gothic). These are references; any face with the same roles works.
-- Subtitles sit low left, Chinese above English, cream on the black ground, revealed left to right in about 0.3 s. Cap height ≥ 30 px for anything the viewer must read.
-
-## 5. Motion quality
+## 5. Motion
 
 - Everything steps on twos: 15 drawings a second at 30 fps. Each drawing reseeds the tremble.
-- Camera moves and characters move on the same steps; a stepped camera is part of the look, but keep it smooth in time (eased), not jerky in position.
-- Cuts appear progressively behind the hot point; dye sweeps in behind a brush edge; lights switch on with a short bloom.
-- Characters: anticipation, a flick, follow-through (2–4 drawing anticipation, big poses held 4–6 drawings).
-- At a cut between shots, nothing jumps: the same subject keeps its place, size and angle across the cut, new elements come in after it.
+- Camera moves and characters step on the same drawings; keep the camera smooth in time (eased), not jerky in
+  position.
+- **Scratch-in**: cuts appear progressively behind a hot point (a small amber spark) that travels at 400-900 px/s;
+  dye sweeps in behind a brush edge; lights switch on with a short burst.
+- **Characters**: anticipation, a flick, follow-through. 2-4 drawings of anticipation and big poses held for 4-6
+  drawings.
+- **Never moves**: the line weight of a held drawing (only the tremble changes) and the vertical scratch direction.
 
-## 6. Camera grammar
+## 6. Camera
 
-| Move | What it expresses | Can serve |
-|---|---|---|
-| a mark cut live, the camera still | something being made | a first line, a title, a signature, a correction |
-| one continuous log-scale pull from one mark to a whole place | scale; "all of this from that" | a reveal, a system, a crowd |
-| a descent or climb past a scratched ruler | distance, depth, time | a journey, a countdown, a timeline |
-| tracking alongside, specks streaming in parallax | travel, effort | a climb, a chase, a commute |
-| from below into hatched light, the subject a black silhouette | exposure, being seen | danger, a reveal, a spotlight |
-| split screen, two views on one beat | cause and effect | action and its result, plan and outcome |
+- **A mark cut live, camera still**: something being made; a first line, a title, a signature.
+- **One continuous log-scale pull from one mark to a whole place**: "all of this from that".
+- **A descent or climb past a scratched ruler**: distance, depth, time.
+- **Tracking alongside, specks streaming in parallax**: travel and effort.
+- **From below into hatched light, the subject a black silhouette**: exposure, being seen.
+- **Split screen, two views on one beat**: cause and effect.
+- Transitions happen inside the medium: a cut line that becomes a divider, a push into a point of light, a pull to a
+  wide shot. No wipes, no page turns, no white flashes.
 
-- Keep the subject ≥ 1/3 of the frame; never hold a frame that is mostly empty black for more than a second without a mark being made.
-- Transitions happen inside the medium: a cut line that becomes a divider, a push into a point of light, a pull to a wide shot. No wipes, no page turns, no white flashes.
+## 7. Music
 
-## 7. Sound palette
+Music-led. The score is hand-made and sparse at 84-96 bpm: struck vibraphone as the pad, bowed vibraphone as the
+singing lead, glockenspiel for sparkle, pizzicato contrabass and a woodblock or log drum ticking the drawings.
+No piano and no violins. Harmony is suspended (sus2 and sus4 chords) over a pedal note, resolving to a plain major
+chord only when the light comes on.
 
-Reference, not rule:
-- **Hand-made instruments**: struck and bowed vibraphone, glockenspiel for each new light, pizzicato double bass, log drum for a threat, brushes. Avoid generic piano and strings.
-- **The cut is heard**: a gritty high scrape with a thin wandering squeal, a dry tick per small mark.
-- **Drawn tones**: a sine read at 24 drawings a second flutters like a hand-drawn sound stripe; good under each light that switches on.
-- **Silence**: cutting all music before a key moment is the strongest accent; the first sound after it should be a mark being made.
+Arc: a single woodblock tick per drawing pair to open; the bowed vibraphone enters when the first character is cut;
+the bass walks under the descent; at the pull to thousands of lights, glockenspiel notes fire one per light.
+Silence: total silence for the 1 s before the light switches on.
 
-## 8. Native moves
+## 8. Sound
 
-- **Scratch-in.** A line or a whole character cut live behind the hot point. *Fits content like:* a title; a first diagram line; a character being born; a correction.
-- **Hatching is light.** A light source is a field of hatching; an uncut shape inside it is a shadow; hatching that fills the shape makes the shadow vanish. *Fits content like:* a searchlight; being seen; switching something on.
-- **One mark to a whole place.** A single drawn subject becomes one of thousands of glowing points in one continuous pull, each level of detail appearing only while it suits the frame. *Fits content like:* a city's population; crowds; networks; "you are not alone".
-- **Lights on, one by one.** A row of dots each switching on with a bloom and a note. *Fits content like:* a sequence; a count; a signal; a city at dusk.
-- **A cut across the horizon.** The scene's key line (a horizon, a road, a timeline) cut from one edge to the other, opening and closing a film.
+- A dry tick on the drawing grid during scratch-ins, -24 dB.
+- A faint projector purr at -34 dB.
+- Small pitched notes for lights switching on (from the score's key).
+- Nothing else. The film is quiet; the image is loud.
 
-Our demo opens on *a cut across the horizon*, uses *hatching is light* and *lights on, one by one* as its turn and *one mark to a whole place* as its climax, and ends on the horizon line again with every light gone dark but one point. A new film opens and ends another way: a title cut letter by letter, a split screen with two views on one beat, a single point of light pushed into, or an ending on the last mark held until the dust settles.
+## 9. Signature moves
 
-## 9. Pitfalls of the medium
+- **Scratch-in**: a line or a whole character cut live behind the hot point.
+- **Hatching is light**: a light is a field of hatching, and filling a silhouette with cuts makes its shadow vanish.
+- **One mark to a whole place**: a single drawn subject becomes one of thousands of glowing points in one pull.
+- **Lights on, one by one**: a row of dots each switching on with a burst and a note.
+- **A cut across the horizon**: the key line cut from one edge to the other, opening and closing the film.
 
-- Flat bright areas look digital: always hatch; stack sparse layers for gradients.
-- Large light drawn as segments or bands reads as film frames: fade it with a mask instead.
-- Tremble scaled with zoom shakes macros and blurs wide shots: tremble in screen pixels, width from the picture.
-- Boiling text becomes unreadable: tremble ≤ 1 px on text, never re-letter a word per drawing.
-- Too many full characters overlapping on screen turn into noise: fewer, smaller, placed by hand around the hero.
-- Particles positioned by speed × absolute time jump whenever the speed changes: offset them by the camera's displacement instead.
-- A crowd of glowing points generated in boxes shows the box edges: use soft (Gaussian) distributions per level of detail.
+## 10. Pitfalls
 
-## 10. Engine
+- Clean vector lines with no tremble, or tremble so large it shakes.
+- Bloom, glow filters and soft gradients.
+- Dye flooding the frame until it stops reading as black film.
+- Smooth 30 fps motion on ones: it loses the hand.
+- Wipes and white flashes.
+- Text in boxes.
 
-- `demo/js/base.js`: maths, `scratch`, `dye`, `hatch`, `glow`, emulsion / dust / grain plates.
-- `demo/js/creatures.js`: characters drawn in their own units and mapped anywhere (`MAPF`); a scratch-in order for the hero; a silhouette that is filled segment by segment.
-- `demo/js/main.js`: `render(t)` stepping on twos, depth of field, halation, dust, flicker, weave, subtitles, `TEXTS`, `EV`.
-- Minimal example, not in the demo: a horizon cut left to right on black, with a hatched sun.
+## 11. Building it
 
-```js
-const hz = 600, p = eo(seg(t, 0, 1));                       // cut the horizon in one second
-const P = []; for (let x = -30; x <= -30 + (W + 60) * p; x += 30) P.push([x, hz + 1.5 * Math.sin(x * .02 + dn)]);
-scratch(P, { w: 4, tail: false }); if (p < 1) tipSpark(...P[P.length - 1], dn, 46);
-hatch(ringPts(1200, hz - 60, 66, 66, 30), YEL, { gap: 6, a: .85, ang: .5, lw: [1.4, 3.4] });
-```
+2D canvas at 30 fps with a drawing clock at 15 Hz. Every shape is a polyline list; rendering applies a seeded
+per-drawing displacement and a ragged width profile, strokes drawn in `lighter` composite on black. Hatching fields
+are generated per light (parallel line sets clipped by shadow polygons). A log-scale camera transform serves the
+one-mark-to-many pull (levels of detail appear only within their size range). Fully procedural.
 
-## 11. Variation space
+## 12. Range
 
-Decide per film: what is scratched (a creature, a map, a machine, letters), which dyes mean what, how much of the world is shown, tempo and instruments, whether the camera travels or stays.
-
-- **Structures:** one journey ending in a scale reveal; a countdown of lights; a call and response between two drawn voices; a map growing line by line.
-- **Openings:** a horizon cut across the black; a single point of light pushed into; a title cut letter by letter.
-- **Endings:** the opening line cut again in another colour; everything that glowed going dark but one point; the last mark held until the dust settles.
-
----
-
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/scratch-film/DEMO.md). Read it after your treatment exists.
-
-
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `UI/CLICK` — search word "tick"
-
-**Motion profile**: camera rig `editorial` (kit `motion/motion_pro.js` `RIGS`); slide / whip pan, period grammar; typical move 8–12 frames; default curve `accelExit`, never linear; text reveal `focus` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: hand-made: struck and bowed vibraphone, pizzicato bass, log drum. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead vibraphone_bowed (GM 11), pad vibraphone (GM 11), pulse glockenspiel (GM 9), bass contrabass_pizz (GM 32), sparkle glockenspiel (GM 9). Drums: woodblock (GM 115). Groove reference `minimal-pulse`; never piano, violins. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: none (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- **Night story**: a firefly's route home through a sleeping town.
+- **Systems explainer**: one sensor's signal multiplied into a whole network.
+- **Music video**: lines cut to every note of a sparse song.
+- **Ocean or cave film**: a descent past a depth ruler into the dark.
+- **Title sequence**: a name cut live across the horizon.

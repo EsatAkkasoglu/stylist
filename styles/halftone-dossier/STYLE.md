@@ -1,145 +1,113 @@
-<!-- Stylist edition of lemo-opuscar `halftone-dossier` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Halftone Dossier — Style Prompt
+# Halftone Dossier
 
-> A retro print case file: cream archive paper, overprinted halftone dots in a few flat inks, huge heavy headlines with misregistered shadows, rubber stamps that slam, and thick-outlined characters. The film is a file that is read out one exhibit at a time.
-> References (grammar only, never copy): Ben-Day-dot pop-art printing (Roy Lichtenstein era comics) for dot density as shading; riso/offset overprint zines for multiply layers and misregistration; police mugshot height charts and case-file folders for the framing device; Japanese variety-show telop captions for the keyword-highlight caption bar.
+> Coarse halftone dots, off-register overprint and a rubber stamp turn a small household mystery into a mock case file.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-- **The whole film is paper.** A warm cream sheet with low-frequency mottling, fine grain, a vignette and a fold; dark scenes are printed on it too, never glowing.
-- **Shading is never a gradient**: it is halftone dots whose size follows a density field. Two or three dot layers at different screen angles overprint (multiply); that is the "printed" feel.
-- **Bureaucratic apparatus**: case numbers, file chips, numbered exhibits, height charts, name plates, stamps. Their seriousness is the frame; the subject can be grave or trivial.
-- **Loud but readable**: one idea per 2–4 s card, one big headline, one visual gag or exhibit, one caption line.
+A tabloid case file printed on cheap paper: big halftone dots, two inks slightly out of register, a black-weight
+headline and a stamp that slams the verdict. Small, silly subjects get the full investigation treatment.
+The feeling is deadpan comedy with punch.
+It is not a gritty crime thriller (no blood, no real crimes, no dark noir lighting) and not a clean pop-art pastiche
+of famous paintings. It is a printed dossier, used for laughs.
 
-Not Risograph (no grainy two-ink riso texture as the whole look, no zine collage), not Swiss motion (no grid-driven kinetic type on white), not Rhythm Game Show (no candy sets, no rhythm-game rounds). Dots, paper and stamps must be visible in every frame.
+## 2. Materials and rendering
 
-## 2. Materials & rendering
+- Paper: off-white newsprint with grain (fbm noise, 5 % value), faint fold creases and a few ink specks.
+- Halftone: images are converted to round dots on a 45 degree grid, cell size 10-16 px at 1080p, dot radius driven by luminance; a second ink screen at 15 degrees.
+- Misregistration: the overprint ink is offset +8/+8 px and composited with multiply; offsets are fixed per shot, not jittered every frame.
+- Characters and objects: thick 4 px ink outlines with line boil at about 10 fps (re-seeded noise displacement of 1-1.5 px), fills as halftone.
+- Folder props: a manila folder edge, paper clips, a height chart, string and pins, all flat drawn.
+- Stamp: a rough rectangular border with ink starvation (noise mask removes 10-20 % of pixels), rotated 3-8 degrees.
+- Flash: a white overlay frame at up to 0.95 opacity decaying to 0 over 6 frames (capped at 0.5 for big hits).
 
-- **Paper layer** (canvas, multiply over everything, built once): an upscaled random tile for mottling, per-pixel noise with a slight warm bias, a radial vignette, a faint centre fold.
-- **Grain layer** (per frame): a few hundred paper-coloured specks and fewer ink specks, reseeded every 2 frames: dust on the print, not film grain.
-- **Halftone**: a rotated grid of circles drawn as one path; step 20–26 px; screen angle different per layer; radius = density × step × k with k 0.6–0.72 (around 0.7 dots merge into solid ink). Density fields: radial (halos, blooms, corner glows), edge (dots crowding the frame border), linear ramps ("lit from above"). The second layer is multiplied so inks overprint.
-- **Halftone-filled numerals and shapes**: a flat fill overprinted with a darker halftone clipped to the glyph; giant numerals may bleed off the frame.
-- **Line boil**: turbulence displacement (small, ~5 px) reseeded ~10×/s plus a fine ink-grain mask that eats a little of every fill. Characters and hand-drawn props only; **never** on text, halftone, HUD or captions.
-- **Characters**: chunky shapes with a heavy ink outline (~7 px), flat fills, a lighter belly or face area, glossy eyes (ink ellipse + two highlights) that can squint, blink or close into a happy arc. One head rig shared by all body poses.
-- **Stamps**: a double rounded rectangle and bold text through a coarse ink-grain + displacement filter so edges are rough and the ink mottled; ~93 % opacity, tilted ±10°.
-- **Props**: starbursts, speech bubbles, confetti, radial rays, sticky notes, folders, clocks: all flat fill + ink outline.
+## 3. Colour
 
-## 3. Colour logic
+- `#F1EBDD` newsprint (background)
+- `#1A1A1A` press black (outlines, headline, dots)
+- `#E8412C` tabloid red (overprint ink, stamp)
+- `#2AA7C9` process cyan (second overprint, rarely)
+- `#F7D046` caution yellow (highlight tape, exhibit tags)
+- `#A6998A` folder grey-brown (props, rulers)
+- Rule: black plus one ink per shot; red and cyan never both at full strength in one frame. Mixes come only from multiply overprint.
 
-- **A paper ground, one dark ink, and four or five flat spot inks.** The dark ink (navy, black-brown or deep green) carries every outline, body text and the caption bar, and is the fade-out colour.
-- One ink is the **overprint shadow** colour (misregistration offsets, caption shadows); one is the **highlight** for keywords and numerals; one warm red is reserved for stamps and alarms.
-- Flat inks only. No gradients, no transparency ramps; tone comes from dot size and overprint.
-- **Night or "secret" scenes** switch to a dark ink ground with a lighter dot layer of the same family, still multiplied by the paper.
-- Characters may own one or two local colours (fur, clothing) that appear nowhere else.
-- Example palettes: cream / navy / cobalt / hot pink / yellow / red; manila / sepia-black / teal / mustard / vermilion; off-white / forest green / tomato / sky / ochre.
+## 4. Type and on-screen text
 
-## 4. Type & subtitles
+- Headlines: a black slab serif such as Alfa Slab One, 100-230 px, left-aligned at the margin, with a red misregistration shadow (+8/+8 px, multiply).
+- Names, big numbers, times: Bagel Fat One.
+- Interjections: Gochi Hand or Patrick Hand in paper fill with a thick ink stroke and offset shadow.
+- Case numbers, dates, rulers: JetBrains Mono 800, 22-32 px.
+- Headlines pop per character: each glyph drops 30-100 px and squashes in, stagger 0.05-0.08 s.
+- Subtitles: a paper strip with a 3 px ink border, JetBrains Mono 600 32 px, bottom left. Hold at least max(1.8 s, speech + 0.6 s).
 
-- **Headlines**: a black-weight serif (e.g. Noto Serif SC 900 for CJK; a black slab for Latin), 100–230 px, left-aligned near the margin, with a **misregistration shadow** (+8/+8 px in the overprint ink, multiplied).
-- **Display / numerals**: a fat rounded display face (e.g. Bagel Fat One) for names, big numbers, times.
-- **Interjections**: a playful hand face (e.g. ZCOOL KuaiLe), paper fill with a thick ink stroke and an offset shadow.
-- **Data / HUD**: a heavy monospace (e.g. JetBrains Mono 800) for case numbers, dates, rulers, file names.
-- **Captions and stamps**: a black-weight sans.
-- **Cards are the subtitles.** A headline per beat, plus a **caption bar**: a dark-ink rounded pill with an overprint-ink offset shadow, paper-coloured text, the **keyword in the highlight ink**. It pops in after the headline and holds ≥ max(1.8 s, speech + 0.6 s). With narration, the caption bar carries the spoken line.
-- **HUD**: case number and a chapter chip top-left, a status (REC dot, date) top-right; colours invert on dark scenes.
-- Latin runs 2–3× longer than CJK: smaller headlines, 1–2-word stamps (GUILTY, CLOSED), a tighter per-character stagger.
+## 5. Motion
 
-## 5. Motion quality
+- 30 fps for transforms; line boil at about 10 fps so drawings breathe while positions stay smooth.
+- Everything enters with overshoot (back ease, 0.3-0.45 s), rising from below frame or scaling from 0. Nothing fades in.
+- Camera moves 10-14 frames with snap-settle.
+- Stamp slam: about 0.09 s from 2.6x to 1x with ease-in, then a damped bounce; camera shake, flash and stamp sound on the same frame.
+- A small beat pulse on locked frames: the whole page scales about 0.6 % on each downbeat.
+- Never moves: the case number in the corner.
 
-- 30 fps transforms; **line boil at ~10 fps** on characters, so the drawing breathes while positions stay smooth.
-- **Everything enters with overshoot** (back ease, 0.3–0.45 s): rising from below the frame or scaling from 0. Nothing fades in.
-- **Per-character pop** for headlines: each glyph drops 30–100 px and squashes in, stagger 0.05–0.08 s (0.02 s for small text).
-- **Stamp slam**: ~0.09 s from ~2.6× to 1× (ease-in), then a small damped bounce; camera shake, flash and stamp sound on the same frame.
-- **Squash landings** preserve volume (`scale(1/sq, sq)` with a damped cosine).
-- **Idle life**: breathing, tail or hair sway, blinks at scripted times, twinkles, a blinking REC dot or clock colon.
-- **Dot wipe transitions**: a coarse grid of circles grows to full cover and shrinks back (~0.44 s) with a diagonal delay; the scene switches while covered. Each cut may take its own wipe colour. A hard cut is the contrast tool, on a big hit.
+## 6. Camera
 
-## 6. Camera grammar
+- Locked frontal with the beat pulse: the page as a poster, for titles and lists of charges.
+- Slow push-in, 1 to 1.05-1.08: scrutiny before a verdict.
+- Shake with quadratic decay (5-26 px): impact.
+- Flash frames: being photographed; the mugshot and the revelation.
+- Pan across a pinned evidence board: connections between exhibits.
+- Snap zoom into a halftone detail until the dots are huge: "look closer".
+- Folder slide to the next file; pull back to reveal a desk of many files.
+- Transitions: dot wipe (a halftone field grows dot by dot to cover the frame) or hard cut. No dissolves.
 
-A 2D camera group over a flat, frontal page. A vocabulary, not a route. Opening and ending come from the topic.
+## 7. Music
 
-| Move | What it expresses | Can serve |
-|---|---|---|
-| Locked frontal with a small beat pulse (~0.6 %) | the page as a poster, grooving | a title; a list; an accusation |
-| Slow push-in (1 → 1.05–1.08) | scrutiny, rising tension | a profile; a summary before a verdict |
-| Shake with quadratic decay (5–26 px) | impact | a stamp; a crash; a landing |
-| Flash frames (white overlay ≤ 0.95 → 0, capped at 0.5 for big hits) | being photographed, a revelation | a mugshot; a verdict; evidence found |
-| Pan across a pinned board | connection between exhibits | a timeline; suspects; a chain of events |
-| Snap zoom into a halftone detail until dots are huge | "look closer" | a fingerprint; a signature; a number |
-| Page turn / folder slide | next file, next chapter | a second case; a flashback |
-| Pull back to reveal the whole desk | the file is one among many | scale; "this happens every day" |
+- Narrated: a deadpan voice reads the charges; music grooves underneath at -16 dB.
+- Future-pop at 112 bpm in A minor: marimba-like pluck melody, pizzicato violins counter, a soft synth pad, square synth bass, drum machine with rim clicks and claps; music-box sparkle on discoveries.
+- Pauses: the groove drops out for the accusation line and returns with the stamp.
+- Each numbered exhibit gets a one-bar fill on the drum machine.
 
-Compose like a printed page: headline top-left, subject right-centre, caption bar bottom-centre, HUD in the corners. Transitions: dot wipe or hard cut; no dissolves.
+## 8. Sound
 
-## 7. Sound palette
+- Stamp hits (IMPACT/HIT), the loudest sound, -10 dB.
+- Camera shutter (FOLEY/MECHANICAL) on every flash frame.
+- Clicks (UI/CLICK) for pins, clips and case numbers rolling.
+- A small bell (DESIGNED/CHIME) on "case closed".
+- Paper slides under folder moves at -26 dB.
 
-- **Synth pop-print toolkit**: synth kick, snare, clap, hat; a square-ish 8th-note bass; triangle pad; a **marimba-like pluck** (fundamental + ~4× partial) for melody; pizzicato and finger snaps for sneaking; music-box bell for tenderness.
-- **Foley follows the print and the gag**: stamp = pitch-dropping boom + click (a crackle for big ones), camera shutter, paper slides and folder flaps, typewriter or keyboard clicks, pops on every glyph, boings and plops for characters, glass or ceramic for breakables, synthesized animal or creature voices (formant sweeps).
-- **Silence before the stamp**: empty the music just before a verdict so the stamp lands alone. Other options: a snare roll + rising sweep into a reveal; stripping to bass and snaps for a secret scene; a bell arpeggio as a tag; a single sustained pad under a sad exhibit.
-- **Voice** is optional; cards carry the film. If narrated: a dry, deadpan report voice, never breathless.
-- **Mix**: SFX ahead of the music on impacts, soft-clip master, −14 LUFS, true peak ≤ −1 dB.
+## 9. Signature moves
 
-## 8. Native moves
+- The accusation frame: the topic becomes "The Case of X" and its counts are listed.
+- Numbered exhibits: a giant halftone numeral behind each beat.
+- The mugshot: frontal subject, height chart, name plate, flash.
+- The stamp: a verdict as a physical slam.
+- Dot density as emotion: dots swell into a halo for joy, crowd the edges for tension.
+- Redaction: black bars print over words and lift one by one.
 
-A menu: use the ones your story needs.
+## 10. Pitfalls
 
-- **The accusation frame.** A topic becomes "the case of X": list its counts. *Fits content like:* a cognitive bias on trial; a city's traffic problem; a plant that won't stop growing.
-- **Numbered exhibits.** Each beat gets a giant halftone numeral behind it. *Fits content like:* five causes of a blackout; three clauses of a contract; the stages of a recall.
-- **The stamp.** A verdict is a physical slam. *Fits content like:* APPROVED on a grant; EXPIRED on a policy; VERIFIED on a rumour check.
-- **The mugshot.** Frontal subject, height chart, name plate, flash. *Fits content like:* a new species; a product teardown; the "suspect" in a bug report.
-- **Evidence board.** Exhibits pinned and linked with string, then shaken. *Fits content like:* a supply chain; a family tree; a heist's timeline.
-- **Dot density = emotion.** Dots swell into a halo, crowd the edges for tension, bloom radially for joy. *Fits content like:* a record broken; a deadline closing in; a reunion.
-- **Redaction.** Black bars print over words and lift one by one. *Fits content like:* a leaked memo; a surprise party plan; spoilers.
+- Real crimes, real people or mocking real victims.
+- Digital-clean halftone that never misregisters; or the opposite, jitter every frame.
+- Fades and soft transitions.
+- Tiny dots that look like noise at small screen sizes; keep cells at 10 px or larger.
+- Three or more inks fighting in one frame.
 
-## 9. Pitfalls of the medium
+## 11. Building it
 
-- **Fonts not loaded before layout** → per-character positions computed with a fallback font, glyphs overlap. Preload every family against the whole page source and the built text; runtime strings must use only characters that appear in the file. Use `font-display: block`.
-- **Boil on text or dots** turns them to mush → filter only characters and props.
-- **Clip-path ids are global** → every clipped numeral needs a unique id.
-- **Time-windowed scenes** → an element invisible before its cue needs explicit opacity 0 for `t < t0`.
-- **A dot wipe short of full coverage** at the cut shows the hard switch; make the max radius cover the grid cell's diagonal.
-- **A 100 % white flash** reads as a dropped frame → cap at ~0.5.
-- **Dots too small** (< ~14 px step at 1080p) alias into moiré after encoding.
-- **Too many inks** lose the print feel → at most five plus paper.
+- 2D canvas or WebGL: a halftone shader takes a source layer (drawn shapes or a grayscale render) and outputs dots per ink screen.
+- Two ink layers composited with multiply over the paper texture; per-shot registration offsets.
+- Characters drawn as vector paths with a boil displacement applied every third frame.
+- Stamp, flash and shake triggered together by one event helper.
+- All procedural; no external assets.
 
-## 10. Engine
+## 12. Range
 
-Everything lives in `demo/index.html`: helpers (`el`, `txt`, `tf`, `seg`, easings, `measure`), per-character text (`chars` + `charsPop`), **halftone** (`halftone()` with `radial`/`edge` density fields), `caption()` bar, **stamp** (`stampEl` + `stampAnim`), a mascot rig with a `setFace` interface, `scene(t0, t1, build)`, HUD chips, dot wipe (`WIPES`), paper + grain (`buildPaper`, `drawFx`), `render(t)`. `demo/render.mjs` renders stills and video; `demo/music.py` synthesizes score and SFX. Line ranges and a minimal scene: [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/halftone-dossier/DEMO.md#engine-reference).
+- Bug report explainer: the bug as a suspect with a mugshot.
+- Product teardown: numbered exhibits of parts.
+- Myth check: "The Case of the 5-Second Rule", stamped VERIFIED or BUSTED.
+- Team retrospective: the missed deadline on trial.
+- Social short for a pet, a plant or a housemate's habits.
 
-## 11. Variation space
-
-You decide what the file is about, its counts or exhibits, the characters (or none), the inks within the colour logic, the tone (farce or grave), the opening, the ending and the length (it grows with the number of exhibits; each needs time to be read).
-
-All far from our demo:
-
-- Structures: **a declassified report** whose pages are unredacted one by one until the real story shows; **a missing-person file** that works backwards from the last sighting; **an insurance claim** where each exhibit contradicts the claimant's statement.
-- Openings: **the evidence bag** (one object on a dark ink ground, the file assembles around it); **a fingerprint** in huge dots that resolves into a face as we pull back; **the phone call** (a caption bar alone on paper, the file drops in after).
-- Endings: **the file goes into a drawer** full of identical files; **a redacted final page** (the answer stays blacked out); **the stamp misses** (it lands on the table, the subject walks free out of frame).
-
----
-
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/halftone-dossier/DEMO.md). Read it after your treatment exists.
-
-
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `DESIGNED/CHIME` — search word "bell"
-- `IMPACT/HIT` — search word "stamp"
-- `UI/CLICK` — search word "click"
-- `FOLEY/MECHANICAL` — search word "shutter"
-
-**Motion profile**: camera rig `editorial` (kit `motion/motion_pro.js` `RIGS`); print-registration jumps with a slide; typical move 10–14 frames; default curve `snapSettle`, never linear; text reveal `rise` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: synth pop-print: marimba-like pluck melody, square bass, snaps for sneaking. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead marimba (GM 12), counter violins_pizz (GM 45), pad pad (GM 89), bass synthbass (GM 38), sparkle pluck:music_box (GM 10). Drums: none: the comping instruments keep time. Groove reference `future-pop`. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: none (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+Demo film, "The Case of the Left Sock" (narrated, 30 s): "Case 0417: one left sock, missing." The washing machine
+gets a mugshot with a height chart and flash. Exhibit 1: the empty drum (dot halo of suspicion). Exhibit 2: the right
+sock, alone. The push-in, the groove stops, the stamp poised over GUILTY. Exhibit 3: a snap zoom into a lumpy duvet
+cover; the dots part to reveal the sock. The stamp lands NOT GUILTY, and the bell says case closed.

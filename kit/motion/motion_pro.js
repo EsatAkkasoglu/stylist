@@ -48,11 +48,14 @@ export function shot(t, cuts) {
 export const onFrame = (t, fps = 24) => Math.round(t * fps) / fps;
 
 // ---------- Cinematic motion standard (Stylist): the look stays the style's, the camera and timing follow this ----------
-// Presets per style category (style.json stylist.rig). Units are relative: x/y in frame widths, zoom as a factor, rot in radians.
+// Presets per style (style.json stylist.motion.rig: locked | calm | lively | handheld; editorial and punchy stay for direct use). Units are relative: x/y in frame widths, zoom as a factor, rot in radians.
 export const RIGS = {
+  locked:    { drift: 0,    push: 0,   shake: 0,    trans: "push-through", transS: .8 },   // boards, diagrams, prints on a wall: a still frame; only the authored, slow eased moves
   calm:      { drift: .006, push: .04, shake: .005, trans: "push-through", transS: .6 },   // documentary, paper, painting: soft drift
   editorial: { drift: .005, push: .06, shake: .006, trans: "slide",        transS: .45 },
   punchy:    { drift: .004, push: .10, shake: .010, trans: "snap zoom",    transS: .3 },   // type, games, cartoons: fast snaps
+  lively:    { drift: .004, push: .10, shake: .010, trans: "snap zoom",    transS: .3 },   // = punchy, the v2 style name
+  handheld:  { drift: .012, push: .03, shake: .014, trans: "slide",        transS: .35 },  // found footage, tape, aftermovies: an operator's wobble, whip-slides
 };
 /** Depth layers move at different speeds against the camera: offset = camera offset × depth. */
 export const LAYERS = { bg: .25, mid: 1, fg: 1.8 };
@@ -97,7 +100,7 @@ export function emphasis(t, at, dur = .35) {
 export function rig(t, cuts, preset = RIGS.editorial, { hits = [], fps = 24, seed = 3, index: at } = {}) {
   const c = cam(t, cuts, preset, seed, at), p = cam(t - 1 / fps, cuts, preset, seed, at ?? shot(t, cuts).index);
   const s = shake(t, hits, { amp: preset.shake, fps, seed });
-  return { ...c, x: c.x + s.x, y: c.y + s.y, rot: s.rot + .002 * Math.sin(t * .4 + seed), mb: mblur(c, p) };
+  return { ...c, x: c.x + s.x, y: c.y + s.y, rot: s.rot + (preset.drift ? .002 * Math.sin(t * .4 + seed) : 0), mb: mblur(c, p) };
 }
 
 /** Motion blur from the camera's move over the last frame (180° shutter; shake excluded so hits stay crisp):

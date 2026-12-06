@@ -30,6 +30,18 @@ test("hover: nothing loads before the 2 s rest, only the loop after it, and it s
   expect(films(req).length, "nothing more after leaving").toBe(n);
 });
 
+test("scrolling the playing card away stops the loop (no IntersectionObserver needed)", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "hover needs a mouse");
+  await page.goto("/?mock=1#styles");
+  await expectOnline(page);
+  const card = page.locator('li[data-slug="blueprint"]');
+  await card.scrollIntoViewIfNeeded();
+  await card.hover();
+  await expect(card.locator("video")).toHaveCount(1, { timeout: 3_500 });
+  await page.mouse.wheel(0, 2000);
+  await expect(card.locator("video")).toHaveCount(0);
+});
+
 test("İzle opens the whole film with Turkish subtitles; Escape closes it", async ({ page }) => {
   await page.goto("/?mock=1#styles");
   await expectOnline(page);
@@ -39,7 +51,7 @@ test("İzle opens the whole film with Turkish subtitles; Escape closes it", asyn
   if ((page.viewportSize()?.width ?? 0) < 700) await expect(play).toBeVisible();   // touch: always shown
   else await card.hover();
   await play.click();
-  const dlg = page.getByRole("dialog", { name: "Örnek film: Mühendislik Planı" });
+  const dlg = page.getByRole("dialog", { name: "Örnek film: Blueprint" });
   await expect(dlg.locator("video")).toHaveAttribute("src", /\/blueprint\.mp4$/);
   await expect(dlg.locator('track[srclang="tr"]')).toHaveAttribute("src", /blueprint\.tr\.vtt$/);
   await expect(dlg).toContainText("CC BY 4.0");

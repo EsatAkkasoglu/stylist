@@ -1,135 +1,129 @@
-<!-- Stylist edition of lemo-opuscar `lowpoly-island` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Low-poly Isometric Island — Style Prompt
+# Low-poly Isometric Island
 
-> A tiny faceted world seen through an orthographic isometric lens: everything is a geometric block, and everything that appears arrives with a bounce and a note.
-> References (grammar only): *Townscaper* (building is the performance; every piece lands with a springy bounce and a sound; pieces sprout small details by themselves); *Monument Valley* (isometric geometry, soft pastel palettes, gradient skies, calm pacing, lots of empty space). Never copy their grids, buildings, characters, UI or typography, and never name them on screen.
+> A tiny faceted island floats in an orthographic view and builds itself piece by piece, every tile, floor and tree landing with a bounce and a note.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-A miniature world built from **flat-shaded low-poly geometry** (hexagonal tile columns, box buildings with prism roofs, cone and icosahedron trees) floating in a faceted sea or void, watched by an **orthographic camera** at an isometric angle. No perspective and no horizon: distance dissolves into a **screen-space sky gradient**, so the world looks like a model suspended in colour. **Light, not texture, tells time**: every facet changes colour as the sun moves; in the dark only emissive blocks keep their colour.
+A diorama of flat-shaded low-poly geometry seen through an orthographic camera at a three-quarter angle. Nothing
+is textured: each facet is a single colour, and the charm comes from the arrival curves (tiles rising from the sea,
+floors dropping and squashing, trees popping). Building is composing: each piece that lands plays a note. The
+feeling is calm, tidy delight, like watching a toy town assemble itself.
 
-Not a voxel game (no cubes-of-cubes, no pixel texture), not a tilt-shift photograph of a real place (no perspective, no photo detail), not a smooth-shaded 3D cartoon (no rounded normals, no subsurface).
+It is not:
+- **Voxel or block worlds**: there are no cubes on a grid. Facets are triangles with varied angles, and shapes are
+  chamfered.
+- **Realistic 3D miniature**: no tilt-shift blur, no PBR materials, no textures.
 
-## 2. Materials & rendering
+## 2. Materials and rendering
 
-- **Geometry** (world unit = one hex tile's circumradius): pointy-top hexagonal columns (`CylinderGeometry(r, r, h, 6)`), axial → world `x = √3(q + r/2)`, `z = 1.5 r`. Terrain height encodes material (sand low, grass, hills, rock highest). A thin separate top cap sits over a darker side colour; **sink the side column's top below the cap** or it z-fights. Leave a small gap between tiles so AO draws the seams.
-- **Props** are primitive assemblies: boxes, prisms, low-segment cylinders and cones, icosahedra at detail 0, pinched boxes. Emissive parts (windows, lamps) get their own material per object so they can light individually.
-- **Materials**: `MeshStandardMaterial({ flatShading: true, roughness ≈ .9 })`, **no textures**. Jitter each tile's lightness a few percent so the ground isn't a spreadsheet.
-- **Water** (if any): a dense non-indexed plane displaced by summed sines in the shader, flat-shaded so each triangle glints on its own (not too low a roughness or facets flash white); a coarse plane below for zoom-outs; a **shallow map** redrawn per frame where land exists, mixing deep → shallow colour with a faint foam rim; a thin transparent ring at each tile's water line for surf.
-- **Sky without a horizon**: in post, linearise the orthographic depth and blend distant pixels into a vertical screen gradient; set haze start/end as fractions of frustum height × cot(elevation) so the horizon band stays in the top third at any zoom. Stars (hash grid, twinkle) only where haze is thick.
-- **Post**: MSAA + depth → **GTAO** (mandatory: it draws the seams between tiles and under roofs) → sky/haze composite → a very light tilt-shift at the frame edges → bloom (stronger at night) → pastel grade → Neutral tone mapping. Supersample 2×.
-- **Light beams** (searchlight, projector, torch): a camera-facing ribbon with a Gaussian profile, bright at the root and fading with distance, plus a wider faint halo copy; light the surface under it in its own shader.
+- **Geometry**: 20-300 triangles per object, with flat normals (one normal per face). Hexagonal or square tiles with
+  chamfered top edges; trees as stacked cones or icosphere blobs; buildings as boxes with gabled roofs.
+- **Shading**: Lambert with flat normals, one warm directional key light, a cool hemisphere fill and no specular.
+  The top face is the brightest, then the light side and then the shadow side, roughly 100 / 78 / 55 % of the base.
+- **Shadows**: a soft shadow map (PCF, 2048) whose camera is fixed to the key light, never to the view.
+- **Water**: a flat plane with slowly displaced vertices (amplitude 0.04 units, 0.3 Hz), faceted and semi-opaque,
+  with a foam ring where it meets the island.
+- **Sky**: a vertical gradient behind the orthographic view; stars at night as small emissive points.
+- **Emissive blocks**: windows and lamps glow at night (emissive plus bloom with threshold 0.85 and strength 0.6).
+- **Camera**: orthographic, elevation 30-35 deg by default and azimuth 45 deg.
 
-## 3. Colour logic
+## 3. Colour
 
-- **Pastel, low contrast, a handful of hues**: one ground family (sand/grass/earth or its equivalent), one neutral rock, and a small set of wall and roof colours repeated across buildings.
-- **Time of day is a keyframed set of colours** (zenith, horizon, deep, shallow, sun colour, intensity, elevation, azimuth), interpolated. Day is airy and cool; dusk warms the horizon; night desaturates everything toward blue-violet.
-- **At night, warm emissives are the only bright things** (windows, lamps, a beam). Keep the sun sideways to the camera in key shots (low sun behind the target turns faceted water into glare); water receives no shadows.
-- No outlines, no black; shadows and AO are the only darks.
+| Hex | Role |
+|---|---|
+| `#BFE3E8` | day sky top (bottom `#F6EBD9`) |
+| `#2E8FA3` | sea |
+| `#E9D6A7` | sand |
+| `#6DB56D` | grass top (sides `#4E8F52`) |
+| `#F2F0EA` | walls |
+| `#D8644A` | roofs, the warm accent |
+| `#1D2440` | night sky |
+| `#FFD27A` | lamp glow |
 
-Examples of world palettes: sand, grass and coral roofs under a pale-blue day; snow tiles, pine greens and red cabins under a lilac sky; terracotta mesas, sage scrub and turquoise pools under an apricot dusk.
+Rules: every object has a base colour and the three-face rule gives its shades; never add extra tints. The time of
+day shifts the key light colour (dawn `#FFC9A0`, noon white, dusk `#FF9A6B`, night `#7A8CC9` at 30 %), so all
+facets re-colour together.
 
-## 4. Type & subtitles
+## 4. Type and on-screen text
 
-- Geometric OFL sans faces: a rounded one for subtitles (e.g. Quicksand 600), a geometric caps face with wide tracking for titles (e.g. Josefin Sans).
-- **Subtitles**: no box; warm white with a soft dark-blue drop shadow, centred low; a small flat-shaded tile icon beside them whose top colour follows the time of day. Hold ≥ max(1.8 s, speech + 0.6 s), never overlapping the next line or a title.
-- **Titles behave like tiles**: letters rise one by one from under a water line, overshoot and settle.
+- **Faces** (OFL): Quicksand 600 for subtitles; Josefin Sans in capitals with wide tracking (+20 %) for titles.
+- **Subtitles**: no box, warm white with a soft dark-blue drop shadow, centred low, with a small flat-shaded tile
+  icon beside them whose top colour follows the time of day. Hold for at least max(1.8 s, speech + 0.6 s).
+- **Titles** behave like tiles: letters rise one by one from under a water line, overshoot and settle, 3 frames
+  apart.
 - A text card over the world leaves a gap where the world stays visible.
 
-## 5. Motion quality
+## 5. Motion
 
-- On ones (24 fps), smooth. The charm is in the **arrival curves**, not stepping.
-- **Rise from below**: a short cubic ease up, then a damped-sine overshoot; a splash ring and spray the moment it breaks the surface. The event time is when it settles.
-- **Drop and stack** (floors, roofs, rings): a fast ease-in fall, a damped bounce, and volume-preserving squash-and-stretch on landing.
-- **Pop** (trees, lamps, details): scale `1 − e^(−k s)·cos(ω s)`, about 25 % overshoot.
-- **Life**: mills turn, smoke puffs, birds circle, boats bob with the same wave function as the water (evaluated on the CPU).
-- **Schedule growth on the music grid**: at most one piece per smallest slot, so every event keeps its own note; accelerate by density (halves → quarters → eighths), not by tempo.
-- Never moves: the projection (no perspective, no fov change).
+- On ones at 24 fps, smooth. The charm is in the arrival curves, not in stepping.
+- **Rise from below**: a short cubic ease up (10 frames), then a damped-sine overshoot (about 12 %), with a splash
+  ring and spray as it breaks the surface. The event time is when it settles.
+- **Drop and stack** (floors, roofs): a fast ease-in fall (8 frames), a damped bounce, and volume-preserving squash
+  on landing (y 0.85, xz 1.08, recovering in 6 frames).
+- **Pop** (trees, lamps, details): scale `1 - e^(-k s) * cos(w s)` with about 25 % overshoot.
+- Pieces land on the beat; a group of pieces is staggered on eighth notes.
+- **Idle**: flags flutter, water breathes and smoke puffs rise. Nothing sits dead.
+- **Never moves**: the island base once built, and the shadow camera.
 
-## 6. Camera grammar
+## 6. Camera
 
-`THREE.OrthographicCamera`. **Frustum height is the zoom** (a few units for a close-up, the whole world at a dozen or more, hundreds for a scale reveal); place the camera ≥ 3 × frustum height away or the bottom of the frame looks under the sea. A vocabulary, not a route. Opening and ending come from the topic.
+- **Turntable** (azimuth sweep of 20-90 deg over 4-8 s): the thing seen from every side.
+- **Pure orthographic zoom** (frustum change): scale without perspective; a world among worlds.
+- **Elevation change**: low (20-25 deg) widens the sky band for night and stars; high (about 50 deg) reads as a map.
+- **Locked three-quarter wide**: the world lives on its own while lights come on.
+- **Tight close-up on one arrival**: the bounce and the splash.
+- **Side angle trailing a mover**: travel across the frame, never toward the lens.
+- **Time-lapse sun sweep, camera still**: light is the clock.
+- Intercut wide and close on beats. Transitions are hard cuts on the beat, a time-of-day change or a zoom through
+  the sky. No dissolves and no perspective whip-pans.
 
-| Move | What it expresses | Can serve |
-|---|---|---|
-| Turntable (azimuth sweep) | the thing seen from every side | building; inspecting; a product assembled |
-| Pure orthographic zoom (frustum change) | scale without perspective | a detail in context; smallness; a world among worlds |
-| Elevation change | low (≈20–25°) widens the sky band; high (≈50°) reads as a map | night and stars; a sweep across the whole world; a plan |
-| Locked 3/4 wide | the world lives on its own | lights coming on; time-lapse; waiting |
-| Tight close-up on one arrival | the bounce and the splash | a key piece; a milestone; a gag |
-| Side angle trailing a mover | travel across the frame, never at the lens | a delivery; a departure; a route |
-| Lateral truck along a row of tiles | a list, a sequence | steps of a process; a timeline |
-| Time-lapse sun sweep, camera still | light is the time machine | a day; a season; history |
+## 7. Music
 
-Intercut wide and close on beats: wide shows the shape growing, close sells the bounce. Transitions: hard cuts on the beat, a time-of-day change, a zoom through the sky; no dissolves, no perspective whip-pans.
+Music-led. The score is a minimal pulse at 100-110 bpm, made of pitched percussion that suits the facets:
+kalimba lead, marimba pad patterns, glockenspiel pulse, pizzicato contrabass. Pentatonic major, so any landing note
+fits. Each landing plays one note from a pre-written melody in order; the final sweep replays the same notes in
+spatial order as the finished tune.
 
-## 7. Sound palette
+Arc: one kalimba note per landing at first; the marimba enters when the floors start stacking; the bass enters at
+dusk; at night, all drop out except glockenspiel for the lamps. Silence: one bar before the final melody replay.
 
-- **Music can be event-driven**: growth events carry a note, and the score synthesizes each one at its exact time, so the picture writes the tune. Pitched percussion suits the facets: marimba, kalimba, woodblock, bells, vibraphone, celesta, steel drum; underneath, a soft pad, a gentle ostinato, light shaker or soft kick. Pentatonic or modal material keeps any order of notes consonant. **No piano, no strings.**
-- **A single note can be a motif**: one sound owned by the world (a bell, a chime, a horn) that returns changed.
-- **Foley follows material**, all synthesizable: bubble sweep + splash with droplet ticks for rising tiles (bigger = lower); wooden knock plus a quieter bounce knock for floors; ceramic clack for roofs; hollow plank knock; heavy stone thunk; glass tink; a low whump with electric hum for anything switching on.
-- **Beds**: low-passed brown-noise water with swells, birds as downward-gliding FM chirps, creaking wood, crickets or wind at night.
-- **Silence**: drop to a low drone and a bed; a moment of digital zero on the music bus before a big downbeat. Options: thin the ostinato to one voice instead of stopping it; let the world's own events carry the rhythm for a passage.
-- **Voice**: clear and gentle, few short lines; avoid words that collide with the film's subject (a film about baking: "flour" heard as "flower").
-- **Mix**: voice compressed and well above the music, music ducked under it, −14 LUFS; **grain 0** (flat colour shimmers with grain).
+## 8. Sound
 
-## 8. Native moves
+- A small wooden knock on each floor landing and a tick on each tree pop, -20 dB.
+- Bells for lamps switching on; a soft swell before the night sweep.
+- Gentle sea and gull ambience at -30 dB.
+- Never use whooshes. Landings carry the rhythm.
 
-A menu: use the ones your story needs.
+## 9. Signature moves
 
-- **Building is composing**: every piece that lands plays a note; a later sweep can replay them in spatial order as a finished melody. *Fits content like:* a skyline whose floors are notes; a team assembling a product; a garden whose flowers form a chord.
-- **Procedural growth**: tiles rise, floors stack, trees pop. *Fits content like:* a startup's first year; a coral reef recovering; a neighbourhood being planned.
-- **Scale by pure zoom**: one object fills the frame, then the world becomes a speck (or the reverse). *Fits content like:* one user among millions; a village on a continent; a data centre inside a network.
-- **Turntable**: a continuous rotation around the thing being made. *Fits content like:* a machine being assembled; a museum object; a house renovation.
-- **Light as clock**: shadows sweep and facets re-colour. *Fits content like:* a day of a shop; a year of a farm; a shift at a hospital.
-- **Emissive blocks in the dark**: lights coming on one by one, a beam sweeping like a clock hand. *Fits content like:* a network going live; a town at nightfall; volunteers joining a cause.
+- **Building is composing**: every piece plays a note, and the final sweep plays them back as a tune.
+- **Procedural growth**: tiles rise, floors stack and trees pop in a choreographed order.
+- **Scale by pure zoom**: one object fills the frame, then the world becomes a speck.
+- **Turntable**: a continuous rotation around the thing being made.
+- **Light as clock**: shadows sweep and every facet re-colours.
+- **Emissive blocks in the dark**: lights come on one by one and a beam sweeps like a clock hand.
 
-## 9. Pitfalls of the medium
+## 10. Pitfalls
 
-- `perspectiveDepthToViewZ` in shared post code is wrong for an orthographic camera → `orthographicDepthToViewZ`.
-- GTAO renders sprites and transparent objects as solid quads → hide them during the AO pass; set `visible = false` at zero opacity.
-- Side column and top cap sharing one plane → z-fighting → sink the column.
-- A double-sided additive cone reads as two white lines → a camera-facing Gaussian ribbon + halo.
-- Camera too close for its frustum → the frame bottom shows below the sea → distance ≥ 3 × frustum height.
-- Two pieces landing in one grid slot muddy the melody → one piece per slot.
-- `half` is a reserved word in GLSL.
+- Smooth normals, which turn facets into blobs.
+- Textures, gradients on faces or specular shine.
+- A perspective camera (or one that swaps between perspective and orthographic).
+- Pieces appearing without an arrival curve.
+- Shadows that swim because the shadow camera follows the view.
+- Too many colours per object.
 
-## 10. Engine
+## 11. Building it
 
-In `demo/` (three.js): `world.js` (hex layout, primitive props, growth schedule → events with notes, arrival curves), `sea.js` (faceted wave shader, shallow map, beam-lit water), `post.js` (ortho post: GTAO → sky/haze + stars → tilt-shift → bloom → grade), `story.js` (beat grid, time-of-day keyframes, shots), `main.js` (renderer, lights, per-shot cameras, HUD, event export), `music/score.py` (event-driven score; `music/check.py` compares audio onsets and pitches with the events), `mix.py` (foley, beds, ducking). File map and build steps: DEMO.md.
+three.js: `OrthographicCamera`, `MeshLambertMaterial({flatShading:true})`, one `DirectionalLight` with a
+fixed shadow camera and a `HemisphereLight`. Pieces are generated procedurally (tiles from a hex grid, buildings
+from boxes, trees from cones) and scheduled from a beat list: `{piece, t, kind: rise|drop|pop, note}`.
+A bloom pass for night emissives. Optional CC0 low-poly kits from Kenney or Quaternius, re-coloured to the
+palette with flat shading.
 
-## 11. Variation space
+## 12. Range
 
-You decide the world (island, town, orchard, factory floor, planet), what grows or changes, the palette within the colour logic, the opening, the ending, the camera path and the pacing. All far from our demo:
-
-- Structures: **erosion** (a finished world loses pieces one by one, each removal a falling note, until only the essential piece remains); **two worlds** side by side trading pieces across a gap until they join; **a year in four seasons** on one fixed world, the palette keyframes carrying the story.
-- Openings: **mid-construction** (a busy half-built world, many pieces already dropping); **from above** (a top-down map that tilts down into isometric); **the full world first**, then a push into one tile where the story lives.
-- Endings: **a close-up on one final piece** landing, no pull-back; **the world packed away** (pieces fly up and stack into a box); **daylight** (dawn floods the world and the music resolves on the first sunlit facet).
-
----
-
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/lowpoly-island/DEMO.md). Read it after your treatment exists.
-
-
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `DESIGNED/CHIME` — search word "bells"
-- `UI/CLICK` — search word "ticks"
-- `IMPACT/HIT` — search word "knock"
-- `DESIGNED/RISER` — search word "swells"
-
-**Motion profile**: camera rig `calm` (kit `motion/motion_pro.js` `RIGS`); camera moves through one set; typical move 12–18 frames; default curve `softLand`, never linear; text reveal `rise` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: pitched percussion that suits the facets: marimba, kalimba, bells. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead kalimba (GM 108), pad marimba (GM 12), pulse glockenspiel (GM 9), bass contrabass_pizz (GM 32), sparkle glockenspiel (GM 9). Drums: none: the comping instruments keep time. Groove reference `minimal-pulse`. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: A+B (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- **Game trailer**: a world assembling ahead of the title.
+- **Startup year in review**: each milestone a building that drops into place.
+- **Calm content loop**: a day and night cycle on a finished island.
+- **City planning explainer**: a neighbourhood growing tile by tile.
+- **Network going live**: the lights of houses coming on one by one.

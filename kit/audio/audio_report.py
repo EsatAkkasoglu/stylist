@@ -11,7 +11,7 @@ bands = {"sub 20-60": (20, 60), "bass 60-120": (60, 120), "low-mid 120-500": (12
 tot = spec[(f > 20) & (f < 16000)].sum()
 print("band share (dB of total):", {k: round(db(spec[(f >= a) & (f < b)].sum() / tot), 1) for k, (a, b) in bands.items()})
 low = spec[(f >= 20) & (f < 120)].sum(); rest = spec[(f >= 120) & (f < 16000)].sum()
-print(f"20-120 Hz vs rest: {db(low / rest):+.1f} dB  (lemo aim: about -3)")
+print(f"20-120 Hz vs rest: {db(low / rest):+.1f} dB  (aim: about -3)")
 cuts = [0.0] + [float(a) for a in sys.argv[2:]] + [len(x) / sr]
 for a, b in zip(cuts, cuts[1:]):
     s = x[int(a * sr):int(b * sr)]

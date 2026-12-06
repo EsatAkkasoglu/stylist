@@ -1,0 +1,67 @@
+{
+  "slug": "liquid-chrome",
+  "name": "Liquid Chrome",
+  "category": "3D & Miniature",
+  "pitch": "A fragrance bottle melts into liquid silver, flows into letters and cools into brushed steel.",
+  "uses": [
+    "Fragrance and cosmetics launches",
+    "Fashion and jewellery",
+    "Single covers"
+  ],
+  "format": "promo",
+  "needs_images": false,
+  "film": {
+    "title": "ONDRELLE",
+    "logline": "A chrome droplet splashes into a pool that rises into a bottle, which melts and flows into the invented name ONDRELLE, cooling into brushed steel under an iridescent sheen."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "MISC",
+        "query": "liquid drip"
+      },
+      {
+        "role": "FOLEY/MECHANICAL",
+        "query": "metal ring"
+      },
+      {
+        "role": "DESIGNED/CHIME",
+        "query": "shimmer"
+      },
+      {
+        "role": "IMPACT/HIT",
+        "query": "deep hit"
+      }
+    ],
+    "motion": {
+      "cuts": "on the beat, long continuous macro shots",
+      "rig": "calm",
+      "move_frames": [
+        14,
+        24
+      ],
+      "ease": "viscous damped",
+      "reveal": "focus",
+      "mblur": true
+    },
+    "three_d": "B",
+    "score": {
+      "genre": "future-pop",
+      "band": {
+        "lead": "saw",
+        "counter": "vibraphone_bowed",
+        "pad": "pad",
+        "pulse": "glass",
+        "bass": "synthbass",
+        "sparkle": "hand_chimes"
+      },
+      "space": "tape"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": ""
+  }
+}

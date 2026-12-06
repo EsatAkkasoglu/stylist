@@ -1,0 +1,67 @@
+{
+  "slug": "translucent-anatomy",
+  "name": "Translucent Anatomy",
+  "category": "Instruments & Evidence",
+  "pitch": "A runner's knee turns to frosted glass mid-stride, showing how ligaments and cartilage take each step.",
+  "uses": [
+    "Patient education",
+    "Physiotherapy",
+    "Biology lessons",
+    "Medical-device explainers"
+  ],
+  "format": "narrated",
+  "needs_images": false,
+  "film": {
+    "title": "Four Ropes in the Knee",
+    "logline": "A runner freezes mid-stride, her leg turns to frosted glass, the four main knee ligaments light one by one, the menisci and cartilage take the landing under a pressure map, and the stride resumes."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "UI/CLICK",
+        "query": "tick"
+      },
+      {
+        "role": "DESIGNED/RISER",
+        "query": "swell"
+      },
+      {
+        "role": "DESIGNED/CHIME",
+        "query": "chime"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "room"
+      }
+    ],
+    "motion": {
+      "cuts": "one continuous orbit, time freezes and resumes",
+      "rig": "calm",
+      "move_frames": [
+        14,
+        20
+      ],
+      "ease": "softLand",
+      "reveal": "focus",
+      "mblur": true
+    },
+    "three_d": "B",
+    "score": {
+      "genre": "ambient-wonder",
+      "band": {
+        "lead": "piano",
+        "pad": "violas",
+        "pulse": "vibraphone",
+        "bass": "cellos",
+        "sparkle": "celesta"
+      },
+      "space": "vintage-hall"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": ""
+  }
+}

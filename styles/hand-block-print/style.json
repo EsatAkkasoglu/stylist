@@ -1,0 +1,67 @@
+{
+  "slug": "hand-block-print",
+  "name": "Hand Block Print",
+  "category": "Print & Printmaking",
+  "pitch": "Carved wooden blocks stamp a shirt fabric in three colours, one pass per beat, until the pattern runs off the table.",
+  "uses": [
+    "Fashion and textile launches",
+    "Home goods and stationery",
+    "Artisan stories"
+  ],
+  "format": "promo",
+  "needs_images": false,
+  "film": {
+    "title": "Weft & Block",
+    "logline": "Three carved blocks stamp red, indigo and turmeric down a length of cotton on every kick, and the cloth lifts into the sun to become a shirt on a passing cyclist."
+  },
+  "stylist": {
+    "sfx_families": [
+      {
+        "role": "IMPACT/HIT",
+        "query": "wood thump"
+      },
+      {
+        "role": "FOLEY/PAPER",
+        "query": "cloth rustle"
+      },
+      {
+        "role": "AMBIENCE",
+        "query": "breeze birds"
+      },
+      {
+        "role": "MISC",
+        "query": "bicycle bell"
+      }
+    ],
+    "motion": {
+      "cuts": "on the kick, tracking with the repeat",
+      "rig": "lively",
+      "move_frames": [
+        6,
+        8
+      ],
+      "ease": "press and lift",
+      "reveal": "focus",
+      "mblur": false
+    },
+    "three_d": "A",
+    "score": {
+      "genre": "folk-acoustic",
+      "band": {
+        "lead": "dan_tranh_trem",
+        "counter": "acoustic_guitar",
+        "pad": "harp",
+        "bass": "electric_bass",
+        "sparkle": "kalimba"
+      },
+      "space": "small-room",
+      "drums": "hand"
+    },
+    "aspects": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "notes": ""
+  }
+}

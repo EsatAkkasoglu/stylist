@@ -1,147 +1,119 @@
-<!-- Stylist edition of lemo-opuscar `sketchnote` (github.com/lemomo-ai/lemo-opuscar, CC BY-NC 4.0). Regenerate with tools/import_styles.py; edit overrides.json, not this file. -->
-# Sketchnote — Style Prompt
+# Sketchnote
 
-> One page of visual notes on dot-grid paper, drawn while you watch: a black fineliner writes and draws, a grey marker gives volume and shadow, one yellow marker carries the single thing that matters. Banners, rounded boxes, fat arrows, icons and hand lettering grow stroke by stroke; the camera rides the pen across the page and ends by pulling back until the whole page reads as a poster.
-> References (grammar only): live sketchnoting and graphic recording of talks (banners, numbered steps, fat arrows, one accent colour); whiteboard animation's "the hand is the camera" pacing. Copy none of their layouts, icons, lettering or music, and never name them in the film.
+> A notebook page fills itself with hand-drawn icons, bold lettering and one yellow highlighter thread as the camera rides the pen from idea to idea.
 
-## 1. Essence, and what it is not
+## 1. Essence
 
-- **The frame is the page.** Warm white dot-grid paper fills the screen; there is no desk, no notebook edge, no hand and no pen prop.
-- **Everything is drawn in front of you**, at the speed of a pen: outlines first, then the marker, then the words. Nothing fades in, nothing slides in.
-- **Three tools only**: one black fineliner, one grey marker (three strengths), one yellow marker.
-- **Hand lettering is the typography**: titles on banners, keywords in a bold hand, notes in a thin hand, all written stroke by stroke.
-- **The page is planned as a poster.** Every note has its place in the final page; the film is the page being made.
+Visual note-taking: a dotted notebook page where a fine black pen draws simple icons, boxes, arrows and
+banners, a grey brush marker adds shadow, a single highlighter colour marks what matters, and handwritten
+words of three or four sizes make a clear hierarchy. The page grows as the voice explains. The feeling is
+a clever friend's notes that suddenly make the lesson make sense. It is not a whiteboard explainer (no hand
+holding a marker, no white glossy board, no erasing) and not a polished infographic (lines wobble, letters tilt,
+nothing is set in a grid of perfect vectors).
 
-Not Whiteboard Explainer (no hand, no wipe, a page that is kept, not erased; tone and volume from marker, not a bare marker line), not Urban Sketch · Pen & Wash (no watercolour, no perspective scene), not Chalkboard, not Data Storytelling (charts are hand-drawn notes on the page, not a chart engine), not a keynote (no slides, header bars or page turns).
+## 2. Materials and rendering
 
-## 2. Materials & rendering
+- Page: off-white paper with a 5 mm dot grid (dots 1.4 px, #D6D1C4), a faint paper tooth texture, and the page
+  edge visible only in the final pull-back.
+- Pen: black fineliner strokes, 2.2 px at 1080p for outlines, 1.4 px for details, round caps, with a fixed-seed
+  wobble (perlin offset 0.6 px along the normal) that boils on twos.
+- Grey brush marker: wide (10-18 px) semi-transparent strokes in #BDB8AE for shadows on one side of every icon,
+  multiplied, with darker overlaps where strokes cross.
+- Highlighter: flat yellow swashes behind keywords and numbers, slightly wider than the word, ends angled.
+- Icons are simple: a lightbulb, a cloud, a seed, a coin, a person as a star shape, a box with a lid. Each is
+  outline, paper fill, marker, shadow, label, in that order.
+- Connectors: arrows with hand-drawn heads, dashed paths, numbered circles, speech bubbles, banners with folded ends.
 
-- **Paper**: a flat warm white with a faint grain texture anchored to the page, and a dot grid (26 px pitch, 1.3 px dots) drawn in world space so it scales with the camera.
-- **Fineliner**: points resampled every 3 px and offset along the normal by three layered sines (a slow wobble, a medium one, a fine tremor); drawn twice, the second pass thinner (≈ 0.6×), lighter (≈ 0.5 alpha) and wobblier; line weight varies in short segments; closed shapes start at a random point and overshoot their start a little.
-- **Marker**: clipped to a jittered outline, laid as a row of slightly bowed, semi-transparent broad strokes at one angle, composited with `multiply`, so overlaps darken into streaks; a thin line of pooled ink along the clip edge. Markers are laid stroke by stroke in their angle's order.
-- **Shadow and volume**: the shape minus itself shifted (even-odd), filled with grey marker. Drop shadows always fall the same way (down-right, ≈ 9–10 px for boxes); crescent shading on the side away from the light.
-- **Paper fill**: a shape that sits on top of others (a banner, a box, a jar label) is first filled with the paper colour, so the lines under it disappear.
-- **Letters written stroke by stroke**: each glyph of the real font is thinned to its centre line, ordered like a pen (start at the top-left free end, keep the smoothest direction, lift and jump to the nearest free end), and revealed by a thick mask stroked along that path. Never wipe text in from left to right.
-- **Determinism and boil**: every element has a fixed seed; random numbers are consumed the same way at every progress, so a half-drawn stroke and the finished stroke are the same stroke. Only the fineliner's wobble phase boils: a new drawing every 2 frames, a cycle of 3, a shift of 0.35–0.7 rad (≈ 1–2 px). Marker fills never boil.
-- **Everything is anchored to the page** (world space) and seen through one world → screen camera. Only subtitles live in screen space.
+## 3. Colour
 
-## 3. Colour logic
-
-- **Ground**: warm white paper; dots in a light warm grey. No dark backgrounds, no large black areas.
-- **Ink**: one near-black for lines and words; a warm dark grey for secondary notes.
-- **Grey marker**: the only way to give volume, shadow and fill; three strengths (light for volume, middle for shadows and banner tails, dark for folds and small dark parts).
-- **One yellow**: reserved for the one thread the story follows (say, one raindrop on its way to the sea) and for two structural parts, the numbered banners and the fat arrows. Everything else stays black and grey. A darker yellow only for sparks and the closing loop.
-- All colour is laid as translucent marker in `multiply`, never as opaque flat fill.
-
-Example (our demo): paper #FBFAF6, ink #1E1E22, notes #5B5852, grey rgba(100,100,110,.16) / rgba(80,80,92,.28) / rgba(52,52,64,.45), yellow rgba(255,205,40,.80), dark yellow #F5AA00.
-
-## 4. Type & subtitles
-
-- **Hand lettering only**, licence-free and self-hosted: a bold casual hand for titles, banners and keywords (e.g. Kalam Bold, 34–84 px), a thin upright hand for notes (e.g. Patrick Hand, 26–32 px), a hand-written Chinese face for Chinese (e.g. ZCOOL KuaiLe, subset to the characters used). Avoid regular kai or sans faces: next to hand lettering they read as system fonts.
-- **Hierarchy is part of the page**: title on a banner with a yellow swash; keywords bold; notes thin and grey; numbers that matter get a yellow swash or a loop. At most four sizes on a page.
-- **Each letter has a little tilt and bob** (fixed seed), never perfectly aligned.
-- **Micro notes** (≈ 3 px on the page) may live inside an icon, readable only when the camera dives in; on the full page they read as texture.
-- **Subtitles** belong to the notebook: a paper slip at the bottom of the frame, a strip of grey washi tape on its corner, one line of Chinese (hand-written face, ≥ 40 px) over one line of English (the note hand, ≈ 31 px), never wrapped. A soft 0.2 s fade and a 6 px rise. Hold ≥ max(1.8 s, speech + 0.6 s). Frame every shot so the subject sits above the slip.
-- Text written on the page is timed to the words of the voice-over.
-
-## 5. Motion quality
-
-- 24 fps. The camera is smooth on every frame; only the line wobble boils on twos.
-- **Speed is the pen's speed**: outlines in a quarter to half a second per element, words about as fast as a person writes them. Later sections may use several pens at once to build energy, never instant appearance.
-- Order inside one element: outline → paper fill → marker → shadow → label.
-- Marker bars in charts grow from the base with an ease-out; liquid fills rise from the bottom.
-- Nothing moves once drawn: no bouncing icons, no sliding labels. Life comes from the boil and from new strokes.
-
-## 6. Camera grammar
-
-A camera over a flat page: one world → screen function, zoom in log space, centre moving in step with 1/zoom on big zoom changes.
-
-| Move | What it expresses | Can serve |
+| Role | Hex | Use |
 |---|---|---|
-| Ride the pen (centre trails the pen tip slightly) | being there while it is made | a long outline; a path; a diagram growing |
-| Slow push while words are written | attention, reading time | a definition; a key number |
-| Pan along the page between blocks | the next idea follows from this one | a sequence; cause and effect |
-| Whip across empty dots (quintic ease) | a jump in thought, a question | a question; a change of topic |
-| Dive (10–15×) into an icon | the detail inside the thing | a mechanism; a hidden part; a micro note |
-| Shape match cut (one round shape to another of the same screen size) | this becomes that | a transformation; one thing carried elsewhere |
-| Pull back to the whole page | the parts add up | a summary; a scale reveal |
+| Paper | #FBF8F1 | the page |
+| Dot grid | #D6D1C4 | dots, faint guide lines |
+| Ink | #1E1E1E | all pen lines and text |
+| Marker grey | #BDB8AE | shadows, secondary fills |
+| Note grey | #6F6A62 | thin secondary notes |
+| Highlighter | #FFD23F | the one accent: keywords, key numbers, the thread |
+| Fill white | #FFFFFF | inside icons, over the dots |
 
-- Pens may draw off-screen only when the shot shows other drawn work; a frame should always contain something readable.
-- Framing: a block being explained fills about half to two thirds of the frame height; the subject stays above the subtitle slip.
-- Transitions are camera moves over the same page. No cuts to other pages, no fades, no page turns.
+Rules: black, greys and one yellow. The yellow follows one thing through every block so the page can be read
+by colour alone; it never decorates.
 
-## 7. Sound palette
+## 4. Type and on-screen text
 
-- **Foley from the strokes**: fineliner scratch (band-passed noise 2.4–6.5 kHz with paper-tooth grain), lettering (same pen, choppier), marker (softer, 0.7–3.2 kHz, a "fsh" per streak); level follows how many strokes are active on screen, with a soft ceiling; pan follows where the stroke is on screen; a faint nib tick on longer strokes. dives, match cuts and the pull-back.
-- **Music**: small, wooden and plucked: marimba, pizzicato strings, kalimba accents, glockenspiel for sparkle, harp and vibraphone for a closing chord; bowed vibraphone for held, airy moments. No pads that fill the page's silence, no drums.
-- **Silence is pen-only**: the first seconds can be just the pen.
-- **Voice**: warm and clear, a teacher talking, slow (≈ 2–2.6 words/s), phrases split at commas with short breaths. Compress the voice, keep it ≈ 10 dB over the music by RMS; the music gives way in 300 Hz–4 kHz and ducks while she speaks; pens step back under the voice. Master −14 LUFS.
+- Hand lettering only: Kalam Bold for titles, banners and keywords (34-84 px), Patrick Hand for notes (26-32 px).
+  At most four sizes on a page.
+- Each letter has a small tilt (plus or minus 2 degrees) and baseline bob (plus or minus 1.5 px) from a fixed
+  seed; words write on at handwriting speed (about 12 characters per second).
+- Hierarchy: title on a banner with a yellow swash; keywords bold; notes thin and grey; important numbers get a
+  yellow swash or a loop.
+- Micro notes (about 3 px on the page) may live inside an icon, readable only when the camera dives in.
+- Subtitles, if burned: Patrick Hand 40 px on a paper-white rounded label, bottom 12 percent of frame.
 
-## 8. Native moves
+## 5. Motion
 
-- **The page writes itself.** Outline, marker, words, in that order, timed to the voice. *Fits content like:* a recipe's steps; a meeting's decisions; how a law gets passed.
-- **One colour as the thread.** The single accent follows one thing through every block, so the page can be read by colour alone. *Fits content like:* one euro through a supply chain; one signal through a nervous system; one idea through a book.
-- **Shape match cut.** Push into a round shape until it fills a set screen size, cut to another shape of the same size elsewhere on the page, pull back and draw the new context around it. *Fits content like:* a seed becomes a tree; a coin becomes a bank vault; a cell becomes an organ.
-- **Dive into an icon.** A micro note written inside a drawing, readable only at 10× and more. *Fits content like:* a chip's transistors; the ingredients inside a pill; a clause inside a contract.
-- **Ride the pen.** The camera follows the pen tip around an outline while a second pen fills nearby. *Fits content like:* drawing a route on a map; tracing a timeline; outlining a building plan.
-- **The pull-back poster.** The last strokes are made in parallel while the camera pulls back; the final frame is a page you could print. *Fits content like:* a lecture summary; a product one-pager; a year in review.
+- 24 fps; the camera moves on every frame; only the line wobble boils on twos.
+- Speed is the pen's speed: outlines in a quarter to half a second per element, words as fast as a person writes.
+  Later sections may use two or three pens at once; never instant appearance.
+- Order inside an element: outline, paper fill, marker, shadow, label.
+- Bars in small charts grow from the base with ease-out; liquid fills rise from the bottom.
+- Reframes 8-12 frames, softLand; the whole page never shakes.
 
-Our demo opens on a single icon drawn in close-up with one number written large, uses the *shape match cut* and the *dive into an icon* as its turns and ends on *the pull-back poster* with the pen circling one note. A new film opens and ends another way: *ride the pen* along a long outline from the first stroke, a whip across empty dots to a banner with a question on it, or an ending on a dive into the last detail instead of a pull-back.
+## 6. Camera
 
-## 9. Pitfalls of the medium
+- Ride the pen (the frame centre trails the pen tip slightly): being there while it is made.
+- Slow push while words are written: attention and reading time.
+- Pan along the page between blocks: the next idea follows from this one.
+- Whip across empty dots (quintic ease): a jump in thought, a question.
+- Dive 10-15x into an icon: the detail inside the thing.
+- Shape match cut: push into a round shape until it fills a set screen size, cut to another round shape of the
+  same size elsewhere, pull back.
+- Pull back to the whole page: the parts add up.
+Transitions are camera moves over the same page; no page turns, no fades.
 
-- **Flicker**: random numbers drawn per frame make every line jump. Seed every element; let only the wobble phase boil, and only a little.
-- **Text that appears at once**: a wipe or a fade reads as a slide. Write along glyph skeletons.
-- **Yellow everywhere**: when the accent decorates, it stops meaning. Keep it on one thread plus banners and arrows.
-- **Overcrowded page**: if the poster looks like a page of handwriting, the film will too. Leave dot-grid air between blocks.
-- **Heavy black and dirty shadows**: big black fills and inconsistent shadow directions break the paper feel. Grey marker for mass, one shadow direction.
-- **Small text in the final frame**: plan the poster first; no note below ≈ 26 px at the final zoom.
-- **Empty frames during camera moves**: a pan that lands on paper before the pen arrives. Start the words before the move, or keep finished work in frame.
-- **Thick lines when diving**: line widths and wobble are in page units; inside a dive, draw micro notes with proportionally thinner lines and smaller wobble.
-- **System-looking Chinese**: regular kai or sans faces next to hand lettering read as fallback fonts.
+## 7. Music
 
-## 10. Engine
+Narrated; the score is small, wooden and plucked in a minimal-pulse frame: kalimba lead motif, marimba
+ostinato, pizzicato violins as a pulse, pizzicato contrabass on roots, glockenspiel for the yellow highlights.
+No pads, no drums. 100-110 bpm, D major, 4-bar phrases that add one voice per new block. Drop to kalimba alone
+under a dense explanation; full ensemble for the final pull-back. One beat of silence before the summary line.
 
-All in `demo/index.html` (Canvas 2D), reusable as is:
+## 8. Sound
 
-- `inkDraw(pts, o, prog)` fineliner (`w`, `amp`, `passes`, `closed`, `dash`, `alpha`); `markerDraw(clips, o, prog)` marker (`col`, `w`, `ang`, `gap`, `edge`, `op`; extra clips are subtracted, which gives shadows and crescents); `mstrokeDraw` single marker stroke (swashes, sparks, loops).
-- `textLayout` / `textDraw`: hand lettering written along the glyph skeletons in `demo/glyphs.json`; `demo/tools/skeleton.py` builds them for any font (`skeleton.py KEY` merges one font).
-- `addEl(t0, d, kind, draw)`: the stroke timeline; registration order is layering, time is separate; `slow(o, k, fn)` stretches a part's timing. The helpers `INK_`, `MRK`, `MST`, `FILL`, `TXT` register strokes; parts: `box`, `ribbon`, `fatArrow`, `inkArrow`, `sparks`; the demo's subject drawings `flower`, `bee`, `honeycomb`, `spoonFull`, `jarFull` (your film draws its own).
-- `cam(t)`: keyframes `[t, x, y, zoom, ease]`, two keys at the same time make a cut, a `follow` entry rides a path's pen tip.
-- `window.EV`: one event per stroke (kind, duration, screen pan); `demo/mix.py` turns them into the pen foley.
+- Pen scratch on paper for each stroke, varying with stroke speed (louder and brighter when fast); a softer,
+  breathier marker sound for shadows and swashes.
+- A small tick when a numbered circle or checkbox closes.
+- Close and intimate, 12-14 dB under the voice; no whooshes on camera moves.
 
-Minimal example (not in the demo): a yellow-tagged box with a written note: `box(200, 200, 400, 240, 0)`, `ribbon(400, 200, 160, 54, 'IDEA', 34, 0.3)`, `TXT('one thing per box', 400, 340, 30, { f: 'PH', align: 'center' }, 0.8)`.
+## 9. Signature moves
 
-## 11. Variation space
+- The page writes itself: outline, marker and words, timed to the voice.
+- One colour as the thread: the yellow follows one thing through every block.
+- Shape match cut: a seed becomes a tree, a coin becomes a vault.
+- Dive into an icon: a micro note readable only at 10x and more.
+- Ride the pen: the camera follows the tip around an outline while a second pen fills nearby.
+- The pull-back poster: the last strokes finish in parallel and the final frame is a page you could print.
 
-The agent decides the page layout, what the yellow thread is, the order the page is written in, the opening, the ending, the camera path and the pacing. The paper, the three tools, the hand lettering and the stroke-by-stroke drawing stay.
+## 10. Pitfalls
 
-- **Structures**: a question answered across a page; a before/after split down the middle of the page; a timeline written left to right, then a pull-back.
-- **Openings**: one number written large in the middle of an empty page; a single icon drawn in close-up; a banner with a question on it.
-- **Endings**: the pull-back poster; the pen circles one note on the finished page; a dive into the last detail.
+- Perfect vector lines or system fonts: it stops looking hand-made.
+- More than one accent colour; colouring icons in.
+- Text appearing instantly or faster than a hand could write it.
+- Cluttered pages with no white space between blocks; more than four type sizes.
+- Page turns or cuts to new pages: the whole lesson must live on one sheet.
 
----
+## 11. Building it
 
-How our demo was made (story, shots, score, end card, build): [DEMO.md](https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/sketchnote/DEMO.md). Read it after your treatment exists.
+- 2D canvas with a large page (for example 6000 x 4000 px) and a camera transform; every element is a list of
+  strokes (polylines) with start time and duration; draw-on by truncating each stroke by arc length.
+- Wobble: perturb points with seeded noise, re-seeded every 2 frames for the boil.
+- Lettering from the OFL fonts converted to outlines (opentype.js), then drawn as fills that reveal left to right.
+- No external assets needed; paper texture from ambientCG optional.
 
+## 12. Range
 
----
-
-## Stylist layer
-
-Added by Stylist on top of the rules above. **The look** (palette, type, drawing, materials, atmosphere) is the rules above, unchanged.
-**Camera, motion and pacing** follow the Stylist cinematic standard (guide "motion"): a virtual camera that never rests, camera-based
-transitions, idle life on everything on screen, three depth layers with parallax, staggered spring/ease-out entrances. Where the rules
-above name a camera move or transition, keep it and run it on that rig. Music genre and level follow guide "music".
-
-**SFX families** (call `search_sfx` with these; 3–4 families for the whole film, guide "sound"):
-- `FOLEY/PAPER` — search word "scratch"
-- `UI/CLICK` — search word "tick"
-
-**Motion profile**: camera rig `editorial` (kit `motion/motion_pro.js` `RIGS`); draw-on, camera reframes; typical move 8–12 frames; default curve `softLand`, never linear; text reveal `draw` (kit `reveal()`, words staggered, exits backwards); motion blur on fast camera moves on (`rig().mb`). Gates G0–G6 before the full render.
-
-**Music (made by default, guide "music")**: small, wooden and plucked; no pads, no drums. Write it as notes and play it with kit `audio/notes.py` (MusicXML + General MIDI), space `hall`. Band: lead kalimba (GM 108), pad marimba (GM 12), pulse violins_pizz (GM 45), bass contrabass_pizz (GM 32), sparkle glockenspiel (GM 9). Drums: none: the comping instruments keep time. Groove reference `minimal-pulse`; never drum_kit, supersaw, pad. Band, engine and space are in style.json `stylist.score.render`; the **topic** picks mood, tempo and key. The customer can ask for another genre or no music.
-
-**3D mode**: none (guide "3d": none = 2D only, A = SVG extruded, B = skeletonless / rigid joints; never outside 3D sites).
-
-**Formats**: 16:9, 9:16, 1:1.
+- Lecture notes: one chapter of biology as a single page.
+- Science explainer: how vaccines teach the immune system.
+- One-page summary: a company's yearly report in six blocks.
+- Meeting recap: decisions and owners, drawn live.
+- Book summary: the five ideas of a book with a yellow thread.
