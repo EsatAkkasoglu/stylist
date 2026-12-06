@@ -56,11 +56,3 @@ export function claimPlayback(stop: () => void): () => void {
   stopActive = stop;
   return () => { if (stopActive === stop) stopActive = null; };
 }
-
-/** credit line required by CC BY 4.0 for the legacy demo films (items without "lang"); our own films carry none: author, licence, link and what we changed */
-export const LEMO_CREDIT = {
-  author: "Lemo-Opuscar by Lemomo (LemoLab)",
-  repo: "https://github.com/lemomo-ai/lemo-opuscar",
-  licence: "CC BY 4.0",
-  licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
-};

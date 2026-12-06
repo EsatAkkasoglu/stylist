@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { motion } from "motion/react";
 import { ChevronRight, Maximize, RotateCcw, X } from "lucide-react";
 import { useModalFocus } from "../inspector/dialog";
-import { claimPlayback, LEMO_CREDIT, type Preview } from "./preview";
+import { claimPlayback, type Preview } from "./preview";
 
 type FsVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 
@@ -67,17 +67,11 @@ export function FilmPlayer({ p, name, onClose }: { p: Preview; name: string; onC
         </div>
         <div className="text-xs leading-relaxed text-bone-3">
           {p.lang ? <p>Örnek film: AstroCom Stylist ile kodla yapıldı.</p> : p.dub && <p>Türkçe seslendirme yapay zekâ ile üretildi.</p>}
-          {/* legacy films: the CC BY 4.0 credit (author, licence, link, changes) stays complete, in the DOM, behind the closed disclosure */}
-          {(p.credits || !p.lang) && (
+          {p.credits && (
             <details className="group mt-1.5">
               <summary className="inline-flex cursor-pointer list-none items-center gap-1 select-none hover:text-bone [&::-webkit-details-marker]:hidden">
                 <ChevronRight aria-hidden className="size-3.5 transition-transform group-open:rotate-90" />Filmin kaynakları
               </summary>
-              {!p.lang && <p className="mt-1.5 text-bone-2">
-                Örnek film: <a href={LEMO_CREDIT.repo} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-bone">{LEMO_CREDIT.author}</a>,{" "}
-                <a href={LEMO_CREDIT.licenceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-bone">{LEMO_CREDIT.licence}</a>.
-                {p.dub ? " Değiştirildi: Türkçe seslendirme (yapay zekâ ile üretildi) ve altyazı eklendi, 720p'ye kodlandı." : p.subs ? " Değiştirildi: Türkçe altyazı eklendi, 720p'ye kodlandı." : " Değiştirildi: 720p'ye kodlandı."} Ekrandaki yazılar özgün filmdeki gibidir.
-              </p>}
               {p.credits && <pre lang="en" className="mt-1.5 font-sans text-xs whitespace-pre-wrap text-bone-2">{p.credits}</pre>}
             </details>
           )}
